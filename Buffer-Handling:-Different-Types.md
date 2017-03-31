@@ -40,11 +40,11 @@ has to be used.
 ***
 
 ```C#
-         ClArray<float> xCL = new float[N];  // uses this C# array, changes it with compute()
-         ClArray<float> xCL = new ClFloatArray(N);  // uses this C++ array, changes it with compute()
-         ClArray<float> xCL = new ClArray<float>(N);  // uses this C++ array by default, changes it with compute()
-         xCL.fastArr = true; // releases any C# array inside and allocates a C++ array to use, copying values after
-         xCL.fastArr = false; // releases any C++ array inside and creates a C# array to use, copying values after
-         xCl.CopyFrom(any type,0); // gets same-length array values from parameter
-         xCl.CopyTo(any type,0); // puts values to same-length array (parameter)
+     ClArray<float> xCL = new float[N];  // uses this C# array, changes it with compute()
+     ClArray<float> xCL = new ClFloatArray(N);  // uses this C++ array, changes it with compute()
+     ClArray<float> xCL = new ClArray<float>(N);  // uses this C++ array by default, changes it with compute()
+     xCL.fastArr = true; // releases any C# array inside and allocates a C++ array to use, copying values after
+     xCL.fastArr = false; // releases any C++ array inside and creates a C# array to use, copying values after
+     xCl.CopyFrom(any type,0); // gets same-length array values from parameter
+     xCl.CopyTo(any type,0); // puts values to same-length array (parameter)
 ```
