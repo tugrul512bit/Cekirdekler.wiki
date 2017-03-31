@@ -53,6 +53,8 @@
 
 * Iterative adaptation strength is hardcoded, can be changed easily, or even be improved to take into consideration of latest N-iterations to elliminate OS interrupt based spikes corrupting balance.
 * More devices make it more resistant to OS hiccups since interruption of all devices at the same iteration is less possible than only 1 interruption.
+* For just a few kB data and a few GFLOP compute, it won't be useful at all. Better when tens of megabytes are used in a teraflops scale computing. Easily balances a HD7870(1280 cores) and a R7-240(320 cores) on an nbody kernel and keeps stability.
 * Doesn't do anything for a single device
+
 
 ***
