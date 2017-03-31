@@ -93,4 +93,6 @@ Device 1(system-RAM): Intel(R) HD Graphics 400, compute time: 22,2701 millisecon
 Streaming c[i]=a[i]+b[i]: ok
 ```
 
-when `Tester` methods receive an un-finished result, it returns  1 otherwise it returns 0 as an "ok".
+when `Tester` methods receive an un-finished result, they return 1, otherwise they return 0 as an "ok".
+
+This way, at least implementation defined errors are ruled-out. Other errors such as using wrong buffer size or wrong global workitem size or wrong array type or anything wrong, can have thousands of combinations to generate an error like an access violation or a fatal error.
