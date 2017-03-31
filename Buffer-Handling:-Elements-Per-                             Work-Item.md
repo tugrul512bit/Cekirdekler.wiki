@@ -50,4 +50,4 @@ If kernel uses 3 doubles per workitem and host side is given a byte array,
 ```C#
             array.numberOfElementsPerWorkItem=8*3;
 ```
-should be used. This effectively copies 24 bytes per workitem to be interpreted as 3xdouble variables in opencl kernel.
+should be used. This effectively copies 24 bytes per workitem to be interpreted as 3xdouble variables in opencl kernel. Also the alignment of elements in kernel has to be supported from host side for these different type interpretations. 
