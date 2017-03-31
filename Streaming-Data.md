@@ -34,3 +34,5 @@ it will have a `ClFloatArray` inside and enable use of zero-copy processing.
      arr.fastArr=false;
 
 swaps the internal C++ array with a C# one and disables use of zero-copy processing for that array.
+
+Discrete graphics cards have very fast dedicated memory and for more complex OpenCL kernels like an "nbody" or a "quad tree", `stream=false` is advised to let these fast devices use their own memory and copy results later.
