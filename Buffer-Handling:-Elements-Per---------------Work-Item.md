@@ -8,6 +8,7 @@ Here in this example, a RGBA structure for each pixel is assumed to be given in 
                     __kernel void grayscale(__global uchar * rgba)
                     {
                         int i=get_global_id(0);
+                        // each workitem access 4 neighbour bytes as a whole pixel
                         uchar r=rgba[i*4];
                         uchar g=rgba[i*4+1];
                         uchar b=rgba[i*4+2];
@@ -26,4 +27,14 @@ Here in this example, a RGBA structure for each pixel is assumed to be given in 
             rgba.compute(cr, 1, "grayscale", 250, 25);
 ```
 
-important part are the `numberOfElementsPerWorkItem` flag and the ratio of buffer-size(1000) to global range(250). API takes 25 local sized chunks for work and 25*4=100 sized chunks for buffer copies from host to device and opposite direction. Developer is responsible to keep these values in logical limits to evade any buffer overflows and workitem access violations.
+important parts are the `numberOfElementsPerWorkItem` property and the ratio of buffer-size(1000) to global range(250). API takes 25 local sized chunks for work and 25*4=100 sized chunks for buffer copies from host to device and opposite direction. Developer is responsible to keep these values in logical limits to evade any buffer overflows and workitem access violations. Multiple arrays may have different "elements per workitem" value and API assumes it is just a simple stride per workitem, not a complex access pattern to random indices. Those complex write patterns are not applicable for multiple devices but reads are not a problem. 
+
+Each workitem has to access contiguous array elements if they are to be written or to be partially read.
+
+When array `read` flag is set but `partialRead` is not set, API loads whole array into device, so only array out-of-bounds is needed to be checked by developer. If `partialRead` is also set, then developer needs to take `grain size` based overflows into consideration too. Grain size for distribution of work between devices now is `local size` multiplied by `numberOfElementsPerWorkItem` so 25*4=100 elements in the upper example, because, opencl kernel parameter type is same with C#(or C++) side array type. 
+
+If type of API array elements are different than opencl kernel parameter elements, then load balancer grain size becomes:
+
+```C++
+     grain_size = ( sizeof_(host)/sizeof_(device_kernel) ) * local_work_size * number_of_elements_per_work_item 
+```
