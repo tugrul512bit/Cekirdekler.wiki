@@ -176,3 +176,20 @@ Behavior of different parameter values for different devices:
 </td></tr>
 
 </table>
+
+**Pipelining on dGPU for float[]:**
+```diff
++++  non-streaming
++++  streaming
+
+``` 
+**Pipelining on iGPU for float[]:**
+```diff
+++ non-streaming  
++++ streaming
+```
+**Pipelining on CPU for float[]:**
+```diff
++ non-streaming  
+- streaming
+```
