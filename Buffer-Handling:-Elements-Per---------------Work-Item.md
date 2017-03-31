@@ -39,3 +39,15 @@ If type of API array elements are different than opencl kernel parameter element
      work_grain_size  = local_size * elements_per_work_item;
      buffer_grain_size= work_grain_size * sizeof_(kernel_element) / sizeof_(host_element);
 ```
+
+then if `cl_double` is 8 bytes and if developer uses byte array in host side but uses it in kernel as `double`, then developer is responsible to calculate `8*(number_of_elements_per_work_item)` and pass it into 
+```C#
+            array.numberOfElementsPerWorkItem;
+```
+property. 
+
+If kernel uses 3 doubles per workitem and host side is given a byte array,
+```C#
+            array.numberOfElementsPerWorkItem=8*3;
+```
+should be used. This effectively copies 24 bytes per workitem to be interpreted as 3xdouble variables in opencl kernel.
