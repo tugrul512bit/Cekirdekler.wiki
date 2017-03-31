@@ -30,4 +30,32 @@ unsetting the `read` flag makes the array **output-only** which means, the kerne
      array.write = false;
      array.compute(numberCruncher, 1, "hello", 1000, 100);
 
-unsetting both `read` and `write` flags means this compute operation will use each device's own buffer for compute but will not copy anything. (this is compatible for single device but can be problematic for multiple devices since load balancer alters distribution percentages and offsets at each `.compute()` execution) 
+unsetting both `read` and `write` flags means this compute operation will use each device's own buffer for compute but will not copy anything. (this is compatible for single device but can be problematic for multiple devices since load balancer alters distribution percentages and offsets at each `.compute()` execution) .
+
+***
+
+Default values for `read`,`partialRead` and `write` flags are `true`,`false` and `true` respectively.
+
+     Cekirdekler.ClArray<byte> array = new Cekirdekler.ClArray<byte>(1000);
+     array.partialRead = true;
+     array.compute(numberCruncher, 1, "hello", 1000, 100); 
+
+here setting the `partialRead` flag makes cruncher copy the array to devices in a "sharing" manner, implying that each workitem in the kernel code will access only its own array elements as in a "streaming"-data scenario. A simple example for this usage: 
+
+            Cekirdekler.ClNumberCruncher cr = new Cekirdekler.ClNumberCruncher(
+                Cekirdekler.AcceleratorType.GPU, @"
+                    __kernel void add3stream(__global uchar * arr)
+                    {
+                        int threadId=get_global_id(0);
+                        arr[threadId]+=3;
+                    }
+                ");
+
+            Cekirdekler.ClArray<byte> array = new Cekirdekler.ClArray<byte>(1000);
+            for (int i = 0; i < 1000; i++)
+                array[i] = 55;
+            array.partialRead = true;
+            array.compute(cr, 1, "add3stream", 1000, 100);
+            Console.WriteLine(array[770]); 
+
+this program outputs value 58 to console. First, it shares 1000 elements to all devices (like X elements to device 1, Y elements to device-2, 1000-X-Y elements to device-3) then adds 3 to each element then gets results back without duplicating any data.
