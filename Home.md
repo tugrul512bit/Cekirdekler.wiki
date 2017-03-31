@@ -2,6 +2,8 @@
 
 This library makes handling buffer copies, computing on multiple devices and creating more complex **opencl** programs easier for people. One of the main features inside is load-balancer that distributes a workload to multiple devices accordingly with their performances, dynamically. (dynamical global range specifier, not a divide-and-conquer since it is very slow because of opencl api overhead in windows)
 
+![Cekirdekler API](https://community.amd.com/servlet/JiveServlet/downloadImage/2-2785522-118184/API.png)
+
 This is a two-project library. 
  
 * First project is to have a C++ KutuphaneCL.dll file that is a 64-bit build for Windows.
