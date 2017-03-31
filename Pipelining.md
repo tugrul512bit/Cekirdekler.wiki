@@ -4,3 +4,5 @@ Cekirdekler API supports two types of pipelining. One favors event-based control
 
 To enable pipelining, some optional parameters are needed to be adjusted and `partialRead` flag must be set. If a workitem in a kernel accesses randomy to any element of array, it is not applicable for partial reading since there is no synchronization between workgroups in a kernel and pipelining already needs a divisible work such as adding 3 to all elements(**embarrassingly parallel**). But, if a workitem accesses to only its own workgroups' array range, it is applicable for pipelining no matter what array access pattern it is using.
 
+Arrays with `partialRead=false` are not taken into pipeline but is read at once before pipelining begins, so developer can still have global array access for some arrays for some pipelined kernels with pipelined arrays.
+
