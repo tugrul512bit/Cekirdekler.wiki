@@ -177,19 +177,19 @@ Behavior of different parameter values for different devices:
 
 </table>
 
-**Pipelining on dGPU for float[]:**
+**Pipelining speedup on dGPU for float[]:**
 ```diff
 +++  non-streaming
-+++  streaming
+++  streaming
 
 ``` 
-**Pipelining on iGPU for float[]:**
-```diff
-++ non-streaming  
-+++ streaming
-```
-**Pipelining on CPU for float[]:**
+**Pipelining speedup on iGPU for float[]:**
 ```diff
 + non-streaming  
-- streaming
+++ streaming
+```
+**Pipelining speedup on CPU for float[]:**
+```diff
+- non-streaming  
+-- streaming
 ```
