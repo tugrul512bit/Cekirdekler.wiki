@@ -16,14 +16,20 @@ Here is how pipelining is activated:
                                                           |   type of pipeline     |
                                                  enables pipelining                |
                                                                          number of blobs
-                                                                             in each 
+                                                                                per 
                                                                             queue  type
 
 ```                 
 
-the pipelining option divides each devices own global range into P(4 in this example) parts and those parts are synchronized at each sync point with events like in this scheme:
+the pipelining option divides each devices' own global range into P(4 in this example) parts and those parts are synchronized at each sync point with events like in this scheme:
 ```C++
-     q1: read blob 1   sync   read blob 2   sync   read blob 3    sync   read blob 4   sync   idle         sync
-     q2:    idle       sync   compute 1     sync   compute 2      sync   compute 3     sync   compute 4    sync
-     q3:    idle       sync     idle        sync   write blob 1   sync   write blob 2  sync   write blob 3 sync write last blob
+  
+     R: read, W:write,   C: compute
+     |: synchronization, x: idle
+        
+     time..: 1   2   3   4   5   6
+     queue1: R | R | R | R | x | x
+     queue2: x | C | C | C | C | x   
+     queue3: x | x | W | W | W | W
 ```
+
