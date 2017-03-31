@@ -4,7 +4,7 @@ Behind the scene, this library creates a duplicate(but doesn't copy) buffer for 
 
 
 In the hello world page, there was a sample buffer used with the number cruncher like:
-```C#
+```
      Cekirdekler.ClArray<byte> array = new Cekirdekler.ClArray<byte>(1000);
      array.compute(numberCruncher, 1, "hello", 1000, 100); 
 ```
@@ -21,7 +21,7 @@ To be able to control which array does what type of copy, one needs to alter som
 
 
 ***
-```C#
+```
      Cekirdekler.ClArray<byte> array = new Cekirdekler.ClArray<byte>(1000);
      array.read = false;
      array.compute(numberCruncher, 1, "hello", 1000, 100); 
@@ -29,7 +29,7 @@ To be able to control which array does what type of copy, one needs to alter som
 unsetting the `read` flag makes the array **output-only** which means, the kernel will generate some data in each device, then each partial result will be copied to target array("array" in this example) accordingly with distribution ranges.
 
 ***
-```C#
+```
      Cekirdekler.ClArray<byte> array = new Cekirdekler.ClArray<byte>(1000);
      array.read = false;
      array.write = false;
@@ -40,13 +40,13 @@ unsetting both `read` and `write` flags means this compute operation will use ea
 ***
 
 Default values for `read`,`partialRead` and `write` flags are `true`,`false` and `true` respectively.
-```C#
+```
      Cekirdekler.ClArray<byte> array = new Cekirdekler.ClArray<byte>(1000);
      array.partialRead = true;
      array.compute(numberCruncher, 1, "hello", 1000, 100); 
 ```
 here setting the `partialRead` flag makes cruncher copy the array to devices in a "sharing" manner, implying that each workitem in the kernel code will access only its own array elements as in a "streaming"-data scenario. A simple example for this usage: 
-```C#
+```
             Cekirdekler.ClNumberCruncher cr = new Cekirdekler.ClNumberCruncher(
                 Cekirdekler.AcceleratorType.GPU, @"
                     __kernel void add3stream(__global uchar * arr)
@@ -56,7 +56,7 @@ here setting the `partialRead` flag makes cruncher copy the array to devices in 
                     }
                 ");
 ```
-```C#
+```
             Cekirdekler.ClArray<byte> array = new Cekirdekler.ClArray<byte>(1000);
             for (int i = 0; i < 1000; i++)
                 array[i] = 55;
