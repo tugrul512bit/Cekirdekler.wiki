@@ -14,4 +14,4 @@ As with programming tradition, here is a hello world program that is doing nothi
             array.compute(cr, 1, "hello", 1000, 100); 
 `
 
-this code creates a context for each device, handles necessary buffer copies automatically but ofcourse doesn't use in kernel as seen, just prints "hello worldhello worldhello worldhello worldhello worldhello world...".
+this code creates a context for each device, handles necessary buffer copies automatically but ofcourse doesn't use in kernel as seen, creates 10 workgroups each with 100-workitems making 1000 workitems totally and then just prints "hello worldhello worldhello worldhello worldhello worldhello world...". The parameter "1" here is its compute id for the load balancer and performance counter to differentiate this hello world computation from other computations.
