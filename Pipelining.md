@@ -48,3 +48,5 @@ Cekirdekler API uses 6 command queues for `Cores.PIPELINE_EVENT` and each queue 
 `Cores.PIPELINE_DRIVER` is run on 16 command queues each running all read-compute-write parts of each blob and each queue is equally populated with blobs so they start getting saturated after 16 blobs. If data is 16MB then a 16 blobl pipeline would distribute 1MB data on each command queue and all operations get overlapped efficiently.
 
 Each blob also increases load-balance grain size. If there is only 1 workgroup sent to each device, they can't enable pipeline. Developer is responsible for evading this error. That's why load balancing becomes harder when number of blobs are increased to a very high value like 128. This means each device must get at least 128 workgroups and must be able to trade that amount for load balancing.
+
+Pipelining makes library related codes somewhat more complex and hard to read(to develop it more) but all in all `compute()` finishes quicker with it.
