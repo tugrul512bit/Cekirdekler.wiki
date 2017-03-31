@@ -1,3 +1,8 @@
+Behind the scene, this library creates a duplicate(but doesn't copy) buffer for each array in each device and coordinates necessary copying actions. This makes it extremely fast to concurrently copy all data between host and all devices. Buffers are duplicated but data is not. There are flags to be set or unset to tune the automatic buffer copying algorithm  working behind the scene easily.
+
+***
+
+
 In the hello world page, there was a sample buffer used with the number cruncher like:
 
      Cekirdekler.ClArray<byte> array = new Cekirdekler.ClArray<byte>(1000);
@@ -58,4 +63,4 @@ here setting the `partialRead` flag makes cruncher copy the array to devices in 
             array.compute(cr, 1, "add3stream", 1000, 100);
             Console.WriteLine(array[770]); 
 
-this program outputs value 58 to console. First, it shares 1000 elements to all devices (like X elements to device 1, Y elements to device-2, 1000-X-Y elements to device-3) then adds 3 to each element then gets results back without duplicating any data.
+this program outputs value 58 to console. First, it distributes(not a duplicate) 1000 elements to all devices (like X elements to device 1, Y elements to device-2, 1000-X-Y elements to device-3) then adds 3 to each element then gets results back without duplicating any data. This makes an optimization: if array is 1000 bytes, only 1000 bytes are copied totally. Maybe 200 bytes for gpu-1, 400 bytes for gpu-2 and 400 bytes for gpu-3. When `write` part is taken into consideration, it is `1000bytes for read` and `1000 bytes for write` concurrently.
