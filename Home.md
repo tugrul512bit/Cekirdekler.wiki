@@ -1,6 +1,6 @@
 # Cekirdekler Wiki
 
-This library makes handling buffer copies, computing on multiple devices and creating more complex opencl programs easier for people. One of the main features inside is load-balancer that distributes a workload to multiple devices accordingly with their performances, dynamically. (dynamical global range specifier, not a divide-and-conquer since it is very slow because of opencl api overhead in windows)
+This library makes handling buffer copies, computing on multiple devices and creating more complex **opencl** programs easier for people. One of the main features inside is load-balancer that distributes a workload to multiple devices accordingly with their performances, dynamically. (dynamical global range specifier, not a divide-and-conquer since it is very slow because of opencl api overhead in windows)
 
 This is a two-project library. 
  
