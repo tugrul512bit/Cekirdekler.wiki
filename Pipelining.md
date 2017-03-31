@@ -11,8 +11,8 @@ Here is how pipelining is activated:
      ClArray<float> a = new ClArray<float>(1024*1024);
      a.partialRead = true;
      a.compute(cr, 1, "loadBalanceTest", 1024*1024, 64,0,true,Cores.PIPELINE_EVENT,4);
-                                                          ^     ^                  ^
-                                                          |     |                  |
+                                                          ^           ^            ^
+                                                          |           |            |
                                                           |   type of pipeline     |
                                                  enables pipelining                |
                                                                          number of blobs
