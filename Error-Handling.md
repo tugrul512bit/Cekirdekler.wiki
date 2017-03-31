@@ -29,7 +29,6 @@ ClArray<double>: ok
 ClArray<long>: ok
 buffers on host: ok
 1 cores are chosen for compute(equals to device partition cores).
-'VRAM.vshost.exe' (CLR v4.0.30319: VRAM.vshost.exe): Loaded 'C:\Users\pc\Desktop\projeler_ingilizce\VRAM\VRAM\bin\x64\Release\System.Threading.dll'. Cannot find or open the PDB file.
 Device 0(system-RAM): Intel(R) Celeron(R) CPU  N3060  @ 1.60GHz, compute time: 823,3025 milliseconds, compute range: 4096 workitems
 Device 1(system-RAM): Intel(R) HD Graphics 400, compute time: 158,8537 milliseconds, compute range: 4096 workitems
 Device 0(system-RAM): Intel(R) Celeron(R) CPU  N3060  @ 1.60GHz, compute time: 622,7168 milliseconds, compute range: 3264 workitems
