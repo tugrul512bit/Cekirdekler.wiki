@@ -1,4 +1,7 @@
 # Cekirdekler Wiki
+
+This library makes handling buffer copies, computing on multiple devices and creating more complex opencl programs easier for people. One of the main features inside is load-balancer that distributes a workload to multiple devices accordingly with their performances, dynamically. (dynamical global range specifier, not a divide-and-conquer since it is very slow because of opencl api overhead in windows)
+
 This is a two-project library. 
  
 * First project is to have a C++ KutuphaneCL.dll file that is a 64-bit build for Windows.
@@ -9,5 +12,19 @@ then you can use Cekirdekler.dll in your projects after adding it as a reference
 For now, it needs .Net 3.5 but can easily be changed to 2.0 compatible using 2 more dll files (System.Threading.dll and System.Threading.xml) from .Net framework(you can download it by searching for "Parallel.For" for .Net 2.0 dll).
 
 
+***
 
+This is how a hello-world looks like in C#:
+```C#
+            ClNumberCruncher cr = new ClNumberCruncher(
+                AcceleratorType.GPU, @"
+                    __kernel void hello(__global char * arr)
+                    {
+                        printf(""hello world"");
+                    }
+                ");
+
+            ClArray<byte> array = new ClArray<byte>(1000);
+            array.compute(cr, 1, "hello", 1000, 100); 
+```
 
