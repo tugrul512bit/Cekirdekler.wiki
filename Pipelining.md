@@ -28,8 +28,21 @@ the pipelining option divides each devices' own global range into P(4 in this ex
      |: synchronization, x: idle
         
      time..: 1   2   3   4   5   6
-     queue1: R | R | R | R | x | x
-     queue2: x | C | C | C | C | x   
-     queue3: x | x | W | W | W | W
+     queue1: R | R | R | R | x | x     [queue for only reads]
+     queue2: x | C | C | C | C | x     [queue for only compute]
+     queue3: x | x | W | W | W | W     [queue for only write]
 ```
 
+if `Cores.PIPELINE_DRIVER` is used to select other pipeline type, the workflow becomes driver-related and each blob consists of 3 operations: read+compute+write:
+
+     time..:   1     2     
+     queue1: R-C-W  R-C-W 
+     queue2: R-C-WR-C-W
+     
+there is no synchronization between blobs in this case of pipelining. Consecutive operations immediately start without any event overhead and driver handles necessary resource allocation between queues.
+
+***
+
+Cekirdekler API uses 6 command queues for `Cores.PIPELINE_EVENT` and each queue type is duplicated so two reads can happen at the same time and two computes can happen at the same time, just like writes.
+
+`Cores.PIPELINE_DRIVER` is run on 16 command queues each running all read-compute-write parts of each blob and each queue is equally populated with blobs so they start getting saturated after 16 blobs. If data is 16MB then a 16 blobl pipeline would distribute 1MB data on each command queue and all operations get overlapped efficiently.
