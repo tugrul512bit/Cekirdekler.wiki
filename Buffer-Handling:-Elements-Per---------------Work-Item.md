@@ -36,5 +36,6 @@ When array `read` flag is set but `partialRead` is not set, API loads whole arra
 If type of API array elements are different than opencl kernel parameter elements, then load balancer grain size becomes:
 
 ```C++
-     grain_size = ( sizeof_(host)/sizeof_(device_kernel) ) * local_work_size * number_of_elements_per_work_item 
+     work_grain_size  = local_size * elements_per_work_item;
+     buffer_grain_size= work_grain_size * sizeof_(kernel_element) / sizeof_(host_element);
 ```
