@@ -59,6 +59,7 @@ When compute-to-memory-access ratio is decreased from a `sine` function to a sim
 
 
 ***
+## Multiple Work Types
 
 When there are different kernel computations or different sized arrays for each execution, each compute method should be given a unique integer number as a `compute id` to let load balancer optimize them differently and remember their state whenever they are repeated:
 
@@ -70,3 +71,5 @@ When there are different kernel computations or different sized arrays for each 
                     ^
                     |
               compute id
+
+even data itself can change how a GPU finishes a work quicker or slower, such as ray-tracing geometry data making some parts of an image more intensive and make the work distribution dependent on camera angle. Here, camera angle could be used to differentiate each compute operation and optimize uniquely and be remembered whenever same angle(or within some tolerance) is chosen for the camera.
