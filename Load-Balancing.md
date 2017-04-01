@@ -57,3 +57,16 @@ this slowly converges to a balanced point in which 990k workitems are sent to GP
 
 When compute-to-memory-access ratio is decreased from a `sine` function to a simple addition, balance ratio becomes nearly 50 percent which clearly shows memory access latency is in effect and cpu is equally capable on fetching memory with its  integrated gpu. (one could test on sytem with 2 gpus, 1 on a pci-e 2.0x4 bridge and one on pci-e 2.0x16 bridge and see the partitioning become %20 and %80 respectively)
 
+
+***
+
+When there are different kernel computations or different sized arrays for each execution, each compute method should be given a unique integer number as a `compute id` to let load balancer optimize them differently and remember their state whenever they are repeated:
+
+      a.compute(cr, 1, "kernelA", globalSize, localSize); // optimize kernelA work distribution 
+      a.compute(cr, 2, "kernelB", globalSize, localSize); // optimize kernelB work distribution
+      a.compute(cr, 3, "kernelC", globalSize, localSize); // optimize kernelC work distribution
+      a.compute(cr, 1, "kernelA", globalSize, localSize); // remember kernelA work distribution state and optimize more
+      a.compute(cr, 4, "kernelD", globalSize, localSize); // optimize kernelD work distribution
+                    ^
+                    |
+              compute id
