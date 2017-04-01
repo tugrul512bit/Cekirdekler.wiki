@@ -1,6 +1,6 @@
 # Cekirdekler Wiki
 
-This GPGPU library makes handling buffer copies, computing on multiple devices and creating more complex **opencl** programs easier for people. One of the main features inside is load-balancer that distributes a workload to multiple devices accordingly with their performances, dynamically on iterations but statically on kernel level. (dynamical global range specifier, not a divide-and-conquer since it is very slow because of opencl api overhead in windows)
+This GPGPU library makes handling buffer copies, computing on multiple devices and creating more complex **opencl** programs easier for people. One of the main features inside is (iterative)load-balancer that distributes a workload to multiple devices accordingly with their performances, dynamically on iterations but statically on kernel level. (dynamical global range specifier, not a divide-and-conquer since it is very slow because of opencl api overhead in windows)
 
 ![Cekirdekler API](https://community.amd.com/servlet/JiveServlet/downloadImage/2-2785522-118184/API.png)
 
