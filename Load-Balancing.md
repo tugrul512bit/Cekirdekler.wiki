@@ -75,8 +75,13 @@ When there are different kernel computations or different sized arrays for each 
 even data itself can change how a GPU finishes a work quicker or slower, such as ray-tracing geometry data making some parts of an image more intensive and make the work distribution dependent on camera angle. Here, camera angle could be used to differentiate each compute operation and optimize uniquely and be remembered whenever same angle(or within some tolerance) is chosen for the camera.
 
 **Kernel:** Static scene ray-tracer,  **Compute Id:** Camera angle
+
 **Kernel:** Matrix-multiplication,  **Compute Id:** constant or matrix size
+
 **Kernel:** N-body brute-force,  **Compute Id:** another constant
+
 **Kernel:** grayscale image,  **Compute Id:** another constant
+
 **Kernel:** javascript interpreter,  **Compute Id:** javascript interpreted function hashcode
+
 **Kernel:** compression,  **Compute Id:** filename hashcode
