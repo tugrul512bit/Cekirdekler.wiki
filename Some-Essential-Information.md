@@ -58,3 +58,7 @@
 
 
 ***
+
+`atomic functions`
+* They work only inside a kernel. When pipelining is activated, it does multiple kernel executions both concurrently and serially, so if atomics are needed, pipelining should be disabled.
+* Multiple devices are not aware of other devices' atomic functions, just like pipelining, corrupts usage of atomic functions. 
