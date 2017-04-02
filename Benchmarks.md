@@ -18,4 +18,5 @@ Generally adding just 1 CPU-core to a GPU doesn't add more performance, but decr
 <table>
 <tr><td></td><td>CPU-C#</td><td>CPU-7core-OpenCL</td><td>GPU OpenCL</td><td>CPU+GPU OpenCL</td></tr>
 <tr><td>c=a+b for 4M elements</td><td>39.9ms</td><td>4.7ms</td><td>12.4ms</td><td>4.5ms</td>
+<tr><td>image resize from 2592x1944 to 512x512</td><td>23.5ms(System.DrawImage)</td><td>6.4ms</td><td>6.3ms</td><td>5.7ms</td>
 </table>
