@@ -12,7 +12,7 @@ Generally adding just 1 CPU-core to a GPU doesn't add more performance, but decr
 <tr><td>c=exp(sin(a)+cos(b))</td><td>3523ms</td><td>1196ms</td><td>174ms</td><td>292ms</td></tr>
 </table>
 
-** FX8150 with R7-240(320 cores):**
+**FX8150 with R7-240(320 cores):**
 
 
 <table>
