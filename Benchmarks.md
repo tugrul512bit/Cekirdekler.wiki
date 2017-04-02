@@ -21,5 +21,5 @@ Generally adding just 1 CPU-core to a GPU doesn't add more performance, but decr
 <tr><td>image resize from 2592x1944 to 512x512</td><td>23.5ms(System.DrawImage)</td><td>6.4ms</td><td>6.3ms</td><td>5.7ms</td>
 </table>
 
-## Pipelining Performance
+ - pipelining increases performance when compute latency is comparable to buffer access/copy latency and only if there are enough cpu threads to control all work-scheduling fast enough. Otherwise, it decreases performance as in this "low-end laptop on battery" example.
 
