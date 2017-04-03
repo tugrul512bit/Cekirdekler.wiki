@@ -94,6 +94,8 @@ By default, smoothing is enabled and equivalent to:
 
      numberCruncher.smoothLoadBalancer = true;
 
-this instructs balancer to save last N states of work distributions for all devices and enable smoothing after a fixed number of iterations(10 for v1.0.4).
+this instructs balancer to save last N states of work distributions for all devices and enables smoothing after a fixed number of iterations(10 for v1.0.4) because of the needed history data.
 
 Disabling this makes balancing instantly respond to sudden performance spikes that may have different sources from OS interruptions/preemptions, turbo frequency changes and similar things.
+
+In future, adaptive balancer versions will be added to make balancing faster without losing smoothing feature.
