@@ -85,3 +85,15 @@ even data itself can change how a GPU finishes a work quicker or slower, such as
 **Kernel:** javascript interpreter,  **Compute Id:** javascript interpreted function hashcode
 
 **Kernel:** compression,  **Compute Id:** filename hashcode
+
+***
+
+### Smoothing Load Balancing Rate
+
+By default, smoothing is enabled and equivalent to:
+
+     numberCruncher.smoothLoadBalancer = true;
+
+this instructs balancer to save last N states of work distributions for all devices and enable smoothing after a fixed number of iterations(10 for v1.0.4).
+
+Disabling this makes balancing instantly respond to sudden performance spikes that may have different sources from OS interruptions/preemptions, turbo frequency changes and similar things.
