@@ -4,7 +4,7 @@
 
 Generally adding just 1 CPU-core to a GPU doesn't add more performance, but decrease it if data doesn't fit cache and both devices share same memory.  
 
-**C3060 with 2 cores @1.6GHz and 1 iGPU(HD-400) with 12 cores @600MHz (laptop on battery):**
+**Celeron N3060 with 2 cores @1.6GHz and 1 iGPU(HD-400) with 12 cores @600MHz (laptop on battery):**
 
 <table>
 <tr><td></td><td>CPU-C#</td><td>CPU-1core-OpenCL</td><td>iGPU OpenCL</td><td>CPU+iGPU OpenCL</td></tr>
