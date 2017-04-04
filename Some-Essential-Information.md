@@ -1,3 +1,7 @@
+Use arrays as persistent as possible, Cekirdekler API adds strong references and keeps 1-to-1 opencl buffer equivalents of them until `NumberCruncher` or `Cores` gets destroyed. So instead of using temporary arrays inside a long running loop, add another array in higher-scope to use and copy to/from it and use it for compute, to counter ever-growing memory-usage at each iteration.
+
+***
+
 `ClArray<T>`
 
 * Faster than `T[]` in everything, except host-side array access. C# has extra overhead for virtual method overriding and indexer implementation.
