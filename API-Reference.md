@@ -5,3 +5,5 @@ Structure of namespaces and classes:
 * * * `ClArray<T>`: automatic buffer handling for C# and C++ arrays, used for computing with `ClNumberCruncher`
 * * * `ClByteArray`: C++ byte array wrapper that can be used to initialize `ClArray<T>` or compute with `Cores`(explicit usage case)
 * * * `ClFloatArray`: C++ float array wrapper that can be used to initialize `ClArray<T>` or copute with `Cores`(explicit usage case) 
+* * ClNumberCruncher: class for computing with arrays in `ClArrays`, uses `Cores` for an implicit usage case.
+* * Cores: class for computing with arrays in `ClArrays`, usable directly by its `compute()` method, used by `ClNumberCruncher` for a more implicit usage.
