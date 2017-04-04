@@ -1,5 +1,7 @@
 Use arrays as persistent as possible, Cekirdekler API adds strong references and keeps 1-to-1 opencl buffer equivalents of them until `NumberCruncher` or `Cores` gets destroyed. So instead of using temporary arrays inside a long running loop, add another array in higher-scope to use and copy to/from it and use it for compute, to counter ever-growing memory-usage at each iteration.
 
+If one passes array `array1` into compute method, it recognizes the array if it was used before, then retains old data from the last compute operation and uses it. This is valid for device-side buffers. For C+++ wrapper buffers under "stream" compute, there is no guarrantee of having a dedicated copy per device, by definition of OpenCL.
+
 ***
 
 `ClArray<T>`
