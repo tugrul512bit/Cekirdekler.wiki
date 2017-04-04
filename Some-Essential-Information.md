@@ -2,6 +2,18 @@ Use arrays as persistent as possible, Cekirdekler API adds strong references and
 
 If one passes array `array1` into compute method, it recognizes the array if it was used before, then retains old data from the last compute operation and uses it. This is valid for device-side buffers. For C+++ wrapper buffers under "stream" compute, there is no guarrantee of having a dedicated copy per device, by definition of OpenCL.
 
+ 
+```C#
+
+    a.nextParam(b,c,d).nextParam(e.nextParam(f,g)).nextParam(h).compute(...) // updates only arrays with `read` and `write` flag set.
+    b.read=false;
+    b.compute(...); // doesn't read from host to device
+    b.compute(...); // doesn't read from host to device
+    b.compute(...); // doesn't read from host to device
+    b.write=true;
+    b.compute(); // writes to host the latest bits from 3 kernel executions before
+```  
+
 ***
 
 `ClArray<T>`
