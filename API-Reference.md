@@ -7,3 +7,4 @@ Structure of namespaces and classes:
 * * * `ClFloatArray`: C++ float array wrapper that can be used to initialize `ClArray<T>` or copute with `Cores`(explicit usage case) 
 * * ClNumberCruncher: class for computing with arrays in `ClArrays`, uses `Cores` for an implicit usage case.
 * * Cores: class for computing with arrays in `ClArrays`, usable directly by its `compute()` method, used by `ClNumberCruncher` for a more implicit usage.
+* * Tester: for quick system tests that stresses GPUs and CPUs with opencl operations.
