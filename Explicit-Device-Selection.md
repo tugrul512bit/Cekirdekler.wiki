@@ -13,4 +13,7 @@ now with v1.1.x+, it can be chosen using `Hardware` namespace like in these exam
      ClNumberCruncher cruncher = new ClNumberCruncher(platforms.devicesWithDedicatedMemory(), kernelString);
      ClNumberCruncher cruncher = new ClNumberCruncher(
      platforms.devicesWithDedicatedMemory().devicesNvidia(), kernelString);
+     ClNumberCruncher cruncher = new ClNumberCruncher(
+     platforms.platformsAmd().gpus(), kernelString);
+
 ```
