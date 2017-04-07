@@ -1,6 +1,7 @@
 Structure of namespaces and classes:
 
 * Cekirdekler
+* * Hardware: namespace for explicitly selecting platforms and then devices (newly added with v1.1.x+)
 * * ClArrays: namespace for creating C++ array wrappers that work faster for passing data to-from GPU or similar OpenCL devices.
 * * * `ClArray<T>`: automatic buffer handling for C# and C++ arrays, used for computing with `ClNumberCruncher`
 * * * `ClByteArray`: C++ byte array wrapper that can be used to initialize `ClArray<T>` or compute with `Cores`(explicit usage case)
