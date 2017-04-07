@@ -12,8 +12,10 @@ now with v1.1.x+, it can be chosen using `Hardware` namespace like in these exam
      // or with these:
      platforms.devicesIntel()
      platforms.devicesWithDedicatedMemory()
-     platforms.devicesWithDedicatedMemory()
      platforms.platformsAmd().gpus()
-     platforms.platformsAmd().gpus().devicesWithMostComputeUnits()[0] // selects fury-x over fury
+
+     // to select single amd gpu from amd platform (since some other platforms can see same device and duplicate)
+     platforms.platformsAmd().gpus().devicesWithMostComputeUnits()[0] 
+     // selects fury-x over fury if both are in system
 
 ```
