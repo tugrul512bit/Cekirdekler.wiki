@@ -25,6 +25,9 @@ now with v1.1.x+, it can be chosen using `Hardware` namespace like in these exam
      var devices2 = platforms.platformsIntel().cpus().devicesWithMostComputeUnits()[0];
      var devices3= devices+devices2;
 
+For CPU devices, less number of cores can be chosen by device partition:
 
-
+   platforms.platformsAmd().cpus(true); // N-1 cores
+   platforms.platformsAmd().cpus(true,streamOnOff,5); // min(5,N-1) cores
+ 
 ```
