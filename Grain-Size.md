@@ -26,4 +26,4 @@ Example:
 
 * 5 GPUs, 1M workitems total, 256 local size
 * * load balancing: fine grained
-* * pipelining: can have 64 blobs per device which means  grain size is 16k which is 1.5 percent of total work. Fine grained load balancing. Each device has a minimum of 16k workitems and trades minimum of (and multiple of) 16k workitems with other devices.
+* * pipelining: can have 64 blobs per device which means  grain size is 16k which is 1.5 percent of total work. Fine grained load balancing. Each device has a minimum of 16k workitems and trades multiple of 16k workitems with other devices.
