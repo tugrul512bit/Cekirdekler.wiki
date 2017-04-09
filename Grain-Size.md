@@ -9,7 +9,7 @@ This is a measure of smallest non-partitionable group size for calculations in C
 
 Global size equal to the minimum value can only equally distribute workitems among devices since any move means making one device completely useless.
 
-**Pipeline's number of blobs (N) has to be multiple of 4 (minimum 4), if pipelining is enabled **
+<b>Pipeline's number of blobs (N) has to be multiple of 4 (minimum 4), if pipelining is enabled.</b>
 
 Example:
 
