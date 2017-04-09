@@ -14,6 +14,8 @@ then you can use Cekirdekler.dll in your projects after adding it as a reference
 
 For now, it needs .Net 3.5 but can easily be changed to 2.0 compatible using 2 more dll files (System.Threading.dll and System.Threading.xml) from .Net framework(you can download it by searching for "Parallel.For" for .Net 2.0 dll).
 
+Lazy developers can get compiled dll files in main folder as rar file. They are built on a Celeron N3060 so don't expect miracles. Both dlls are built as 64-bit.
+
 ***
 
 This is how a hello-world looks like in C#:
