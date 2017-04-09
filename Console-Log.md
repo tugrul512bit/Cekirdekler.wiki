@@ -50,35 +50,118 @@ output:
 
 ```C#
 Compute-ID: 1  ----- Load Distributions:  [50.0%] - [50.0%] -----------------------------------------------------
-Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 60.96ms, workitems: 8,192
-Device 1(stream): Intel(R) HD Graphics 400         ||| time: 30.93ms, workitems: 8,192
+Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 187.5ms, workitems: 131,072
+Device 1(stream): Intel(R) HD Graphics 400         ||| time: 109.56ms, workitems: 131,072
 -----------------------------------------------------------------------------------------------------------------
 
 
 
-Compute-ID: 1  ----- Load Distributions:  [45.3%] - [54.7%] -----------------------------------------------------
-Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 1.37ms, workitems: 7,424
-Device 1(stream): Intel(R) HD Graphics 400         ||| time: .94ms, workitems: 8,960
+Compute-ID: 1  ----- Load Distributions:  [46.1%] - [53.9%] -----------------------------------------------------
+Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 21.02ms, workitems: 120,832
+Device 1(stream): Intel(R) HD Graphics 400         ||| time: 22.08ms, workitems: 141,312
 -----------------------------------------------------------------------------------------------------------------
 
 
 
-Compute-ID: 1  ----- Load Distributions:  [42.2%] - [57.8%] -----------------------------------------------------
-Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: .6ms, workitems: 6,912
-Device 1(stream): Intel(R) HD Graphics 400         ||| time: 1.02ms, workitems: 9,472
+Compute-ID: 1  ----- Load Distributions:  [46.5%] - [53.5%] -----------------------------------------------------
+Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 22.15ms, workitems: 121,856
+Device 1(stream): Intel(R) HD Graphics 400         ||| time: 25.24ms, workitems: 140,288
 -----------------------------------------------------------------------------------------------------------------
 
 
 
-Compute-ID: 1  ----- Load Distributions:  [46.9%] - [53.1%] -----------------------------------------------------
-Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: .55ms, workitems: 7,680
-Device 1(stream): Intel(R) HD Graphics 400         ||| time: .99ms, workitems: 8,704
+Compute-ID: 1  ----- Load Distributions:  [47.5%] - [52.5%] -----------------------------------------------------
+Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 20.51ms, workitems: 124,416
+Device 1(stream): Intel(R) HD Graphics 400         ||| time: 21.54ms, workitems: 137,728
 -----------------------------------------------------------------------------------------------------------------
 
 
 
-Compute-ID: 1  ----- Load Distributions:  [51.6%] - [48.4%] -----------------------------------------------------
-Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: .85ms, workitems: 8,448
-Device 1(stream): Intel(R) HD Graphics 400         ||| time: 1.29ms, workitems: 7,936
+Compute-ID: 1  ----- Load Distributions:  [47.9%] - [52.1%] -----------------------------------------------------
+Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 43.91ms, workitems: 125,440
+Device 1(stream): Intel(R) HD Graphics 400         ||| time: 41.7ms, workitems: 136,704
 -----------------------------------------------------------------------------------------------------------------
-```
+
+
+
+Compute-ID: 1  ----- Load Distributions:  [47.5%] - [52.5%] -----------------------------------------------------
+Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 16.66ms, workitems: 124,416
+Device 1(stream): Intel(R) HD Graphics 400         ||| time: 6.08ms, workitems: 137,728
+-----------------------------------------------------------------------------------------------------------------
+
+
+
+Compute-ID: 1  ----- Load Distributions:  [40.6%] - [59.4%] -----------------------------------------------------
+Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 42.61ms, workitems: 106,496
+Device 1(stream): Intel(R) HD Graphics 400         ||| time: 31.46ms, workitems: 155,648
+-----------------------------------------------------------------------------------------------------------------
+
+
+
+Compute-ID: 1  ----- Load Distributions:  [38.5%] - [61.5%] -----------------------------------------------------
+Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 14.31ms, workitems: 100,864
+Device 1(stream): Intel(R) HD Graphics 400         ||| time: 7.43ms, workitems: 161,280
+-----------------------------------------------------------------------------------------------------------------
+
+
+
+Compute-ID: 1  ----- Load Distributions:  [34.3%] - [65.7%] -----------------------------------------------------
+Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 15.93ms, workitems: 89,856
+Device 1(stream): Intel(R) HD Graphics 400         ||| time: 17.12ms, workitems: 172,288
+-----------------------------------------------------------------------------------------------------------------
+
+
+
+Compute-ID: 1  ----- Load Distributions:  [35.9%] - [64.1%] -----------------------------------------------------
+Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 28ms, workitems: 94,208
+Device 1(stream): Intel(R) HD Graphics 400         ||| time: 13.11ms, workitems: 167,936
+-----------------------------------------------------------------------------------------------------------------
+
+
+
+Compute-ID: 1  ----- Load Distributions:  [36.2%] - [63.8%] -----------------------------------------------------
+Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 17.05ms, workitems: 94,976
+Device 1(stream): Intel(R) HD Graphics 400         ||| time: 17.27ms, workitems: 167,168
+-----------------------------------------------------------------------------------------------------------------
+
+
+
+Compute-ID: 1  ----- Load Distributions:  [36.4%] - [63.6%] -----------------------------------------------------
+Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 20.92ms, workitems: 95,488
+Device 1(stream): Intel(R) HD Graphics 400         ||| time: 13.05ms, workitems: 166,656
+-----------------------------------------------------------------------------------------------------------------
+
+
+
+Compute-ID: 1  ----- Load Distributions:  [35.9%] - [64.1%] -----------------------------------------------------
+Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 21.99ms, workitems: 94,208
+Device 1(stream): Intel(R) HD Graphics 400         ||| time: 21.72ms, workitems: 167,936
+-----------------------------------------------------------------------------------------------------------------
+
+
+
+Compute-ID: 1  ----- Load Distributions:  [35.2%] - [64.8%] -----------------------------------------------------
+Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 12.21ms, workitems: 92,160
+Device 1(stream): Intel(R) HD Graphics 400         ||| time: 12.56ms, workitems: 169,984
+-----------------------------------------------------------------------------------------------------------------
+
+
+
+Compute-ID: 1  ----- Load Distributions:  [34.2%] - [65.8%] -----------------------------------------------------
+Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 23.48ms, workitems: 89,600
+Device 1(stream): Intel(R) HD Graphics 400         ||| time: 24.01ms, workitems: 172,544
+-----------------------------------------------------------------------------------------------------------------
+
+
+
+Compute-ID: 1  ----- Load Distributions:  [33.2%] - [66.8%] -----------------------------------------------------
+Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 12.52ms, workitems: 87,040
+Device 1(stream): Intel(R) HD Graphics 400         ||| time: 12.54ms, workitems: 175,104
+-----------------------------------------------------------------------------------------------------------------
+
+
+
+Compute-ID: 1  ----- Load Distributions:  [32.7%] - [67.3%] -----------------------------------------------------
+Device 0(stream): Intel(R) Celeron(R) CPU  N3060   ||| time: 14.91ms, workitems: 85,760
+Device 1(stream): Intel(R) HD Graphics 400         ||| time: 9.85ms, workitems: 176,384
+-----------------------------------------------------------------------------------------------------------------```
