@@ -1,4 +1,4 @@
-This is a measure of smallest un-breakable thread group size for calculations in Cekirdekler API and OpenCL. Each device must have a minimum of grain-size workitems. Total worksize must be exact multiple of grain-size. Load balancer trades grains between devices at each `compute` method execution with same compute-id.
+This is a measure of smallest un-breakable thread group size for calculations in Cekirdekler API and OpenCL. Each device must have a minimum of grain-size workitems. Total worksize must be exact multiple of grain-size. Load balancer trades grain(s) between devices at each `compute` method execution with same compute-id if devices have excessive grains or need more grains.
 
 
 
