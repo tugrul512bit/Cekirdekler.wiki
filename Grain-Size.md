@@ -1,4 +1,4 @@
-This is a measure of smallest un-breakable thread group size for calculations in Cekirdekler API and OpenCL. Each device must have a minimum of grain-size workitems. Total worksize must be exact multiple of grain-size. Load balancer trades grain(s) between devices at each `compute` method execution with same compute-id if devices have excessive grains or need more grains.
+This is a measure of smallest non-partitionable group size for calculations in Cekirdekler API and OpenCL. Each device must have a minimum of grain-size workitems. Total worksize must be exact multiple of grain-size. Load balancer trades grain(s) between devices at each `compute` method execution with same compute-id if devices have excessive grains or need more grains.
 
 
 
@@ -8,6 +8,8 @@ This is a measure of smallest un-breakable thread group size for calculations in
 * M-GPU, N-blobs for pipelining: Pipelining blobs are per device. Grain size = `workgroup size * N` to be swapped between devices for load balancing. Minimum global size must also be    `local size * N * M`.
 
 Global size equal to the minimum value can only equally distribute workitems among devices since any move means making one device completely useless.
+
+**Pipeline's number of blobs (N) has to be multiple of 4 (minimum 4), if pipelining is enabled **
 
 Example:
 
