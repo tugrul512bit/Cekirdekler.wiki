@@ -1,7 +1,7 @@
 Behind the scene, this library creates a duplicate(but doesn't copy) buffer for each array in each device and coordinates necessary copying actions. This makes it extremely fast to concurrently copy all data between host and all devices. Buffers are duplicated but data is not. There are flags to be set or unset to tune the automatic buffer copying algorithm  working behind the scene easily.
 
 ***
-Developer can access array elements, read and write on them, copy to/from an equally sized array.
+Developer can access array elements, read and write on them, copy to/from an equally sized array and get a C# array copy of the backing array(managed or unmanaged).
 
 ```C#
 ClArray<float> x = myArray; // ClArray or C# array or ClFloatArray(or its int,uint,double,... versions)
@@ -9,6 +9,7 @@ x[0]=5;
 x[5]=x[20];
 x.CopyTo(y,startIndex); // y and z can be C# array or ClArray or ClFloatArray(and other versions)
 x.CopyFrom(z,startIndex);
+x.ToArray() // returns a copy as a C# array 
 ```
 ***
 
