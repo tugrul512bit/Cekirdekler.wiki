@@ -4,4 +4,4 @@ This is more appropriate for single-device scenarios. Developer can add more ker
 f.compute(gpu, 1, "sortParticles findNeighbors,calculateForces;movePArtices", 1024); 
 ```
 
-For multiple-device multipe-kernel execution, there has to be multiple compute method calls since arrays are synchronized on only RAM(C# arrays or C++ arrays), not on devices. Results of all devices are joined in RAM, then it is read by all devices.
+For multiple-device multipe-kernel execution, there has to be multiple compute method calls since arrays are synchronized on only RAM(C# arrays or C++ arrays), not on devices. Results of all devices are joined in RAM, then it is read by all devices on the next compute call.
