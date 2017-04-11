@@ -99,3 +99,17 @@ this instructs balancer to save last N states of work distributions for all devi
 Disabling this makes balancing instantly respond to sudden performance spikes that may have different sources from OS interruptions/preemptions, turbo frequency changes and similar things.
 
 In future, adaptive balancer versions will be added to make balancing faster without losing smoothing feature.
+
+***
+
+Provided that total work is wide enough, what can change the work-partitioning percentage of a device in run-time?
+
+* Turbo frequency oscillations
+* Manually overclocking
+* Total compute power of device
+* Communication bottlenecks(such as shared-pcie-lanes) and buffer copy overheads
+* Operating system interrupts
+* Asynchronous read/write/compute capabilities of device
+* Sharing device for other jobs (such as rendering with opengl-directx)
+* CPU's ability to(or not to) feed all devices
+* DMA capabilities(for mapping/unmapping==>streaming) of device and motherboard
