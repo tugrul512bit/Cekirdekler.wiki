@@ -9,6 +9,7 @@ This C++ project needs same resources as any other OpenCL-Hello-World example. T
  * https://www.fixstars.com/en/opencl/book/OpenCLProgrammingBook/developing-environment-setup/ (see bottom of page)
  * http://developer.amd.com/tools-and-sdks/opencl-zone/opencl-resources/introductory-tutorial-to-opencl/  (look for "building and running" part)
  * Even using Intel's "Code-Builder" addon for Visual Studio should work after some tweaks for KutuphaneCL.dll(CekirdeklerCPP).
+ * https://medium.com/@pratikone/opencl-on-visual-studio-configuration-tutorial-for-the-confused-3ec1c2b5f0ca (a good source)
 
 ***
 
