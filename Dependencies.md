@@ -4,6 +4,13 @@ Main project also uses KutuphaneCL.dll(64 bit again) in run-time that is generat
 
 https://github.com/tugrul512bit/CekirdeklerCPP
 
-This C++ project needs same resources as any other OpenCL-Hello-World example. The libraries of OpenCL from graphics card drivers or SDKs.
+This C++ project needs same resources as any other OpenCL-Hello-World example. The libraries of OpenCL from graphics card drivers or SDKs. There are many blogs and examples about that:
 
-Then, main project needs `System.Threading.dll` which is Microsoft's `Parallel.For` backwards compatibility libraries for .Net version 2.0. For now, project is usable with .Net versions 3.5+. Main repository contains these files(but not other dlls, which you generate after compiling Cekirdekler and CekirdeklerCPP).
+ * https://www.fixstars.com/en/opencl/book/OpenCLProgrammingBook/developing-environment-setup/ (see bottom of page)
+ * http://developer.amd.com/tools-and-sdks/opencl-zone/opencl-resources/introductory-tutorial-to-opencl/  (look for "building and running" part)
+
+***
+
+Then, main project needs `System.Threading.dll` which is Microsoft's `Parallel.For` backwards compatibility libraries for .Net version 2.0. For now, project is usable with .Net versions 3.5+. Main repository contains these files(but not other dlls, which you generate after compiling Cekirdekler and CekirdeklerCPP). Even works in a .Net 4.6.1 project without problems.
+
+Another important part to remember is that this is an OpenCL 1.2 program since it uses header files of version 1.2.
