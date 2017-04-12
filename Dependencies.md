@@ -16,3 +16,6 @@ This C++ project needs same resources as any other OpenCL-Hello-World example. T
 Then, main project needs `System.Threading.dll` which is Microsoft's `Parallel.For` backwards compatibility libraries for .Net version 2.0. For now, project is usable with .Net versions 3.5+. Main repository contains these files(but not other dlls, which you generate after compiling Cekirdekler and CekirdeklerCPP). Even works in a .Net 4.6.1 project without problems.
 
 Another important part to remember is that this is an OpenCL 1.2 program since it uses header files of version 1.2.
+
+***
+Users may need to uncheck "register for COM interop" in Cekirdekler.dll project to let C++ std::cout<<"..."<<std::endl; work.
