@@ -18,4 +18,8 @@ Then, main project needs `System.Threading.dll` which is Microsoft's `Parallel.F
 Another important part to remember is that this is an OpenCL 1.2 program since it uses header files of version 1.2.
 
 ***
-Users may need to uncheck "register for COM interop" in Cekirdekler.dll project to let KutuphaneCL.dll's exception message shown with std::cout<<"..."<<std::endl; 
+Developers may need to uncheck "register for COM interop" in Cekirdekler.dll project to let KutuphaneCL.dll's exception message shown with std::cout<<"..."<<std::endl; 
+
+Developers have to enable "unsafe" build option in Cekirdekler.dll project because ClArray uses pointer arithmetic to access array elements from C space.
+
+No side-effects has been seen with "optimize" option yet. 
