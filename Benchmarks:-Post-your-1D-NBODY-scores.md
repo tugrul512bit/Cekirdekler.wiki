@@ -1,6 +1,6 @@
 ```C#
             int numberOfParticles = 1024 * 32 ;
-            Cekirdekler.Hardware.ClPlatforms platforms = Cekirdekler.Hardware.ClPlatforms.all();
+            ClPlatforms platforms = ClPlatforms.all();
             var selectedDevices = platforms.devicesWithMostComputeUnits(true);
             selectedDevices.logInfo();
 
