@@ -1,0 +1,57 @@
+```C#
+            int numberOfParticles = 1024 * 32 ;
+            Cekirdekler.Hardware.ClPlatforms platforms = Cekirdekler.Hardware.ClPlatforms.all();
+            var selectedDevices = platforms.devicesWithMostComputeUnits(true);
+            selectedDevices.logInfo();
+
+            ClNumberCruncher gpu = new ClNumberCruncher(selectedDevices, @"
+                __kernel void algorithmTest(__global float4 * a,__global float4 * b)
+                { 
+                    int i=get_global_id(0);
+                    float4 accumulator1=(float4)(0.0f,0.0f,0.0f,0.0f);
+                    float4 accumulator2=(float4)(0.0f,0.0f,0.0f,0.0f);
+                    float4 accumulator3=(float4)(0.0f,0.0f,0.0f,0.0f);
+                    float4 accumulator4=(float4)(0.0f,0.0f,0.0f,0.0f);
+                    float4 a0_1=a[i];
+                    float4 a0_2=a0_1.s1230;
+                    float4 a0_3=a0_1.s2301;
+                    float4 a0_4=a0_1.s3012;
+                    for(int j=0;j<" + (numberOfParticles/4) + @";j++)
+                    {
+                         float4 a1=a[j];
+                         float4 difference1=a0_1-a1;
+                         accumulator1+=sqrt(difference1*difference1);
+                         float4 difference2=a0_2-a1;
+                         accumulator2+=sqrt(difference2*difference2);
+                         float4 difference3=a0_3-a1;
+                         accumulator3+=sqrt(difference3*difference3);
+                         float4 difference4=a0_4-a1;
+                         accumulator4+=sqrt(difference4*difference4);
+                    }
+                    b[i]+=(accumulator1+accumulator2+accumulator3+accumulator4);
+                }
+            ");
+            ClArray<float> f = new ClArray<float>(numberOfParticles);
+            f.numberOfElementsPerWorkItem = 4;
+            f.write = false;
+            f.partialRead = true;
+            ClArray<float> g = new ClArray<float>(numberOfParticles);
+            g.numberOfElementsPerWorkItem = 4;
+            g.read = false;
+            gpu.performanceFeed = true;
+            for (int i = 0; i < 100; i++)
+                f.nextParam(g).compute(gpu, 1, "algorithmTest", numberOfParticles/4, 64);
+```
+
+Development system:
+
+```
+Compute-ID: 1  ----- Load Distributions:  [.8%] - [99.2%] -------------------------------------------------------
+Device 0(stream): AMD FX(tm)-8150 Eight-Core Proce ||| time: 342.29ms, workitems: 64
+Device 1(gddr): Oland                              ||| time: 34.08ms, workitems: 8,128
+-----------------------------------------------------------------------------------------------------------------
+```
+
+it seems brute-force nbody algorithm overwhelms CPU. Maybe because of CPU not having enough registers for all threads, inevidably using RAM, even for __private opencl variables in kernel, maybe its just drivers. 
+
+So, taking only R7-240, it is computing 32 giga-square-roots-per-second.
