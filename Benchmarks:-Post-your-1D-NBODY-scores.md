@@ -34,7 +34,6 @@
             ClArray<float> f = new ClArray<float>(numberOfParticles);
             f.numberOfElementsPerWorkItem = 4;
             f.write = false;
-            f.partialRead = true;
             ClArray<float> g = new ClArray<float>(numberOfParticles);
             g.numberOfElementsPerWorkItem = 4;
             g.read = false;
