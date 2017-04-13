@@ -24,10 +24,25 @@ now with v1.1.x+, it can be chosen using `Hardware` namespace like in these exam
      var devices = platforms.platformsIntel().gpus().devicesWithMostComputeUnits()[0];
      var devices2 = platforms.platformsIntel().cpus().devicesWithMostComputeUnits()[0];
      var devices3= devices+devices2;
+```
+
 
 For CPU devices, less number of cores can be chosen by device partition:
 
+```C#
    platforms.platformsAmd().cpus(true); // N-1 cores
    platforms.platformsAmd().cpus(true,streamOnOff,5); // min(5,N-1) cores
- 
+```
+
+***
+
+v1.1.7+ features nbody performance related device reordering:
+
+```C#
+Cekirdekler.Hardware.ClPlatforms platforms = Cekirdekler.Hardware.ClPlatforms.all();
+var selectedDevices = platforms.platformsAmd().devicesAmd().devicesWithHighestDirectNbodyPerformance();
+```
+here first device is the best nbody performer.
+```C#
+selectedDevices[0]
 ```
