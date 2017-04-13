@@ -1,7 +1,7 @@
 Load balancer uses a type of **successive over-relaxation** method that works over iterations for convergence to stability. To see it in action, `performanceFeed` property of number cruncher is set:
 ```C#
             ClNumberCruncher cr = new ClNumberCruncher(
-                AcceleratorType.GPU|AcceleratorType.CPU, // 2 devices to distribute load 
+                AcceleratorType.GPU|AcceleratorType.CPU, // 2 devices types to distribute load 
                 @"
                     __kernel void loadBalanceTest(__global float * a)
                     {
