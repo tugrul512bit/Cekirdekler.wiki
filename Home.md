@@ -32,3 +32,4 @@ This is how a hello-world looks like in C#:
             array.compute(cr, 1, "hello", 1000, 100); 
 ```
 
+For now, only OpenCL 1.2 versions of platforms and their devices are chosen by this API. In future, will get update for next versions.
