@@ -13,3 +13,5 @@ public override void Write(char value)
 public override void Write(char[] value, int index, int count) 
 public override Encoding Encoding 
 ```
+
+Even if this works, Unity's console window doesn't show immediate output, but only shown when user clicks a row. Also outputting performance log to console is slow. Disabling "performance report" decreases a good amount of iteration latency. 
