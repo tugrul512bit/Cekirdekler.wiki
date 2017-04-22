@@ -54,3 +54,13 @@ Device 1(gddr): Oland                              ||| time: 34.08ms, workitems:
 it seems brute-force nbody algorithm overwhelms CPU. Maybe because of CPU not having enough registers for all threads, inevidably using RAM, even for __private opencl variables in kernel, maybe its just drivers. 
 
 So, taking only R7-240, it is computing 32 giga-square-roots-per-second.
+
+***
+
+Amd RX550:
+
+```
+Compute-ID: 1  ----- Load Distributions:  [100.0%] --------------------------------------------------------------
+Device 0(gddr): gfx804                             ||| time: 11.86ms, workitems: 8,192
+-----------------------------------------------------------------------------------------------------------------
+```
