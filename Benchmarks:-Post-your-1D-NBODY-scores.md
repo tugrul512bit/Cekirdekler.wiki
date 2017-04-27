@@ -64,3 +64,16 @@ Compute-ID: 1  ----- Load Distributions:  [100.0%] -----------------------------
 Device 0(gddr): gfx804                             ||| time: 11.86ms, workitems: 8,192
 -----------------------------------------------------------------------------------------------------------------
 ```
+
+***
+
+Amd RX-550(beta drivers) and R7-240:
+
+```
+Compute-ID: 1  ----- Load Distributions:  [71.9%] - [28.1%] -----------------------------------------------------
+Device 0(gddr): gfx804                             ||| time: 9.15ms, workitems: 5,888
+Device 1(gddr): Oland                              ||| time: 9.25ms, workitems: 2,304
+-----------------------------------------------------------------------------------------------------------------
+```
+
+RX550 has 512 cores at 1300MHz while R7_240 has 320 cores at 900MHz. Estimated performances: 2.3x + 1x. Benchmark result: 72/28 =  nearly 2.6x. RX must have some architectural optimizations or it must be the 112GB/s bandwidth instead of 25GB/s of R7-240.
