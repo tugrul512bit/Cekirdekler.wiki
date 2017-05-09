@@ -78,6 +78,8 @@ To get the results sooner(while it doesn't change the throughput), data may not 
 Examples:
 
 ```C#
+M is number of stages in the pipeline.
+
 if(pipeline.pushData(new object[] { arrayToGetData }, new object[] { arrayToReceiveResult }))
 {
     Console.WriteLine("Extra client arrays for both inputs and outputs of pipeline");
@@ -106,5 +108,8 @@ if(pipeline.pushData())
     Console.WriteLine("input arrays of first stage and output arrays of last stage are directly accessed"); 
 }
 
-
 ```
+***
+Note: only horizontal(and linear) pipelines are supported for now. Future versions will include multi-layered stages(that run concurrently to each other)
+
+
