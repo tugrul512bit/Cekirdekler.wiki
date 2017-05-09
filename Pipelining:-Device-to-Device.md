@@ -56,3 +56,5 @@ var pipeline = add.makePipeline(); // creates a 2-stage pipeline out of add and 
 ```C#
 pipeline.pushData(new object[] { arrayToGetData }, new object[] { arrayToReceiveResult })
 ```
+
+pushData() method returns a boolean value indicating that the result is ready or not. If true, the first input values has been computed on all pipeline stages and already copied to output array(or any result array given by client code).
