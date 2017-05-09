@@ -72,3 +72,39 @@ if(pipeline.pushData(new object[] { arrayToGetData }, new object[] { arrayToRece
 **arrayToGetData:** is given in an array of object that must be exact same length and type of the input array of first stage. If there are multiple input arrays in the first stage, then there has to be multiple arrays given as an array of objects.
 
 **arrayToReceiveResult:** is a target for copying results from last stage's output arrays. Similar to input arrays, output arrays has to be same type and length with this receiver array.
+
+To get the results sooner(while it doesn't change the throughput), data may not be pushed and popped, instead, input-output arrays of first(and last) stages can be directly accessed. Not using the pushData method's parameters makes the pipeline not flip the double buffers at the both ends of pipeline. This way, a result can be taken 2 iterations quicker.
+
+Examples:
+
+```C#
+if(pipeline.pushData(new object[] { arrayToGetData }, new object[] { arrayToReceiveResult }))
+{
+    Console.WriteLine("Extra client arrays for both inputs and outputs of pipeline");
+    Console.WriteLine("Needs M*2+1 iterations");  
+    Console.WriteLine("arrayToGetData  and arrayToReceiveResult are used");  
+}
+
+if(pipeline.pushData(null, new object[] { arrayToReceiveResult }))
+{
+    Console.WriteLine("Extra client arrays for only outputs of pipeline");
+    Console.WriteLine("Needs M*2 iterations"); 
+    Console.WriteLine("input arrays of first stage are directly accessed");   
+}
+
+if(pipeline.pushData(new object[] { arrayToGetData }))
+{
+    Console.WriteLine("Extra client arrays for only inputs pipeline");
+    Console.WriteLine("Needs M*2 iterations");  
+    Console.WriteLine("output arrays of last stage are directly accessed");
+}
+
+if(pipeline.pushData())
+{
+    Console.WriteLine("Extra client arrays for both inputs and outputs of pipeline");
+    Console.WriteLine("Needs M*2+1 iterations"); 
+    Console.WriteLine("input arrays of first stage and output arrays of last stage are directly accessed"); 
+}
+
+
+```
