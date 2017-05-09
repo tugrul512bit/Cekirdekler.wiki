@@ -4,3 +4,4 @@ To bypass difficulties of partitioning of multiple non-partitionable kernels, ve
  
 This is how it works:
 
+![](https://github.com/tugrul512bit/Cekirdekler/blob/master/deviceToDevicePipeline.gif)
