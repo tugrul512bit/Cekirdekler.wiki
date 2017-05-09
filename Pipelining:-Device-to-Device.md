@@ -102,7 +102,7 @@ if(pipeline.pushData(new object[] { arrayToGetData }))
 if(pipeline.pushData())
 {
     Console.WriteLine("Extra client arrays for both inputs and outputs of pipeline");
-    Console.WriteLine("Needs M*2+1 iterations"); 
+    Console.WriteLine("Needs M*2-1 iterations"); 
     Console.WriteLine("input arrays of first stage and output arrays of last stage are directly accessed"); 
 }
 
