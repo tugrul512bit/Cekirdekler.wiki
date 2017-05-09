@@ -57,4 +57,16 @@ var pipeline = add.makePipeline(); // creates a 2-stage pipeline out of add and 
 pipeline.pushData(new object[] { arrayToGetData }, new object[] { arrayToReceiveResult })
 ```
 
-pushData() method returns a boolean value indicating that the result is ready or not. If true, the first input values has been computed on all pipeline stages and already copied to output array(or any result array given by client code).
+pushData() method returns a boolean value indicating that the result is ready or not. If true, the first input values has been computed on all pipeline stages and already copied to output array(or any result array given by client code). So it can be directly used like this:
+
+```C#
+if(pipeline.pushData(new object[] { arrayToGetData }, new object[] { arrayToReceiveResult }))
+{
+    Console.WriteLine("First result is ready!");
+    // uses the result for other tasks when its ready (instead of garbage results for the first N iterations)
+}
+```
+
+**arrayToGetData:** is given in an array of object that must be exact same length and type of the input array of first stage. If there are multiple input arrays in the first stage, then there has to be multiple arrays given as an array of objects.
+
+**arrayToReceiveResult:** is a target for copying results from last stage's output arrays. Similar to input arrays, output arrays has to be same type and length with this receiver array.
