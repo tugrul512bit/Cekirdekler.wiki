@@ -8,7 +8,7 @@ This is how it works:
 
 Creating a pipeline needs the stages to be created first. A pipeline stage is created with kernels, input-output(and hidden for sequential logic) buffers and a device.
 
-Pipeline stage for addition of "1" to array elements:
+**Pipeline stage for addition of "1" to array elements:**
 
 ```C#
 Hardware.ClDevices gpu1 = Hardware.ClPlatforms.all().devicesWithMostComputeUnits()[0];
@@ -26,7 +26,7 @@ __kernel void vecAdd(__global float * input, __global float * output)
 }", "vecAdd", new int[] { 1024/*global range*/ }, new int[] { 256/* local range*/ }); 
 ```
 
-pipeline stage for multiplication of array elements by 5:
+**pipeline stage for multiplication of array elements by 5:**
 
 ```C#
 Hardware.ClDevices gpu2 = Hardware.ClPlatforms.all().devicesWithMostComputeUnits()[1];
@@ -42,4 +42,17 @@ __kernel void vecMul(__global float * input, __global float * output)
     int id=get_global_id(0); 
     output[id]=input[id]*5.0f; 
 }", "vecMul", new int[] { 1024/*global range*/ }, new int[] { 256/* local range*/ }); 
+```
+
+**building a pipeline from add+mul stages:**
+
+```C#
+add.prependToStage(mul); // prepends add stage to mul stage
+var pipeline = add.makePipeline(); // creates a 2-stage pipeline out of add and mul.
+```
+
+**pushing data to pipeline:**
+
+```C#
+pipeline.pushData(new object[] { arrayToGetData }, new object[] { arrayToReceiveResult })
 ```
