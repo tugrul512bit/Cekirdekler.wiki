@@ -51,11 +51,13 @@ add.prependToStage(mul); // prepends add stage to mul stage
 var pipeline = add.makePipeline(); // creates a 2-stage pipeline out of add and mul.
 ```
 
-**pushing data to pipeline:**
+**pushing data to pipeline actually runs it:**
 
 ```C#
 pipeline.pushData(new object[] { arrayToGetData }, new object[] { arrayToReceiveResult })
 ```
+
+so the pushed data travels further in the pipeline at each pushData() method call until it arrives to target(result) array.
 
 pushData() method returns a boolean value indicating that the result is ready or not. If true, the first input values has been computed on all pipeline stages and already copied to output array(or any result array given by client code). So it can be directly used like this:
 
