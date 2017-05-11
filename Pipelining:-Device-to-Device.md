@@ -58,7 +58,7 @@ add.prependToStage(mul); // prepends add stage to mul stage
 var pipeline = add.makePipeline(); // creates a 2-stage pipeline out of add and mul.
 ```
 
-makePipeline() method also initializes all stages with the specified initializer kernels and thier range values.
+makePipeline() method also initializes all stages with the specified initializer kernels and their range values in the initializerKernel() methods of stages.
 
 **pushing data to pipeline actually runs it:**
 
