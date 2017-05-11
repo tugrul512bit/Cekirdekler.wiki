@@ -44,12 +44,21 @@ __kernel void vecMul(__global float * input, __global float * output)
 }", "vecMul", new int[] { 1024/*global range*/ }, new int[] { 256/* local range*/ }); 
 ```
 
+**setting the initializing parameters for a stage:**
+
+```C#
+stage.initializerKernel("kernelName1 kernelName2;kernelName3,kernelName4", new int[] { N,N,N/2,N/4 }, new int[] { 256,256,256,256 });
+```
+names of the initializer kernels indicate the functions defined in addKernels() method. N is global range of each kernel, 256 is a trivial example of local range for kernels
+
 **building a pipeline from add+mul stages:**
 
 ```C#
 add.prependToStage(mul); // prepends add stage to mul stage
 var pipeline = add.makePipeline(); // creates a 2-stage pipeline out of add and mul.
 ```
+
+makePipeline() method also initializes all stages with the specified initializer kernels and thier range values.
 
 **pushing data to pipeline actually runs it:**
 
