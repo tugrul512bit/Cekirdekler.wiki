@@ -122,11 +122,12 @@ Note: only horizontal(and linear) pipelines are supported for now. Future versio
 ***
 Revisiting rules: 
 
- * input arrays given as parameter in pushData method must match with the first stage input arrays by their types and number (and order).
- * output arrays given as parameter in pushData method must match with the last stage output arrays by their types and number (and order).
- * if any pushData parameter is given null value, results for an input is computed 1 iteration sooner but the output or the input may need to be taken/put as a direct access to arrays of stages. 
+ * Input arrays given as parameter in pushData method must match with the first stage input arrays by their types and number (and order).
+ * Output arrays given as parameter in pushData method must match with the last stage output arrays by their types and number (and order).
+ * If any pushData parameter is given null value, results for an input is computed 1 iteration sooner but the output or the input may need to be taken/put as a direct access to arrays of stages. 
  * "numberOfArrayElementsPerWorkItem" field of each input-ouput array per stage is important for copying whole array to-from a device. A byte array with "12" as the field is a proper input for a float3 array (4 from float type, 3 from float3's width, multiplication gives 12 bytes per float3 element)
- * inputs, hidden arrays(for sequential logic) and outputs must be added with the same order of kernel functions arguments.
+ * Inputs, hidden arrays(for sequential logic) and outputs must be added with the same order of kernel functions arguments.
+ * Hidden arrays do not move data to other arrays. They also don't have duplicates and used for sequential logic per stage.
 
 
 
