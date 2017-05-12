@@ -186,5 +186,21 @@ stage.addInputBuffers(input1);
 must map to
 
 ```C#
-__kernel void test(input3,input2,hidden1,...){}
+__kernel void test(input3,input2,input1,...){}
 ```
+
+***
+
+
+```C#
+stage.addOutputBuffers(output3);
+stage.addOutputBuffers(output2);
+stage.addOutputBuffers(output1);
+```
+
+must map to
+
+```C#
+__kernel void test(..., output3,output2,output1){}
+```
+
