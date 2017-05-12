@@ -17,7 +17,7 @@ x.ToArray() // returns a copy as a C# array
 
 In the hello world page, there was a sample buffer used with the number cruncher like:
 ```C#
-     Cekirdekler.ClArray<byte> array = new Cekirdekler.ClArray<byte>(1000);
+     ClArray<byte> array = new ClArray<byte>(1000);
      array.compute(numberCruncher, 1, "hello", 1000, 100); 
 ```
 this usage implicitly **copies whole array** to all devices (actually duplicates it), then computes in all devices, then gets **partial results** back from all devices. Results are partial because this library was written "embarrassingly parallel algorithms" in mind. Each device generates its own partial result to make it a full array in the end.
@@ -34,7 +34,7 @@ To be able to control which array does what type of copy, one needs to alter som
 
 ***
 ```C#
-     Cekirdekler.ClArray<byte> array = new Cekirdekler.ClArray<byte>(1000);
+     ClArray<byte> array = new ClArray<byte>(1000);
      array.read = false;
      array.compute(numberCruncher, 1, "hello", 1000, 100); 
 ```
@@ -42,7 +42,7 @@ unsetting the `read` flag makes the array **output-only** which means, the kerne
 
 ***
 ```C#
-     Cekirdekler.ClArray<byte> array = new Cekirdekler.ClArray<byte>(1000);
+     ClArray<byte> array = new ClArray<byte>(1000);
      array.read = false;
      array.write = false;
      array.compute(numberCruncher, 1, "hello", 1000, 100);
@@ -53,7 +53,7 @@ unsetting both `read` and `write` flags means this compute operation will use ea
 
 Default values for `read`,`partialRead` and `write` flags are `true`,`false` and `true` respectively.
 ```C#
-     Cekirdekler.ClArray<byte> array = new Cekirdekler.ClArray<byte>(1000);
+     ClArray<byte> array = new ClArray<byte>(1000);
      array.partialRead = true;
      array.compute(numberCruncher, 1, "hello", 1000, 100); 
 ```
@@ -69,7 +69,7 @@ here setting the `partialRead` flag makes cruncher copy the array to devices in 
                 ");
 ```
 ```C#
-            Cekirdekler.ClArray<byte> array = new Cekirdekler.ClArray<byte>(1000);
+            ClArray<byte> array = new ClArray<byte>(1000);
             for (int i = 0; i < 1000; i++)
                 array[i] = 55;
             array.partialRead = true;
