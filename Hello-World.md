@@ -2,15 +2,15 @@ As with programming tradition, here is a hello world program that is doing nothi
 
 
 ```C#
-            Cekirdekler.ClNumberCruncher cr = new Cekirdekler.ClNumberCruncher(
-                Cekirdekler.AcceleratorType.GPU, @"
+            ClNumberCruncher cr = new ClNumberCruncher(
+                AcceleratorType.GPU, @"
                     __kernel void hello(__global char * arr)
                     {
                         printf(""hello world"");
                     }
                 ");
 
-            Cekirdekler.ClArray<byte> array = new Cekirdekler.ClArray<byte>(1000);
+            ClArray<byte> array = new ClArray<byte>(1000);
             array.compute(cr, 1, "hello", 1000, 100); 
 ```
 
