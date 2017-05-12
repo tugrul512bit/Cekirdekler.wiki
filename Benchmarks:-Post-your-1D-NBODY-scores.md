@@ -76,4 +76,15 @@ Device 1(gddr): Oland                              ||| time: 9.25ms, workitems: 
 -----------------------------------------------------------------------------------------------------------------
 ```
 
+
 RX550 has 512 cores at 1300MHz while R7_240 has 320 cores at 900MHz. Estimated performances: 2.3x + 1x. Benchmark result: 72/28 =  nearly 2.6x. RX must have some architectural optimizations or it must be the 112GB/s bandwidth instead of 25GB/s of R7-240.
+
+***
+
+Nvidia GTX-660ti:
+
+```
+Compute-ID: 1 ----- Load Distributions: [100.0%] -------------------------------------------------------------- 
+Device 0(gddr): GeForce GTX 660 Ti ||| time: 12.5ms, workitems: 8,192 
+----------------------------------------------------------------------------------------------------------------- 
+```
