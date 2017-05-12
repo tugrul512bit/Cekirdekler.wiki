@@ -169,3 +169,22 @@ write pro: output data is preserved for all kernels, can be used just as another
 
 write con: excessive writes become a bottleneck and latest kernel overwrites the previous data.
 
+For now, kernel definition must have this pattern for parameters:
+
+```C#
+__kernel void test(input1,input2,hidden1,hidden2,hidden3,output1,output2){}
+```
+
+and orders of inputs in themselves must be same as host-side input additions, same as hidden and output arrays.
+
+```C#
+stage.addInputBuffers(input3);
+stage.addInputBuffers(input2);
+stage.addInputBuffers(input1);
+```
+
+must map to
+
+```C#
+__kernel void test(input3,input2,hidden1,...){}
+```
