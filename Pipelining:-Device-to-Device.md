@@ -128,7 +128,27 @@ Revisiting rules:
  * "numberOfArrayElementsPerWorkItem" field of each input-ouput array per stage is important for copying whole array to-from a device. A byte array with "12" as the field is a proper input for a float3 array (4 from float type, 3 from float3's width, multiplication gives 12 bytes per float3 element)
  * Inputs, hidden arrays(for sequential logic) and outputs must be added with the same order of kernel functions arguments.
  * Hidden arrays do not move data to other arrays. They also don't have duplicates and used for sequential logic per stage.
+ * (v1.2.3+) Kernel names can be separated with " ",",",";" and new line character. They run in the order they are written and use the global-local range values from the int array parameters in same method call for the execution. When some of them are separated with "@" character, those group of kernels are run at once without extra sync points between them. So using "@" character decreases number of both array copies and abundant sync points to decrease total latency of kernels. When kernel name separation is done without "@", first kernel should use input array(and optionally hidden array), intermediate kernels should use hidden arrays, last kernel should use output array(also optionally hidden array) since name separators other than "@" reads same input arrays and writes same output arrays repeatedly because device to device pipeline is meant for single kernel per device. "@" separated kernel names use same global and local ranges so the number of global and local ranges must be 1 for all of them. Example:
 
+```C#
+            mulFunctionStage.addKernels(@"
+                __kernel void init(__global double * input,__global double * sequentialLogic, __global double * output)
+                {
+                    int threadId=get_global_id(0);
+                    sequentialLogic[threadId]+=0.1;
+                }
+
+                __kernel void sqrtFunction(__global double * input,__global double * sequentialLogic, __global double * output)
+                {
+                    int threadId=get_global_id(0);
+                    output[threadId]=sqrt(input[threadId])+sequentialLogic[threadId];
+                }", "sqrtFunction@init@init@init@init", new int[] { N}, new int[] { 256});
+```
+
+here a sqrtFunction kernel and 4x init functions use same N value as global range and 256 as local range values. If different separations are mixed:
+
+* "sqrtFunction@init@init@init@init someMoreKernels", new int[] { N,M}, new int[] { 256,128}
+* "a@b c@d,e@e;f f", new int[]{K/*@*/,L/*@*/,M/*@*/,N,N},new int[]{64/*@*/,64/*@*/,256/*@*/,128,256}
 
 
 
