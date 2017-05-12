@@ -151,6 +151,21 @@ here a sqrtFunction kernel and 4x init functions use same N value as global rang
 "sqrtFunction@init@init@init@init someMoreKernels", new int[] { N,M}, new int[] { 256,128}
 "a@b c@d,e@e;f f", new int[]{K/*@*/,L/*@*/,M/*@*/,N,N},new int[]{64/*@*/,64/*@*/,256/*@*/,128,256}
 ```
- * Separating kernel names with " ",",",";" and new line char makes each kernel execution re-read the input values (so no harm to change them by first kernels). "@" separation makes all those kernel names read the input only once, write result only once, so changing the input arrray at first kernel affects the next kernels in same group with names separated by "@" character. Similarly, additively changing output arrays in all kernels affect the final output with "@". Additively changing output arrays with kernels separated with " ",",",";", nl destroys first output results and only keeps the last kernel output. So no harm in changing output with first kernels as it will be overwritten by last kernel. 
+Separating kernel names with " ",",",";" and new line char makes each kernel execution re-read the input values (so no harm to change them by first kernels). "@" separation makes all those kernel names read the input only once, write result only once, so changing the input arrray at first kernel affects the next kernels in same group with names separated by "@" character. Similarly, additively changing output arrays in all kernels affect the final output with "@". Additively changing output arrays with kernels separated with " ",",",";", nl destroys first output results and only keeps the last kernel output. So no harm in changing output with first kernels as it will be overwritten by last kernel. 
 
+**TL;DR;**
+
+```C#
+   "kernel1       kernel2@kernel3@kernel4      kernel5       kernel6@kernel7"
+   read  write   read                 write   read  write   read           write
+
+```
+
+read pro: input read operations renew the inputs in device so changing them in kernels can't harm next kernel groups.
+
+read con: excessive reads become a bottleneck
+
+write pro: output data is preserved for all kernels, can be used just as another hidden kernel for sequential-logic.
+
+write con: excessive writes become a bottleneck and latest kernel overwrites the previous data.
 
