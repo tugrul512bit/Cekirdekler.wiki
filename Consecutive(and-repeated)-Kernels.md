@@ -147,8 +147,10 @@ so for the device side, computing a 1024 thread kernel with just a byte incremen
 * Workitems: ```1024*1024```, repeat count: ```1000```, repeat kernel enabled,  result: ```Elapsed time=170 ms```
 * Workitems: ```4*1024*1024```, repeat count: ```1000```, result: ```Elapsed time=303 ms```
 * Workitems: ```4*1024*1024```, repeat count: ```1000```, repeat kernel enabled,  result: ```Elapsed time=294 ms```
+* For loop with 1000 iterations containing a 4M-threaded-vecAdd kernel compute() and a 256-threaded-vecAddNextStep kernel compute():  ```Elapsed time=677 ms```
 
-the increased the amount work hides the "iteration transition" function latency behind the "error" of time measurement. Otherwise 2000 kernel executions shouldn't be faster than just 1000 kernel executions.
+
+the increased the amount work hides the "iteration transition" function latency behind the "error" of time measurement. Otherwise 2000 kernel executions shouldn't be faster than just 1000 kernel executions. Even with 4M threads, moving from for loop to repeat feature cuts %55 of latency because of embedding the iteration kernel in the single process.
 
 
 
