@@ -39,9 +39,39 @@ this effectively means
 ```
 READ-DATA ---> kernel reinitializeCounters kernel reinitializeCounters .... kernel reinitializeCounters ---> WRITE-RESULTS
 ```
-where "kernel" can be just a single kernel or a list of kernels separated by delimiter characters such as space and comma.
+where "kernel" can be just a single kernel or a list of kernels separated by delimiter characters such as space and comma. The repeatKernelName kernel is executed with global range = local range parameter to have minimum latency cost on overall compute overhead. This means only single work group is executed because this is intended to re-initialize just a few values between every iteration of N-repeats. 
 
 When kernel repeat number is on the order of thousands, it saves nearly %50 of the compute time for light workloads. Here is a comparison between for-loop version and a "repeat" featured version:
 
+Old way:
+
+```C#
+ClArray<byte> data0 = new ClArray<byte>(1024);
+ClNumberCruncher cr = new ClNumberCruncher((ClPlatforms.all().gpus()[1]), @"
+    __kernel void vecAdd(__global unsigned char * data)
+    {
+        int id=get_global_id(0);
+        data[id]++; 
+    }
+
+    __kernel void vecAddNextStep(__global unsigned char * data)
+    {
+       int id=get_global_id(0);
+       data[id]--;
+    }
+");
+if (cr.errorCode() != 0)
+   Console.WriteLine(cr.errorMessage());
+data0.compute(cr, 1, "vecAdd", 1024);
+data0.read = false;
+data0.write = false;
+benchStart();
+cr.repeatCount = 1; // default, no init kernel will be used
+cr.repeatKernelName = ""; // default, init data between iterations
+for (int i=0;i< 10000; i++)
+   data0.compute(cr, 1, "vecAdd", 1024);
+cr.repeatCount = 1;
+benchStop();
+```
 
 
