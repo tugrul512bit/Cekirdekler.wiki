@@ -141,10 +141,14 @@ benchStop();
 ```
 Result: ```Elapsed time=72 ms```
 
-so for the device side, computing a 1024 thread kernel with just a byte increment operation per thread is not very different than 256 thread kernel. The difference of timing (1024 thread vs 256 thread) is less than C# stopwatch time measurement error. Maybe nanoseconds level. To see the actual time difference of "reinitializer kernel" and "vecAdd", increasing work size can be increased:
+so for the device side, computing a 1024 thread kernel with just a byte increment operation per thread is not very different than 256 thread kernel. The difference of timing (1024 thread vs 256 thread) is less than C# stopwatch time measurement error. Maybe nanoseconds level. To see the actual time difference of "reinitializer kernel" and "vecAdd", work size can be increased:
 
 * Workitems: ```1024*1024```, repeat count: ```1000```, result: ```Elapsed time=153 ms```
 * Workitems: ```1024*1024```, repeat count: ```1000```, repeat kernel enabled,  result: ```Elapsed time=170 ms```
+* Workitems: ```4*1024*1024```, repeat count: ```1000```, result: ```Elapsed time=303 ms```
+* Workitems: ```4*1024*1024```, repeat count: ```1000```, repeat kernel enabled,  result: ```Elapsed time=294 ms```
+
+the increased the amount work hides the "iteration transition" function latency behind the "error" of time measurement. Otherwise 2000 kernel executions shouldn't be faster than just 1000 kernel executions.
 
 
 
