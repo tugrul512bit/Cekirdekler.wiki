@@ -100,7 +100,7 @@ data0.compute(cr, 1, "vecAdd", 1024);
 data0.read = false;
 data0.write = false;
 benchStart();
-cr.repeatCount = 10000; // default, no init kernel will be used
+cr.repeatCount = 10000; 
 cr.repeatKernelName = ""; // default, init data between iterations
 
 data0.compute(cr, 1, "vecAdd", 1024);
@@ -110,5 +110,40 @@ benchStop();
 ```
 so the only change is moving the for loop iterations value to the repeatCount field. 
 Result: ```Elapsed time=36 ms```
+
+This is 60 times faster. Reducing unnecessary host-device synchronizations helps noticably when kernel workload is light as in the example. Since iteration initializer kernel is run with only single work group, it adds minimal latency:
+
+```C#
+ClArray<byte> data0 = new ClArray<byte>(1024);
+ClNumberCruncher cr = new ClNumberCruncher((ClPlatforms.all().gpus()[0]), @"
+    __kernel void vecAdd(__global unsigned char * data)
+    {
+        int id=get_global_id(0);
+        data[id]++; 
+    }
+
+    __kernel void vecAddNextStep(__global unsigned char * data)
+    {
+       int id=get_global_id(0);
+       data[id]--;
+    }
+");
+if (cr.errorCode() != 0)
+   Console.WriteLine(cr.errorMessage());
+data0.compute(cr, 1, "vecAdd", 1024);
+data0.read = false;
+data0.write = false;
+benchStart();
+cr.repeatCount = 10000; 
+cr.repeatKernelName = "vecAddNextStep"; // now this runs 10000 times too, with just 256 threads (default here)
+
+data0.compute(cr, 1, "vecAdd", 1024);
+
+cr.repeatCount = 1;
+benchStop();
+```
+Result: ```Elapsed time=72 ms```
+
+so for the device side, computing a 1024 thread kernel with just a byte increment operation per thread is not very different than 256 thread kernel. The difference of timing (1024 thread vs 256 thread) is less than C# stopwatch time measurement error. Maybe nanoseconds level. To see the actual time difference of "reinitializer kernel" and "vecAdd", increasing work size can be increased to 32M elements:
 
 
