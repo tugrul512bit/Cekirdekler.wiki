@@ -64,7 +64,6 @@ ClNumberCruncher cr = new ClNumberCruncher((ClPlatforms.all().gpus()[0]), @"
 ");
 if (cr.errorCode() != 0)
    Console.WriteLine(cr.errorMessage());
-data0.compute(cr, 1, "vecAdd", 1024);
 data0.read = false;
 data0.write = false;
 benchStart();
@@ -96,7 +95,6 @@ ClNumberCruncher cr = new ClNumberCruncher((ClPlatforms.all().gpus()[0]), @"
 ");
 if (cr.errorCode() != 0)
    Console.WriteLine(cr.errorMessage());
-data0.compute(cr, 1, "vecAdd", 1024);
 data0.read = false;
 data0.write = false;
 benchStart();
@@ -130,7 +128,6 @@ ClNumberCruncher cr = new ClNumberCruncher((ClPlatforms.all().gpus()[0]), @"
 ");
 if (cr.errorCode() != 0)
    Console.WriteLine(cr.errorMessage());
-data0.compute(cr, 1, "vecAdd", 1024);
 data0.read = false;
 data0.write = false;
 benchStart();
@@ -144,6 +141,11 @@ benchStop();
 ```
 Result: ```Elapsed time=72 ms```
 
-so for the device side, computing a 1024 thread kernel with just a byte increment operation per thread is not very different than 256 thread kernel. The difference of timing (1024 thread vs 256 thread) is less than C# stopwatch time measurement error. Maybe nanoseconds level. To see the actual time difference of "reinitializer kernel" and "vecAdd", increasing work size can be increased to 32M elements:
+so for the device side, computing a 1024 thread kernel with just a byte increment operation per thread is not very different than 256 thread kernel. The difference of timing (1024 thread vs 256 thread) is less than C# stopwatch time measurement error. Maybe nanoseconds level. To see the actual time difference of "reinitializer kernel" and "vecAdd", increasing work size can be increased:
+
+* Workitems: ```1024*1024```, repeat count: ```1000```, result: ```Elapsed time=153 ms```
+* Workitems: ```1024*1024```, repeat count: ```1000```, repeat kernel enabled,  result: ```Elapsed time=170 ms```
+
+
 
 
