@@ -78,5 +78,5 @@ If one passes array `array1` into compute method, it recognizes the array if it 
 ***
 
 `atomic functions`
-* They work only inside a kernel. When pipelining is activated, it does multiple kernel executions both concurrently and serially, so if atomics are needed, pipelining should be disabled.
+* They work only inside a kernel. When pipelining(host to device, not device-to-device) is activated, it does multiple kernel executions both concurrently and serially, so if atomics are needed, pipelining should be disabled.
 * Multiple devices are not aware of other devices' atomic functions, just like pipelining, corrupts usage of atomic functions. 
