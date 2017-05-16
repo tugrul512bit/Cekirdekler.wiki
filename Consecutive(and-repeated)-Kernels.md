@@ -27,5 +27,21 @@ To repeat kernels, repeat count value needs to be specified before the compute m
 ```C#
 numberCruncher.repeatCount=N;
 ```
-this value is 1 by default and can't be zero or negative(even if set, corrects to 1)
+this value is 1 by default and can't be zero or negative(even if set, corrects to 1).
+
+To repeate kernels with a parameter changer kernel (such as resetting a single counter value or a trivial variable only) at the end of each repeat iteration, a kernel name needs to be specified for number cruncher object:
+
+```C#
+numberCruncher.repeatKernelName="reinitializeCounters";
+```
+this effectively means
+
+```
+READ-DATA ---> kernel reinitializeCounters kernel reinitializeCounters .... kernel reinitializeCounters ---> WRITE-RESULTS
+```
+where "kernel" can be just a single kernel or a list of kernels separated by delimiter characters such as space and comma.
+
+When kernel repeat number is on the order of thousands, it saves nearly %50 of the compute time for light workloads. Here is a comparison between for-loop version and a "repeat" featured version:
+
+
 
