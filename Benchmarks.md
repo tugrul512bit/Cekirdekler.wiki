@@ -2,7 +2,7 @@
 
 ## Device Performance
 
-Generally adding just 1 CPU-core to a GPU doesn't add more performance, but decrease it if data doesn't fit cache and both devices share same memory.  
+Generally adding just 1 CPU-core to a GPU doesn't add more performance, but decrease it if data doesn't fit cache and both devices share same memory.  I wish I had a VEGA or VOLTA GPU to compare but these are all I've got.
 
 **Celeron N3060 with 2 cores @1.6GHz and 1 iGPU(HD-400) with 12 cores @600MHz (laptop on battery):**
 
