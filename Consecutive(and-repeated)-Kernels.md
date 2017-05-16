@@ -41,13 +41,15 @@ READ-DATA ---> kernel reinitializeCounters kernel reinitializeCounters .... kern
 ```
 where "kernel" can be just a single kernel or a list of kernels separated by delimiter characters such as space and comma. The repeatKernelName kernel is executed with global range = local range parameter to have minimum latency cost on overall compute overhead. This means only single work group is executed because this is intended to re-initialize just a few values between every iteration of N-repeats. 
 
+Repeating option doesn't synchronize between multiple devices. It repeats in-device only.
+
 When kernel repeat number is on the order of thousands, it saves nearly %50 of the compute time for light workloads. Here is a comparison between for-loop version and a "repeat" featured version:
 
 Old way:
 
 ```C#
 ClArray<byte> data0 = new ClArray<byte>(1024);
-ClNumberCruncher cr = new ClNumberCruncher((ClPlatforms.all().gpus()[1]), @"
+ClNumberCruncher cr = new ClNumberCruncher((ClPlatforms.all().gpus()[0]), @"
     __kernel void vecAdd(__global unsigned char * data)
     {
         int id=get_global_id(0);
@@ -73,5 +75,6 @@ for (int i=0;i< 10000; i++)
 cr.repeatCount = 1;
 benchStop();
 ```
+result: ```Elapsed time=1902 ms```
 
 
