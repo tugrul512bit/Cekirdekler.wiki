@@ -77,4 +77,38 @@ benchStop();
 ```
 result: ```Elapsed time=1902 ms```
 
+New way:
+
+```C#
+ClArray<byte> data0 = new ClArray<byte>(1024);
+ClNumberCruncher cr = new ClNumberCruncher((ClPlatforms.all().gpus()[0]), @"
+    __kernel void vecAdd(__global unsigned char * data)
+    {
+        int id=get_global_id(0);
+        data[id]++; 
+    }
+
+    __kernel void vecAddNextStep(__global unsigned char * data)
+    {
+       int id=get_global_id(0);
+       data[id]--;
+    }
+");
+if (cr.errorCode() != 0)
+   Console.WriteLine(cr.errorMessage());
+data0.compute(cr, 1, "vecAdd", 1024);
+data0.read = false;
+data0.write = false;
+benchStart();
+cr.repeatCount = 10000; // default, no init kernel will be used
+cr.repeatKernelName = ""; // default, init data between iterations
+
+data0.compute(cr, 1, "vecAdd", 1024);
+
+cr.repeatCount = 1;
+benchStop();
+```
+so the only change is moving the for loop iterations value to the repeatCount field. 
+Result: ```Elapsed time=36 ms```
+
 
