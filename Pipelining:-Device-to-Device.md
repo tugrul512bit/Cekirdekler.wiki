@@ -24,6 +24,7 @@ __kernel void vecAdd(__global float * input, __global float * output)
     int id=get_global_id(0); 
     output[id]=input[id]+1.0f; 
 }", "vecAdd", new int[] { 1024/*global range*/ }, new int[] { 256/* local range*/ }); 
+add.enqueueMode=true; // optional, reduces API overhead but changes behavior(v1.2.7+)
 ```
 
 **pipeline stage for multiplication of array elements by 5:**
@@ -42,6 +43,7 @@ __kernel void vecMul(__global float * input, __global float * output)
     int id=get_global_id(0); 
     output[id]=input[id]*5.0f; 
 }", "vecMul", new int[] { 1024/*global range*/ }, new int[] { 256/* local range*/ }); 
+mul.enqueueMode=true; // optional, reduces API overhead but changes behavior(v1.2.7+)
 ```
 
 **setting the initializing parameters for a stage:**
@@ -130,7 +132,7 @@ Revisiting rules:
  * Inputs, hidden arrays(for sequential logic) and outputs must be added with the same order of kernel functions arguments. Kernels must have this ordering for parameters: inputs, hiddens, outputs.
  * Hidden arrays do not move data to other arrays. This means pci-e is not used for any read-write. They also don't have duplicates and used for sequential logic per stage.
  * **Multiple kernels per stage(non-pipelined)** (v1.2.3+) Kernel names can be separated with " ",",",";" and new line character. They run in the order they are written and use the global-local range values from the int array parameters in same method call for the execution. When some of them are separated with "@" character, those group of kernels are run at once without extra sync points between them. So using "@" character decreases number of both array copies and abundant sync points to decrease total latency of kernels. When kernel name separation is done without "@", first kernel should use input array(and optionally hidden array), intermediate kernels should use hidden arrays, last kernel should use output array(also optionally hidden array) since name separators other than "@" reads same input arrays and writes same output arrays repeatedly because device to device pipeline is meant for single kernel per device. "@" separated kernel names use same global and local ranges so the number of global and local ranges must be 1 for all of them. Example:
-
+ * (v1.2.7+) enabling enqueue mode for a pipeline stage makes it synchronize only once with host after reading inputs only once before first kernel, then executing all kernels then writing output only once after all kernels. This is different than non-enqueue mode in behavior. Reduces API overhead for a good margin.
 ```C#
 mulFunctionStage.addKernels(@"
 __kernel void init(__global double * input,__global double * sequentialLogic, __global double * output)
@@ -162,7 +164,7 @@ These behaviors change when enqueue mode for a stage is enabled: reads all input
                      "kernel1          kernel2@kernel3@kernel4          kernel5           kernel6@kernel7"
                     read  write sync read                  write sync read  write sync read           write sync
 enqueue mode on:    read                                                                              write sync
-
+(v1.2.7+)
 ```
 
 read pro: input read operations renew the inputs in device so changing them in kernels can't harm next kernel groups.
@@ -173,7 +175,7 @@ write pro: output data is preserved for all kernels, can be used just as another
 
 write con: excessive writes become a bottleneck and latest kernel overwrites the previous data.
 
-enqueue mode: reads only once, computes all, writes only once, synchronizes only once, can use only single device per stage.
+(v1.2.7+)enqueue mode: reads only once, computes all, writes only once, synchronizes only once, can use only single device per stage.
 
 For now, kernel definition must have this pattern for parameters:
 
