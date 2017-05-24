@@ -154,11 +154,14 @@ here a sqrtFunction kernel and 4x init functions use same N value as global rang
 ```
 Separating kernel names with " ",",",";" and new line char makes each kernel execution re-read the input values (so no harm to change them by first kernels). "@" separation makes all those kernel names read the input only once, write result only once, so changing the input arrray at first kernel affects the next kernels in same group with names separated by "@" character. Similarly, additively changing output arrays in all kernels affect the final output with "@". Additively changing output arrays with kernels separated with " ",",",";", nl destroys first output results and only keeps the last kernel output. So no harm in changing output with first kernels as it will be overwritten by last kernel. 
 
+These behaviors change when enqueue mode for a stage is enabled: reads all inputs only once, executes all kernels, writes all outputs only once, finally synchronizes on host, reducing API overhead by at least 30x for thousands of light kernels. 
+
 **TL;DR;**
 
 ```C#
-   "kernel1       kernel2@kernel3@kernel4      kernel5       kernel6@kernel7"
-   read  write   read                 write   read  write   read           write
+                     "kernel1          kernel2@kernel3@kernel4          kernel5           kernel6@kernel7"
+                    read  write sync read                  write sync read  write sync read           write sync
+enqueue mode on:    read                                                                              write sync
 
 ```
 
@@ -169,6 +172,8 @@ read con: excessive reads become a bottleneck
 write pro: output data is preserved for all kernels, can be used just as another hidden kernel for sequential-logic.
 
 write con: excessive writes become a bottleneck and latest kernel overwrites the previous data.
+
+enqueue mode: reads only once, computes all, writes only once, synchronizes only once, can use only single device per stage.
 
 For now, kernel definition must have this pattern for parameters:
 
