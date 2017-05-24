@@ -20,4 +20,4 @@ cr.lastComputePerformanceReport(); // performance report to console
 // without enqueueMode: 1200 miliseconds, with enqueueMode: 35 miliseconds
 ```
 
-This works only for single GPU number crunchers and device to device pipeline stages. 
+This works only for single GPU number crunchers and device to device pipeline stages. For device to device pipelines, each stage has its own enqueueMode field to enable faster multi-kernel execution per stage(disabled by default) so this must be used with single-device pipeline stages only. Performance gain is similar to number cruncher version and input data is read only once, instead of many times(one for each kernel). Then output is written only once, getting more performance with a simple change in behavior.
