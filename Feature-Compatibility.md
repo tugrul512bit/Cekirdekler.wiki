@@ -17,3 +17,12 @@
 | Wrap Array of Structs                         | ✓                     | X                                                    | -                                         | -                                              |
 | Can Be Interpreted as Any Type In Kernel Code | ✓                     | ✓                                                    | ✓                                         | ✓                                              |
 
+***
+
+| Works with?(- means not applicable) | Host - Device Pipelining (Event Controlled) | Host - Device Pipelining (Driver Controlled) | Load Balancing (with Multi GPU) | Device - Device Pipeline (with Single GPU) |
+| ----------------------------------- | ------------------------------------------- | -------------------------------------------- | ------------------------------- | ------------------------------------------ |
+| Atomic Functions In Kernel          | X                                           | X                                            | X                               | ✓                                          |
+| Workgroup ID in Kernel              | X                                           | X                                            | X                               | ✓                                          |
+| Global Workitem ID in Kernel        | ✓                                           | ✓                                            | ✓                               | ✓                                          |
+| Local Workitem ID in Kernel         | ✓                                           | ✓                                            | ✓                               | ✓                                          |
+| Non-Buffer Kernel Parameters        | X                                           | X                                            | X                               | X                                          |
