@@ -8,3 +8,12 @@
 | Enqueue Mode                               | ✓                                          | ✓                                         | ✓                        | ✓                                  | ✓             | -            | X              | X                    |
 | Load Balancing                             | ✓                                          | ✓                                         | X                        | ✓                                  | ✓             | X            | -              | ✓                    |
 | Multi GPU Per Kernel                       | ✓                                          | ✓                                         | X                        | ✓                                  | ✓             | X            | ✓              | -                    |
+
+***
+
+| Works with?(- means not applicable)           | ClArray&lt;byte&gt;   | ClArray&lt;Float or Double or other primitives&gt;   | Primitive Arrays (float [], byte [] ,...) | ClByteArray, ClFloatArray, ... Cl_Type_Array   |
+| --------------------------------------------- | --------------------- | ---------------------------------------------------- | ----------------------------------------- | ---------------------------------------------- |
+| Zero Copy Access                              | ✓                     | ✓                                                    | X                                         | ✓                                              |
+| Wrap Array of Structs                         | ✓                     | X                                                    | -                                         | -                                              |
+| Can Be Interpreted as Any Type In Kernel Code | ✓                     | ✓                                                    | ✓                                         | ✓                                              |
+
