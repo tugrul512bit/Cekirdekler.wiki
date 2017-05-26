@@ -77,3 +77,7 @@ here setting the `partialRead` flag makes cruncher copy the array to devices in 
             Console.WriteLine(array[770]); 
 ```
 this program outputs value 58 to console. First, it distributes(not a duplicate) 1000 elements to all devices (like X elements to device 1, Y elements to device-2, 1000-X-Y elements to device-3) then adds 3 to each element then gets results back without duplicating any data. This makes an optimization: if array is 1000 bytes, only 1000 bytes are copied totally. Maybe 200 bytes for gpu-1, 400 bytes for gpu-2 and 400 bytes for gpu-3. When `write` part is taken into consideration, it is `1000bytes for read` and `1000 bytes for write` concurrently.
+
+***
+
+v1.2.8 adds ```ClArray.writeAll``` option to get GPGPU results array as a whole(non-partial) instead of just some number of elements related to global range value and number of elements per workitem value. So working on just 2 threads and getting a 30MB result array is possible now. But works only with single GPU because multiple GPUs would raise undefined behavior with this, writing on same location concurrently, so each GPU writes a different result array. GPU 1 writes 1st array, GPU2 writes 2nd array,...
