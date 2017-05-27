@@ -36,3 +36,22 @@ it will have a `ClFloatArray` inside and enable use of zero-copy processing.
 swaps the internal C++ array with a C# one and disables use of zero-copy processing for that array.
 
 Discrete graphics cards have very fast dedicated memory and for more complex OpenCL kernels like an "nbody" or a "quad tree", `stream=false` is advised to let these fast devices use their own memory and copy results later.
+
+***
+
+Explicit device selection also has same option:
+
+```ClPlatforms.all().gpus(true) ```
+
+true value enables the streaming access. This way, number of ClNumberCruncher parameters are also reduced:
+
+```C#
+ClNumberCruncher gpu = new ClNumberCruncher(ClPlatforms.all().gpus(true), @"
+     __kernel void test(__global float * data)
+     {
+          int id=get_global_id(0);
+          for(int i=0;i<150;i++)
+              data[id]+=sqrt(data[id]);
+     }    
+");
+```
