@@ -23,7 +23,7 @@ now with v1.1.x+, it can be chosen using `Hardware` namespace like in these exam
      // devices with their respective types all 
      var devices = platforms.platformsIntel().gpus().devicesWithMostComputeUnits()[0];
      var devices2 = platforms.platformsIntel().cpus().devicesWithMostComputeUnits()[0];
-     var devices3= devices+devices2;
+     var devices3= devices+devices2; // any number of devices can be added like this, not just one
 ```
 
 
