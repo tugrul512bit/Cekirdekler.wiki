@@ -1,4 +1,14 @@
-**Streaming data:** for this project, this means zero-copy access between device and host. Used in both multi-gpu and single-gpu. 
+General Meanings
+
+**Streaming:** Continuous and steady data flow between two contexts. Needs one side to generate, another side to receive the data, automatically.
+
+**Pipeline:** An assembly of stages that are connected with neigbors and run at the same time with them to maximize overall throughput of data flow. 
+
+***
+
+Cekirdekler API
+
+**Streaming data:** zero-copy access between device and host. Used in both multi-gpu and single-gpu. 
 
 **Event driven pipeline:**
 
@@ -21,10 +31,11 @@ works with multi-single gpu
 * data flows through pipeline only 1 stage at a time
 * data exits the pipeline after N times
 * gpu-compute and gpu-gpu data transitions are overlapped. host-gpu and gpu-host transitions are not overlapped and serialized with gpu compute.
+* higher latency than other pipelines, may have higher througput than other pipelines.
 
 **Enqueue Mode:**
 
 * Meant to optimize single GPU scenarios. Uses single command queue for all work.
 * Musch less accumulation of API-overhead over thousands of compute()
 * Async mode enables multiple command queues for different compute() groups in a single enqueue mode batch. Overlaps all queues work to save time.
-
+* Used to built custom single-GPU pipelines.
