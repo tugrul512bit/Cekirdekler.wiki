@@ -20,9 +20,9 @@ General Meanings
 
 Cekirdekler API
 
-**Array Read:** Host reads data from array, writes to device buffers. Kernel reads data from buffer and computes.
+**Array Read:** Host reads data from array, writes to device buffers. Kernel reads data from buffer and computes. Meant to be used for inputs of compute.
 
-**Array Write:** Kernel computes and writes data to device buffer. Host reads data from buffer, writes to host-array.
+**Array Write:** Kernel computes and writes data to device buffer. Host reads data from buffer, writes to host-array. Meant to be used for outputs of compute.
 
 **Partial Read:** All devices read all of an array instead of just load balanced part(parallel to workitem range).
 
