@@ -10,6 +10,14 @@ General Meanings
 
 Cekirdekler API
 
+**Array Read:** Host reads data from array, writes to device buffers. Kernel reads data from buffer and computes.
+
+**Array Write:** Kernel computes and writes data to device buffer. Host reads data from buffer, writes to host-array.
+
+**Partial Read:** All devices read all of an array instead of just load balanced part(parallel to workitem range).
+
+**Write All:** Device writes all of an array instead of just load balanced part(parallel to workitem range).
+
 **Load Balancing:** for parallel multi-gpu works, minimizes compute latency by trading workitems between GPUs.
 
 **Streaming data:** zero-copy access between device and host. Used in both multi-gpu and single-gpu. 
