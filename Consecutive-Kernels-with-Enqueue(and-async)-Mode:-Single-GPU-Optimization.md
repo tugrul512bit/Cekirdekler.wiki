@@ -61,3 +61,6 @@ cruncher.enqueueModeAsyncEnable = false;
 cruncher.enqueueMode = false;
 
 ```
+
+timeline graph of this example:
+![](https://raw.githubusercontent.com/tugrul512bit/Cekirdekler/master/async.png)
