@@ -64,3 +64,9 @@ cruncher.enqueueMode = false;
 
 timeline graph of this example:
 ![](https://raw.githubusercontent.com/tugrul512bit/Cekirdekler/master/async.png)
+
+rules:
+
+* a kernel name shouldn't be used in multiple concurrent queues, it means undefined behavior to write same place concurrently
+* an array shouldn't be used as an output on multiple concurrent queues, it means undefined behavior again
+* nextParam() clones properties of arrays so multiple nextParam instances can be used to define different behaviors in different compute() operations. Changing array properties after nextParam() doesn't change the ClParameterGroup instance.
