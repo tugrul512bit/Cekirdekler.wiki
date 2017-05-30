@@ -1,5 +1,7 @@
 General Meanings
 
+**Load Balancing:** Adjusting the distribution ratios of total work to have more of it completed at the same time, by multiple workers.
+
 **Streaming:** Continuous and steady data flow between two contexts. Needs one side to generate, another side to receive the data, automatically.
 
 **Pipeline:** An assembly of stages that are connected with neigbors and run at the same time with them to maximize overall throughput of data flow. 
@@ -7,6 +9,8 @@ General Meanings
 ***
 
 Cekirdekler API
+
+**Load Balancing:** for parallel multi-gpu works, minimizes compute latency by trading workitems between GPUs.
 
 **Streaming data:** zero-copy access between device and host. Used in both multi-gpu and single-gpu. 
 
