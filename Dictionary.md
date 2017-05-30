@@ -26,5 +26,5 @@ works with multi-single gpu
 
 * Meant to optimize single GPU scenarios. Uses single command queue for all work.
 * Musch less accumulation of API-overhead over thousands of compute()
-* Async mode enables multiple command queues for different compute() groups in a single enqueue mode batch.
+* Async mode enables multiple command queues for different compute() groups in a single enqueue mode batch. Overlaps all queues work to save time.
 
