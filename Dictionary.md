@@ -6,6 +6,16 @@ General Meanings
 
 **Pipeline:** An assembly of stages that are connected with neigbors and run at the same time with them to maximize overall throughput of data flow. 
 
+**Global Range:** Number of total workitems. Must be integer multiple of local range.
+
+**Local Range:** Number of workitems per workgroup. Must be integer divisor of global range.
+
+**Workgroup:** A group of workitems that share all resources of a compute unit (AMD compute unit has 64 cores, Nvidia compute unit has 128 cores, Intel compute unit has 8 cores, generally)
+
+**Workitem:** Smallest part of work that is given a global id, a local id and a group id to be identified in kernel function. Its similar to an iteration cycle of C# Parallel.For.
+
+**Grain:** Unbreakable parts of total work. Load balancing uses this size and this size can be same or multiple of local range.
+
 ***
 
 Cekirdekler API
