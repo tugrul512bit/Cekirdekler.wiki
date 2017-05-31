@@ -61,6 +61,9 @@ dataArrayG.nextParam(dataArrayH, constant4).compute(cruncher, 1, "vecAddInt", 10
 cruncher.enqueueModeAsyncEnable = false;
 
 // some C# codes to run asynchronously here since enqueue mode is asynchronous
+// updateRenderer()
+// calculate user interface
+
 
 cruncher.enqueueMode = false;
 
