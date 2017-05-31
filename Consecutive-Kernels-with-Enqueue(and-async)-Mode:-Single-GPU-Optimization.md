@@ -1,5 +1,7 @@
 (v1.2.7+) If thousands of lightly loaded kernels are needed to be run consecutively without host-device synchronization, enqueue mode can be activated before computations begin and be deactivated after the end. Below example enqueues 3 different array operations with different number of workitems for 10k times and synchronizes with host only on the last line where enqueue mode is disabled. Performance difference versus normal execution is more than 30 times and there is felexibility to use different global range values per compute when compared to "kernel repeat" version where all kernels execute at same global range value.
 
+Enqueue mode compute() is asynchronous to host codes so different CPU - GPU works can be overlapped(such as uploading old results to renderer GPU while new data is computed)
+
 ```C#
 ClNumberCruncher cr = new ClNumberCruncher((ClPlatforms.all().gpus()[0]),kernelString);
 cr.enqueueMode = true;
@@ -24,7 +26,7 @@ This works only for single GPU number crunchers and device to device pipeline st
 
 ***
 
-v1.2.10 adds async mode option to enqueue mode. This runs multiple groups of compute() operations in different queues to overlap their read/write/kernel parts to save time.
+v1.2.10 adds async queue mode option to enqueue mode. This runs multiple groups of compute() operations in different queues to overlap their read/write/kernel parts to save time.
 
 Setting async enable value to true selects next available command queue to start enqueuing to: 
 
@@ -58,6 +60,8 @@ dataArrayG.nextParam(dataArrayH, constant4).compute(cruncher, 1, "vecAddInt", 10
 dataArrayG.nextParam(dataArrayH, constant4).compute(cruncher, 1, "vecAddInt", 1024 * 1024);
 cruncher.enqueueModeAsyncEnable = false;
 
+// some C# codes to run asynchronously here since enqueue mode is asynchronous
+
 cruncher.enqueueMode = false;
 
 ```
@@ -70,3 +74,4 @@ rules:
 * a kernel name shouldn't be used in multiple concurrent queues, it means undefined behavior to write same place concurrently
 * an array shouldn't be used as an output on multiple concurrent queues, it means undefined behavior again
 * nextParam() clones properties of arrays so multiple nextParam instances can be used to define different behaviors in different compute() operations. Changing array properties after nextParam() doesn't change the ClParameterGroup instance.
+* CPU host codes can run asynchronously to compute another data if this data is not used in compute().
