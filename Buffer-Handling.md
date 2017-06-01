@@ -82,6 +82,8 @@ this program outputs value 58 to console. First, it distributes(not a duplicate)
 
 v1.2.8 adds ```ClArray.writeAll``` option to get GPGPU results array as a whole(non-partial) instead of just some number of elements related to global range value and number of elements per workitem value. So working on just 2 threads and getting a 30MB result array is possible now. But works only with single GPU because multiple GPUs would raise undefined behavior with this, writing on same location concurrently, so each GPU writes a different result array. GPU 1 writes 1st array, GPU2 writes 2nd array,...
 
+For ```writeAll``` to work, ```write``` field must also be set.
+
 ***
 
 With v.1.2.9+, ```ClArray``` objects can be made "read only" by ```readOnly``` field set to ```true``` or "write only" by ```writeOnly``` field set to ```true```.
