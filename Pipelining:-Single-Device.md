@@ -142,3 +142,7 @@ or
 
 gpuPipeline.feed(); /* simply blocks until finished */
 ```
+
+***
+
+```gpuPipeline.enableSerialMode();``` makes stages run one by one and give results in single feed while ```enableParallelMode()``` makes it parallel again so result-feed latency increases to M feed steps with each step having much less time latency than serial mode so throughput increases.
