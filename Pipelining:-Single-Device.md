@@ -20,4 +20,79 @@ DevicePipelineStage stage6 = new DevicePipelineStage("postProcess", maxImgSizeRe
 
 then necessary buffers are created and bound to stages:
 
+```C#
+// C# or C++ buffers
+ClArray<byte> stage1Input = imageBytes; // a byte[] object taken from an image by lockbits method
+ClArray<byte> stage5Input = imageBlendBytes;
+ClArray<int> parameters = new int[1024];
+ClArray<int> acculumulator = new int[1024];
+ClArray<int> parametersPipe = new int[1024];
+ClArray<int> parametersPipe2 = new int[1024];
+ClArray<int> parametersPipe3 = new int[1024];
+ClArray<int> parametersPipe4 = new int[1024];
+ClArray<int> parametersPipe5 = new int[1024];
+ClArray<int> parametersPipe6 = new int[1024];
+ClArray<byte> resultImage = resultImageBytes;
+ClArray<byte> pipeBuffer = new ClArray<byte>(maxImgSizeResult * maxImgSizeResult * 4);
+ClArray<byte> pipeBuffer2 = new ClArray<byte>(maxImgSizeResult * maxImgSizeResult * 4);
+ClArray<byte> pipeBuffer3 = new ClArray<byte>(maxImgSizeResult * maxImgSizeResult * 4);
+ClArray<byte> pipeBuffer4 = new ClArray<byte>(maxImgSizeResult * maxImgSizeResult * 4);
+ClArray<byte> pipeBuffer5 = new ClArray<byte>(maxImgSizeResult * maxImgSizeResult * 4);
+```
+most of these buffers are used as a data path between stages and some are inputs while some are outputs of pipeline. To define each buffer's role, ```DevicePipelineArray``` class is used. It can be input,output,transition(between stages) and internal(private to a stage, only used for sequential logic)
 
+```C#
+DevicePipelineArray bufInput  = new DevicePipelineArray(DevicePipelineArrayType.INPUT, stage1Input);
+DevicePipelineArray bufBlendInput  = new DevicePipelineArray(DevicePipelineArrayType.INPUT, stage5Input);
+var bufAccumulator = new DevicePipelineArray(DevicePipelineArrayType.INTERNAL , acculumulator);
+var bufPipe1 = new DevicePipelineArray(DevicePipelineArrayType.TRANSITION , pipeBuffer);
+var bufPipe2 = new DevicePipelineArray(DevicePipelineArrayType.TRANSITION , pipeBuffer2);
+var bufPipe3 = new DevicePipelineArray(DevicePipelineArrayType.TRANSITION , pipeBuffer3);
+var bufPipe4 = new DevicePipelineArray(DevicePipelineArrayType.TRANSITION , pipeBuffer4);
+var bufPipe5 = new DevicePipelineArray(DevicePipelineArrayType.TRANSITION , pipeBuffer5);
+var bufPipeParameter = new DevicePipelineArray(DevicePipelineArrayType.TRANSITION , parametersPipe);
+var bufPipeParameter2 = new DevicePipelineArray(DevicePipelineArrayType.TRANSITION , parametersPipe2);
+var bufPipeParameter3 = new DevicePipelineArray(DevicePipelineArrayType.TRANSITION , parametersPipe3);
+var bufPipeParameter4 = new DevicePipelineArray(DevicePipelineArrayType.TRANSITION , parametersPipe4);
+var bufPipeParameter5 = new DevicePipelineArray(DevicePipelineArrayType.TRANSITION , parametersPipe5);
+var bufPipeParameter6 = new DevicePipelineArray(DevicePipelineArrayType.TRANSITION , parametersPipe6);
+var bufResult = new DevicePipelineArray(DevicePipelineArrayType.OUTPUT , resultImage);
+``` 
+
+then these instancer are bound to each stage accordingly with kernel parameter order and stages' relation:
+
+```C#
+
+stage1.bindArray(bufInput); // 1st parameter of kernel in kernel function definition in opencl-c string (test.cl)
+stage1.bindArray(new DevicePipelineArray(DevicePipelineArrayType.INPUT, parameters)); // 2nd parameter
+stage1.bindArray(bufPipeParameter); // 3rd parameter of kernel
+stage1.bindArray(bufPipe1); // 4th parameter in stage1's kernel definiton
+
+stage2.bindArray(bufPipe1); // this is same buffer that stage1's 4th parameter so it carries data to this stage
+stage2.bindArray(bufPipeParameter); // this also a data path from stage1 to carry image processing related settings
+stage2.bindArray(bufPipeParameter2);// this is data path beginning to next stage
+stage2.bindArray(bufPipe2);         // datapath beginning for (resized and parameter-set)image data to next stage
+stage2.bindArray(bufAccumulator);   // sequential logic, counts steps and adjusts settings accordingly
+
+stage3.bindArray(bufPipe2);         // each same buffer carries data to neighbor stage if same buffer is used
+stage3.bindArray(bufPipeParameter2);
+stage3.bindArray(bufPipeParameter3);
+stage3.bindArray(bufPipe3);
+
+stage4.bindArray(bufPipe3);
+stage4.bindArray(bufPipeParameter3);
+stage4.bindArray(bufPipeParameter4);
+stage4.bindArray(bufPipe4);
+
+stage5.bindArray(bufPipe4);
+stage5.bindArray(bufPipeParameter4);
+stage5.bindArray(bufPipeParameter5);
+stage5.bindArray(bufPipe5);
+stage5.bindArray(bufBlendInput);   // an input in this stage, reads a second image's bytes for a blend operation
+
+stage6.bindArray(bufPipe5);
+stage6.bindArray(bufPipeParameter5);
+stage6.bindArray(bufPipeParameter6);
+stage6.bindArray(bufResult);         // output image is resized + rotated + blurred + blended version of input image
+
+```
