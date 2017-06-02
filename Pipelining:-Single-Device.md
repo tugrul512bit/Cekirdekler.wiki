@@ -96,3 +96,49 @@ stage6.bindArray(bufPipeParameter6);
 stage6.bindArray(bufResult);         // output image is resized + rotated + blurred + blended version of input image
 
 ```
+
+then prepared stages are added to pipeline with increasing order of their position in the pipeline:
+
+```C#
+gpuPipeline.addStage(stage1); 
+gpuPipeline.addStage(stage2);
+gpuPipeline.addStage(stage3);
+gpuPipeline.addStage(stage4);
+gpuPipeline.addStage(stage5);
+gpuPipeline.addStage(stage6);
+```
+
+at last the only thing left is to start feeding the pipeline:
+
+```C#
+parameters[0] = wImg;
+parameters[1] = hImg;
+parameters[2] = maxImgSizeResult;
+parameters[3] = i + 1;
+parameters[4] = 225;
+parameters[5] = 50; 
+parameters[6] = 50;
+parameters[7] = imgBlend.Width;
+parameters[8] = imgBlend.Height;
+
+                    
+// pipeline starts working here
+gpuPipeline.feedAsyncBegin();
+// Oland(Advanced Micro Devices, Inc.) is a 5 compute unit processor that completes all stages in 17 ms
+// serial mode is 39 ms which is more than %50 slower because serial code is less efficient
+// kernels, device to host transmissions, host to device transmissions and this C# code area runs concurrently
+// here runs asynchronously to gpgpu codes
+
+// and ends here
+gpuPipeline.feedAsyncEnd();
+```
+
+there are also other ways of feeding:
+
+```C#
+gpuPipeline.feedAsync((Action)delegate { /* async host codes here */ }); // blocks until finished while running some host code
+
+or
+
+gpuPipeline.feed(); /* simply blocks until finished */
+```
