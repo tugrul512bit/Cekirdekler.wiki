@@ -59,7 +59,7 @@ var bufPipeParameter6 = new DevicePipelineArray(DevicePipelineArrayType.TRANSITI
 var bufResult = new DevicePipelineArray(DevicePipelineArrayType.OUTPUT , resultImage);
 ``` 
 
-then these instancer are bound to each stage accordingly with kernel parameter order and stages' relation:
+then these instances are bound to each stage accordingly with kernel parameter order and stages' relation:
 
 ```C#
 
@@ -77,9 +77,9 @@ stage2.bindArray(bufAccumulator);   // sequential logic, counts steps and adjust
 stage3.bindArray(bufPipe2);         // each same buffer carries data to neighbor stage if same buffer is used
 stage3.bindArray(bufPipeParameter2);
 stage3.bindArray(bufPipeParameter3);
-stage3.bindArray(bufPipe3);
+stage3.bindArray(bufPipe3);         // for example, this bufPipe3 is written in this stage but is read in next stage
 
-stage4.bindArray(bufPipe3);
+stage4.bindArray(bufPipe3);         // in here
 stage4.bindArray(bufPipeParameter3);
 stage4.bindArray(bufPipeParameter4);
 stage4.bindArray(bufPipe4);
