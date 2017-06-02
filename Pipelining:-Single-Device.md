@@ -146,3 +146,263 @@ gpuPipeline.feed(); /* simply blocks until finished */
 ***
 
 ```gpuPipeline.enableSerialMode();``` makes stages run one by one and give results in single feed while ```enableParallelMode()``` makes it parallel again so result-feed latency increases to M feed steps with each step having much less time latency than serial mode so throughput increases.
+
+***
+
+Example kernel codes for the example pipeline defined in the beginning of page:
+
+test.cl
+
+```C++
+
+                __kernel void resize(__global uchar * input, __global int * parameters, __global int * parametersOut, __global uchar * output){
+                    int resultImgSize=parameters[2];
+                    int pixelX=get_global_id(0)%resultImgSize;
+                    int pixelY=get_global_id(0)/resultImgSize;
+                    int imgW=parameters[0];
+                    int imgH=parameters[1];
+                    if(get_global_id(0)==0)
+                    {
+                        parametersOut[0]=imgW;
+                        parametersOut[1]=imgH;
+                        parametersOut[2]=resultImgSize;
+                        parametersOut[3]=parameters[3];
+                        parametersOut[4]=parameters[4];
+                        parametersOut[5]=parameters[5];
+                        parametersOut[6]=parameters[6];
+                        parametersOut[7]=parameters[7];
+                        parametersOut[8]=parameters[8];
+                        parametersOut[9]=parameters[9];                   
+                    }
+
+
+
+                    int imgX= floor((((float)imgW)/(float)resultImgSize) * pixelX) ;
+                    int imgY= floor((((float)imgH)/(float)resultImgSize) * pixelY) ;
+
+                    int pixelIndex=(imgX+imgY*imgW)*4;
+                    uchar r=input[pixelIndex];
+                    uchar g=input[pixelIndex+1];
+                    uchar b=input[pixelIndex+2];
+                    uchar a=input[pixelIndex+3];
+
+                    output[(pixelX+pixelY*resultImgSize)*4]=r;
+                    output[(pixelX+pixelY*resultImgSize)*4+1]=g;
+                    output[(pixelX+pixelY*resultImgSize)*4+2]=b;
+                    output[(pixelX+pixelY*resultImgSize)*4+3]=a;
+                }
+
+                __kernel void gaussianBlur(__global uchar * input, __global int * parameters, __global int * parametersOut, __global uchar * output)
+                {
+                    int resultImgSize=parameters[2];
+                    int pixelX=get_global_id(0)%resultImgSize;
+                    int pixelY=get_global_id(0)/resultImgSize;
+
+                    int imgW=resultImgSize;
+                    int imgH=resultImgSize;
+                    if(get_global_id(0)==0)
+                    {
+                        parametersOut[0]=imgW;
+                        parametersOut[1]=imgH;
+                        parametersOut[2]=resultImgSize;
+                        parametersOut[3]=parameters[3];
+                        parametersOut[4]=parameters[4];
+                        parametersOut[5]=parameters[5];
+                        parametersOut[6]=parameters[6];
+                        parametersOut[7]=parameters[7];
+                        parametersOut[8]=parameters[8];                   
+                        parametersOut[9]=parameters[9];                   
+                    }
+
+                    int totalPixelsProcessed=0;
+                    int r=0;
+                    int g=0;
+                    int b=0;
+                    int a=0;
+                    int centerWeight=parametersOut[5];
+                    int outerWeight=parametersOut[6];
+                    for(int i=0-3;i<3;i++)
+                        for(int j=-3;j<3;j++)
+                        {
+                             int pixelPickX=pixelX+j;
+                             int pixelPickY=pixelY+i;
+                             if((pixelPickX>=0) && (pixelPickX<imgW))
+                             {
+                                if((pixelPickY>=0) && (pixelPickY<imgH))
+                                {
+                                    int pixelIndex=(pixelPickX+pixelPickY*imgW)*4;
+                                    int weight=0;
+                                    if(i==0 && j==0)
+                                    {
+                                        weight=centerWeight;
+
+                                    }
+                                    else
+                                    {
+                                        weight=outerWeight;
+                                    }
+                                    r+=input[pixelIndex]*weight;
+                                    g+=input[pixelIndex+1]*weight;
+                                    b+=input[pixelIndex+2]*weight;
+                                    a+=input[pixelIndex+3]*weight;
+
+
+                                    totalPixelsProcessed+=weight;
+                                }
+                             }
+                        }
+                    output[(pixelX+pixelY*resultImgSize)*4]=r/totalPixelsProcessed;
+                    output[(pixelX+pixelY*resultImgSize)*4+1]=g/totalPixelsProcessed;
+                    output[(pixelX+pixelY*resultImgSize)*4+2]=b/totalPixelsProcessed;
+                    output[(pixelX+pixelY*resultImgSize)*4+3]=255;
+                }
+
+                __kernel void rotateImgRad(__global uchar * input, __global int * parameters, __global int * parametersOut, __global uchar * output)
+                {
+                    int resultImgSize=parameters[2];
+                    int pixelX=get_global_id(0)%resultImgSize;
+                    int pixelY=get_global_id(0)/resultImgSize;
+                    float radians=((float)parameters[3])/(float)parameters[4];
+                    int imgW=resultImgSize;
+                    int imgH=resultImgSize;
+
+                    if(get_global_id(0)==0)
+                    {
+                        parametersOut[0]=imgW;
+                        parametersOut[1]=imgH;
+                        parametersOut[2]=resultImgSize;
+                        parametersOut[3]=parameters[3];
+                        parametersOut[4]=parameters[4];
+                        parametersOut[5]=parameters[5];
+                        parametersOut[6]=parameters[6];
+                        parametersOut[7]=parameters[7];
+                        parametersOut[8]=parameters[8];
+                        parametersOut[9]=parameters[9];
+                    }
+
+                    int xc = imgW/2;
+                    int yc = imgH/2;
+                    int newx = ((float)pixelX-xc)*cos(radians) - ((float)pixelY-yc)*sin(radians) + xc;
+                    int newy = ((float)pixelX-xc)*sin(radians) + ((float)pixelY-yc)*cos(radians) + yc;
+                    if (newx >= 0 && newx < imgW && newy >= 0 && newy < imgH)
+                    {
+                        output[(pixelX+pixelY*resultImgSize)*4]  = input[(newx+newy*resultImgSize)*4];
+                        output[(pixelX+pixelY*resultImgSize)*4+1]= input[(newx+newy*resultImgSize)*4+1];
+                        output[(pixelX+pixelY*resultImgSize)*4+2]= input[(newx+newy*resultImgSize)*4+2];
+                        output[(pixelX+pixelY*resultImgSize)*4+3]= input[(newx+newy*resultImgSize)*4+3];
+                    }
+                    else
+                    {
+                        output[(pixelX+pixelY*resultImgSize)*4]  = 0;
+                        output[(pixelX+pixelY*resultImgSize)*4+1]= 0;
+                        output[(pixelX+pixelY*resultImgSize)*4+2]= 0;
+                        output[(pixelX+pixelY*resultImgSize)*4+3]= 255;
+                    }
+                }
+
+                __kernel void parameterSet(__global uchar * input, __global int * parameters, __global int * parametersOut, __global uchar * output, __global int * accumulator)
+                {
+                    int resultImgSize=parameters[2];
+                    int pixelX=get_global_id(0)%resultImgSize;
+                    int pixelY=get_global_id(0)/resultImgSize;
+                    float radians=((float)parameters[3])/(float)parameters[4];
+                    int imgW=resultImgSize;
+                    int imgH=resultImgSize;
+
+                    if(get_global_id(0)==0)
+                    {
+                        parametersOut[0]=imgW;
+                        parametersOut[1]=imgH;
+                        parametersOut[2]=resultImgSize;
+                        parametersOut[3]=parameters[3]+accumulator[0];accumulator[0]++;
+                        parametersOut[4]=parameters[4];
+
+                        int maxWeight=30;
+                        int minWeight=0;
+                        float currentWeight=sin(((float)accumulator[0]/5.0f));
+                        parametersOut[5]=70-currentWeight*maxWeight;
+                        parametersOut[6]=30+currentWeight*maxWeight;
+                        parametersOut[7]=parameters[7];
+                        parametersOut[8]=parameters[8];
+                        parametersOut[9]=fabs(sin(((float)accumulator[0]/50.0f)))*100;
+                    }
+
+                    output[(pixelX+pixelY*resultImgSize)*4]  = input[(pixelX+pixelY*resultImgSize)*4]  ;
+                    output[(pixelX+pixelY*resultImgSize)*4+1]= input[(pixelX+pixelY*resultImgSize)*4+1];
+                    output[(pixelX+pixelY*resultImgSize)*4+2]= input[(pixelX+pixelY*resultImgSize)*4+2];
+                    output[(pixelX+pixelY*resultImgSize)*4+3]= input[(pixelX+pixelY*resultImgSize)*4+3];
+                }
+
+                __kernel void blendImg(__global uchar * input, __global int * parameters, __global int * parametersOut, __global uchar * output,__global uchar * inputBlend)
+                {
+                    int resultImgSize=parameters[2];
+                    int pixelX=get_global_id(0)%resultImgSize;
+                    int pixelY=get_global_id(0)/resultImgSize;
+                    float radians=((float)parameters[3])/(float)parameters[4];
+                    int imgW=resultImgSize;
+                    int imgH=resultImgSize;
+
+                    if(get_global_id(0)==0)
+                    {
+                        parametersOut[0]=imgW;
+                        parametersOut[1]=imgH;
+                        parametersOut[2]=resultImgSize;
+                        parametersOut[3]=parameters[3];
+                        parametersOut[4]=parameters[4];
+                        parametersOut[5]=parameters[5];
+                        parametersOut[6]=parameters[6];
+                        parametersOut[7]=parameters[7];
+                        parametersOut[8]=parameters[8];
+                        parametersOut[9]=parameters[9];
+                    }
+                    int w=parametersOut[7];
+                    int h=parametersOut[8];
+					uchar sampleR=0;
+					uchar sampleG=0;
+					uchar sampleB=0;
+					if(pixelX<w && pixelY<h)
+					{ 
+						sampleR=inputBlend[(pixelX+pixelY*w)*4]  	 ;
+						sampleG=inputBlend[(pixelX+pixelY*w)*4+1]	 ;
+						sampleB=inputBlend[(pixelX+pixelY*w)*4+2]	 ;
+					}
+					
+                    output[(pixelX+pixelY*resultImgSize)*4]  =mix(input[(pixelX+pixelY*resultImgSize)*4]    ,sampleR,  0.4f-0.4f*parameters[9]/101.0f);
+                    output[(pixelX+pixelY*resultImgSize)*4+1]=mix(input[(pixelX+pixelY*resultImgSize)*4+1]  ,sampleG,0.4f-0.4f*parameters[9]/101.0f);
+                    output[(pixelX+pixelY*resultImgSize)*4+2]=mix(input[(pixelX+pixelY*resultImgSize)*4+2]  ,sampleB,0.4f-0.4f*parameters[9]/101.0f);
+                    output[(pixelX+pixelY*resultImgSize)*4+3]=255;
+
+                }
+
+                __kernel void postProcess(__global uchar * input, __global int * parameters, __global int * parametersOut, __global uchar * output)
+                {
+                    int resultImgSize=parameters[2];
+                    int pixelX=get_global_id(0)%resultImgSize;
+                    int pixelY=get_global_id(0)/resultImgSize;
+                    float radians=((float)parameters[3])/(float)parameters[4];
+                    int imgW=resultImgSize;
+                    int imgH=resultImgSize;
+
+                    if(get_global_id(0)==0)
+                    {
+                        parametersOut[0]=imgW;
+                        parametersOut[1]=imgH;
+                        parametersOut[2]=resultImgSize;
+                        parametersOut[3]=parameters[3];
+                        parametersOut[4]=parameters[4];
+                        parametersOut[5]=parameters[5];
+                        parametersOut[6]=parameters[6];
+                        parametersOut[7]=parameters[7];
+                        parametersOut[8]=parameters[8];
+                        parametersOut[9]=parameters[9];
+                    }
+                    int w=parametersOut[7];
+                    int h=parametersOut[8];
+                    output[(pixelX+pixelY*resultImgSize)*4]  =input[(pixelX+pixelY*resultImgSize)*4]  ;
+                    output[(pixelX+pixelY*resultImgSize)*4+1]=input[(pixelX+pixelY*resultImgSize)*4+1];
+                    output[(pixelX+pixelY*resultImgSize)*4+2]=input[(pixelX+pixelY*resultImgSize)*4+2];
+                    output[(pixelX+pixelY*resultImgSize)*4+3]=255;
+
+                }
+
+```
