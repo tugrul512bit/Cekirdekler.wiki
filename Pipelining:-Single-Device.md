@@ -1,4 +1,10 @@
-After v1.2.11, there is single device pipelining sub feature in pipeline namespace. It is used to build a pipeline with all stages running concurrent. This saves %50 compute time compared to a serially built version. Host-to-device transmissions, device-to-host transmissions and all kernel executions are enqueued to different command queues automatically and double buffering is allocated and handled behind the scene to make concurrency happen.
+After v1.2.11, there is single device pipelining sub feature in pipeline namespace. It is used to build a pipeline with all stages running concurrent. This saves %30 to %50 compute time compared to a serially built version. Host-to-device transmissions, device-to-host transmissions and all kernel executions are enqueued to different command queues automatically and double buffering is allocated and handled behind the scene to make concurrency happen.
+
+There is an example video of (image processing) pipeline showing %30 speedup compared to serial version:
+
+[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/tw3csfV57fc/0.jpg)](https://www.youtube.com/watch?v=tw3csfV57fc)
+
+
 
 To build a pipeline, first ```DevicePipeline``` class is instantiated with a single device and a string holding all stages kernel codes as parameter:
 
