@@ -3,7 +3,7 @@ After v1.2.11, there is single device pipelining sub feature in pipeline namespa
 There is an example video of (image processing) pipeline showing %30 speedup compared to serial version:
 
 [![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/tw3csfV57fc/0.jpg)](https://www.youtube.com/watch?v=tw3csfV57fc)
-
+(there is also a matrix multiplication example at the lower part of this page)
 
 
 To build a pipeline, first ```DevicePipeline``` class is instantiated with a single device and a string holding all stages kernel codes as parameter:
@@ -411,4 +411,210 @@ test.cl
 
                 }
 
+```
+
+***
+
+SGEMM(matrix multiplication pipeline example)
+
+D=A*B+C
+
+
+* transpose B
+* multiply with A
+* add to C
+
+first stage reads only B and transposes and passes it to an array
+
+second stage gets transposed B and also reads A and does the multiplication and writes result to an array
+
+last stage reads result, reads C and adds then writes result to an array
+
+here are host codes:
+
+```C#
+           const int matrixSize = 2048;
+           ...
+           // 2048x2048 matrix multiplication and addition pipeline
+            // D=AxB+C ----> step1=transpose B, step2=multiply A and B, step3=add result and C
+            float[] matrixA = new float[matrixSize* matrixSize]; // host side variables
+            float[] matrixB = new float[matrixSize * matrixSize];
+            float[] matrixC = new float[matrixSize * matrixSize];
+            float[] matrixD = new float[matrixSize * matrixSize];
+
+            // pipeline builder, uses single gpu (R7-240 here, 320 cores @900 MHz)
+            DevicePipeline sgemmPipeline = new DevicePipeline(ClPlatforms.all().gpus()[0], kernels, 16);
+            //sgemmPipeline.enableSerialMode(); // 218 ms
+            sgemmPipeline.enableParallelMode(); // overlapping stages now 186 ms nearly %15 faster because of less idle times
+
+            // first it transposes B
+            DevicePipelineStage transposeB = new DevicePipelineStage("transposeB", (matrixSize * matrixSize)/64, 64);
+            DevicePipelineArray bufB = new DevicePipelineArray(DevicePipelineArrayType.INPUT, matrixB);
+            ClArray<float> dataFlowForTransposedB = new ClArray<float>(matrixSize * matrixSize);
+            DevicePipelineArray bufDataFlowB = new DevicePipelineArray(DevicePipelineArrayType.TRANSITION, dataFlowForTransposedB);
+
+            transposeB.bindArray(bufB);
+            transposeB.bindArray(bufDataFlowB);
+
+            // next stage multiplies A and B
+            DevicePipelineStage multiplyAB = new DevicePipelineStage("multiplyAB", (matrixSize * matrixSize)/4, 256);
+            DevicePipelineArray bufA = new DevicePipelineArray(DevicePipelineArrayType.INPUT, matrixA);
+            ClArray<float> dataFlowForMultResult = new ClArray<float>(matrixSize * matrixSize);
+            DevicePipelineArray bufDataFlowMultResult = new DevicePipelineArray(DevicePipelineArrayType.TRANSITION, dataFlowForMultResult);
+
+            multiplyAB.bindArray(bufA);
+            multiplyAB.bindArray(bufDataFlowB);
+            multiplyAB.bindArray(bufDataFlowMultResult);
+
+            // result is added C
+            DevicePipelineStage addC = new DevicePipelineStage("addC", matrixSize * matrixSize, 256);
+            DevicePipelineArray bufC = new DevicePipelineArray(DevicePipelineArrayType.INPUT, matrixC);
+            DevicePipelineArray bufD = new DevicePipelineArray(DevicePipelineArrayType.OUTPUT, matrixD);
+
+            addC.bindArray(bufC);
+            addC.bindArray(bufDataFlowMultResult);
+            addC.bindArray(bufD);
+
+            sgemmPipeline.addStage(transposeB);
+            sgemmPipeline.addStage(multiplyAB);
+            sgemmPipeline.addStage(addC);
+
+            for (int i = 0; i < 35; i++)
+            {
+                matrixA[0] = 1000*i;
+                matrixB[0] = 1000;
+                matrixC[0] = 1000*i;
+                benchStart();
+                sgemmPipeline.feed(); // running
+                benchStop("sgemm");
+                Console.WriteLine(matrixD[0]);
+            }
+```
+
+here are the kernel codes:
+
+```C++
+            __constant int size=" + matrixSize + @";
+            __kernel void transposeB(__global float * b, __global float *t)
+            {
+                int id=get_global_id(0);
+
+                int ls=64;
+         
+                int gid = id / ls;
+                int gx=gid % (size/64);
+                int gy=gid / (size/64);
+
+                int blockX = gx*64;
+                int blockY = gy*64;
+
+                int tBlockX= blockY;
+                int tBlockY= blockX;
+                int lid=get_local_id(0);
+                __local float block[64][64];
+                __local float block2[64][64];
+
+                // load
+                for(int k=0;k<64;k++)
+                {
+                    block[lid][k]=b[(blockX+lid)+((blockY+k) * size)];
+                }
+                barrier(CLK_LOCAL_MEM_FENCE);
+
+                // transpose tiled
+                for(int k=0;k<64;k++)
+                {
+                       block2[lid][k] = block[k][lid];   
+                }
+                barrier(CLK_LOCAL_MEM_FENCE);
+
+
+                // store
+                for(int k=0;k<64;k++)
+                {
+                    t[(tBlockX+lid)+((tBlockY+k) * size)]=block2[lid][k];
+                }
+            }
+
+            __kernel void multiplyAB(__global float *a,__global float *b,__global float * result)
+             {
+                int id=get_global_id(0);
+                int lId=get_local_id(0);
+                __local float tileA[32][32];
+                __local float tileB[32][32];
+        
+                int lx=lId%16;
+                int ly=lId/16;
+                
+                int gid=id/256;
+                int gx=gid%(size/32);
+                int gy=gid/(size/32);
+
+                int x=gx*32;
+                int y=gy*32;
+                int n=size/32; // number of tiles in a row
+
+
+
+                float accumulator=0.0f;
+                float accumulator2=0.0f;
+                float accumulator3=0.0f;
+                float accumulator4=0.0f;
+                int ly16=ly+16;
+                int lx16=lx+16;
+                for(int i=0;i<n;i++)
+                {
+                    // select tile from row in A
+                    tileA[lx][ly]=a[(i*32+lx)+(y+ly)*size];
+                    tileA[lx+16][ly]=a[(i*32+lx+16)+(y+ly)*size];
+                    tileA[lx][ly+16]=a[(i*32+lx)+(y+ly+16)*size];
+                    tileA[lx+16][ly+16]=a[(i*32+lx+16)+(y+ly+16)*size];
+
+                    // select tile from row in transposed B 
+                    tileB[ly][lx]=b[(i*32+lx)+(x+ly)*size];
+                    tileB[ly16][lx]=b[(i*32+lx)+(x+ly16)*size];
+                    tileB[ly][lx16]=b[(i*32+lx16)+(x+ly)*size];
+                    tileB[ly16][lx16]=b[(i*32+lx16)+(x+ly16)*size];
+
+                    barrier(CLK_LOCAL_MEM_FENCE);   
+                    
+
+                    // multiply tiles
+                    for(int e=0;e<32;e++)
+                    {
+                        float tmp1=tileA[e][ly];
+                        float tmp2=tileB[e][lx];
+                        accumulator +=tmp1*tmp2; 
+                        float tmp3=tileA[e][ly16];
+                        accumulator2+=tmp3*tmp2; 
+                        float tmp4=tileB[e][lx16];
+                        accumulator3+=tmp1*tmp4; 
+                        accumulator4+=tmp3*tmp4; 
+                    }
+
+
+     
+                }
+                // write tileC to result
+                result[(x+lx)+(y+ly)*size]=accumulator;
+                barrier(CLK_GLOBAL_MEM_FENCE);   
+                result[(x+lx+16)+(y+ly)*size]=accumulator2;
+                barrier(CLK_GLOBAL_MEM_FENCE);   
+                result[(x+lx)+(y+ly+16)*size]=accumulator3;
+                barrier(CLK_GLOBAL_MEM_FENCE);   
+                result[(x+lx+16)+(y+ly+16)*size]=accumulator4;
+
+                                    // 32 by 32 tiles multiplication but still inefficient
+            }  
+
+         
+            __kernel void addC(__global float *c,__global float * multResult,__global float * result)
+             {
+                int id=get_global_id(0);
+                int i=id%size;
+                int j=id/size;
+                int index=j*size+i;
+
+                result[index]=multResult[index]+c[index];
+            }  
 ```
