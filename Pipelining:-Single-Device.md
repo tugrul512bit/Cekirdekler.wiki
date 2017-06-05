@@ -47,6 +47,14 @@ ClArray<byte> pipeBuffer5 = new ClArray<byte>(maxImgSizeResult * maxImgSizeResul
 ```
 most of these buffers are used as a data path between stages and some are inputs while some are outputs of pipeline. To define each buffer's role, ```DevicePipelineArray``` class is used. It can be input,output,transition(between stages) and internal(private to a stage, only used for sequential logic). Also C# primitive arrays can be directly used instead of ClArray_Type_ or Cl_Type_Array.
 
+```TRANSITION``` means a stage writes to it, next stage reads it(if its bound there too).
+
+```INPUT``` means host writes to it, GPU reads from it
+
+```OUTPUT``` means opposite of ```INPUT```
+
+```INTERNAL``` means its buffer is not sent to anywhere. It should also work as read-only for all stages but not tested.
+
 ```C#
 DevicePipelineArray bufInput  = new DevicePipelineArray(DevicePipelineArrayType.INPUT, stage1Input);
 DevicePipelineArray bufBlendInput  = new DevicePipelineArray(DevicePipelineArrayType.INPUT, stage5Input);
