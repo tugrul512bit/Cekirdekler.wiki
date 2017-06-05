@@ -23,6 +23,7 @@ DevicePipelineStage stage4 = new DevicePipelineStage("rotateImgRad", maxImgSizeR
 DevicePipelineStage stage5 = new DevicePipelineStage("blendImg", maxImgSizeResult * maxImgSizeResult, 256);
 DevicePipelineStage stage6 = new DevicePipelineStage("postProcess", maxImgSizeResult * maxImgSizeResult, 256);
 ```
+multiple kernels can be run per stage but they are needed to be separated same way with ClArray.compute(). If kernels "resize" and "parameterSet" are needed to be executed in same stage(but one after another, using same buffers+global range+local range), "resize parameterSet" achieves the desired behavior.
 
 then necessary buffers are created and bound to stages:
 
