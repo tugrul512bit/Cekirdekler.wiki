@@ -22,6 +22,20 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
  
     1. Either use single gpu pipeline again, or use simple hello world without any pipelining feature. Then prepare a custom network to use all GPUs this way, with explicit control of your genuine scheduling logic. Or, read (2)
     2. If you have multiple devices, use ```Pipeline``` namespace for a ```device to device pipeline``` feature to have data flow from host to a gpu then to another gpu and back to host finally. This at least lets one use all GPUs when there are multiple kernels that send data to next kernel and not separable in terms of workitems.
+
+* > I don't want the API to synchronize data between host and device at every single kernel for me. I want all kernel compute() instances handled at once. I have only a single device and I don't need driver/event pipelining.
+
+    1. Enable ```enqueue mode``` from the ClNumberCruncher instance
+    3. (optional) Enable ```no compute mode``` from ClNumberCruncher instance ---> this is async
+    4. (optional) Do all compute() (for only data upload and data download)---> this is async
+    5. (optional) Disable ```no compute mode```  from ClNumberCruncher instance---> this is async
+    6. Do any number of compute() (for data upload, compute, data download)---> this is async
+    3. (optional) Enable ```no compute mode``` from ClNumberCruncher instance---> this is async
+    4. (optional) Do all compute() (for only data upload and data download)---> this is async
+    5. (optional) Disable ```no compute mode```  from ClNumberCruncher instance---> this is async
+    6. Do some host side C# work while GPU is bust computing all those ---> inherently async to GPU
+    7. Disable ```enqueue mode``` from  ClNumberCruncher instance (this blocks until all finished)
+    
     
 
 
