@@ -71,16 +71,32 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
     1. There is a ```streaming data``` feature per ```explicit device slection``` operation as a parameter. Also there is same ```streaming data``` parameter per ClNumberCruncher when no explicit device selection is used. These enable device-side straming compliance. To enable this for buffers too, a ClArray instance with C++ array allocation(default with "new" or ClFloatArray, ClByteArray, ...) is needed and its ```zero copy``` field must be set before starting compute(). Zero copy means a GPU workitem will directly access RAM without copying anything. This is the fastest access mode and device-size streaming is enabled automatically for CPUs and integrated-GPUs(if they share same RAM with CPU).
     ```
     // when zero copy is enabled from buffer and streaming is enabled from device
-    ClArray<byte> myWrapper = new ClArray<byte>(1024);  // zero copy capable   (equivalent to CL_MEM_USE_HOST_PTR)
-    ClArray<byte> myWrapper2 = new ClByteArray(1024);   // zero copy capable   (equivalent to CL_MEM_USE_HOST_PTR)
-    ClArray<byte> myWrapper2 = new byte[1024];          // slower,             (equivalent to CL_MEM_ALLOC_HOST_PTR) 
-                                                        //          but still faster than non-streamed array
-                                                        //          if data is accessed only once or twice per kernel
+   
+    // zero copy capable   (equivalent to CL_MEM_USE_HOST_PTR)
+    ClArray<byte> myWrapper = new ClArray<byte>(1024);  
+
+    // zero copy capable   (equivalent to CL_MEM_USE_HOST_PTR)
+    ClArray<byte> myWrapper2 = new ClByteArray(1024);   
+
+    // slower,             (equivalent to CL_MEM_ALLOC_HOST_PTR) 
+    // but still faster than non-streamed array
+    // if data is accessed only once or twice per kernel
+    ClArray<byte> myWrapper2 = new byte[1024];         
+                                                        
+                                                        
 
     // when zero copy is disabled from buffer or streaming is disabled from device
-    ClArray<byte> myWrapper = new ClArray<byte>(1024);  // copies, fast   (equivalent to CL_MEM_READ_WRITE)
-    ClArray<byte> myWrapper2 = new ClByteArray(1024);   // copies, fast   (equivalent to CL_MEM_READ_WRITE)
-    ClArray<byte> myWrapper2 = new byte[1024];          // copies, slowest(equivalent to CL_MEM_READ_WRITE) 
+
+    // copies, fast   (equivalent to CL_MEM_READ_WRITE), faster when data is accessed multiple times
+    ClArray<byte> myWrapper = new ClArray<byte>(1024);  
+
+    // copies, fast   (equivalent to CL_MEM_READ_WRITE), faster when data is accessed multiple times
+    ClArray<byte> myWrapper2 = new ClByteArray(1024);   
+
+    // copies, slowest(equivalent to CL_MEM_READ_WRITE) , faster when data is accessed multiple times
+    ClArray<byte> myWrapper2 = new byte[1024];          
     ```
+
+    2. Enable zero copy only when data is accessed once or twice per kernel. Disable it (that enables dedicated device memory usage for buffers), to access it multiple times faster. 
 
 
