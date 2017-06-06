@@ -10,13 +10,14 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
 * > I have a kernel that is embarrassingly paralel on both data and workitems in its nature
 
     1. "Hello world" again. But this time you can enable features like ```event driven pipelining``` or ```driver controlled pipelining``` with a single true/false parameter in same compute() method, to make it faster if it benefits from overlapped data movement+compute. 
-    2. This time also multiple GPUs are better since there is load balancer working automatically. All devices share accordingly with their performances. Most performant device gets most percentage of work.
+    2. This time also multiple GPUs are better since there is load balancer working automatically. All devices share accordingly with their performances. Most performant device gets most percentage of work. This minimizes compute() latency for time-critical applications.
 
 * > I need to build a custom pipeline with stages overlapped so I can squeeze latest bits of performance out of my GPU
 
     1. There is ```SingleGPUPipeline``` namespace in ```Pipeline``` namespace which is in ```Cekirdekler``` namespace.
     2. Create buffers for all stages, create all stages, create pipeline by this namespace.
     3. Works with only a single device.
+    4. Increases througput but also increases "keyboard to pixel" latency. So is better for batch computing.
 
 * > Not even a single one of my kernels is not separable to multiple devices(load balancing) nor smaller blobs(driver/event pipelining). But I need all my GPUs work at the same time.
  
