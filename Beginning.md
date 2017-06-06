@@ -13,7 +13,7 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
 
 > I have a kernel that is embarrassingly paralel on both data and workitems in its nature
 
-  * "Hello world" again. But this time you can enable features like ```event driven pipelining``` with a single true/false parameter in same compute() method, to make it faster if it benefits from overlapped data movement+compute. 
+  * "Hello world" again. But this time you can enable features like ```event driven pipelining``` with a single true/false parameter in same compute() method, to make it faster by partitioning kernel into grains and separating read,write,compute parts of them if the device benefits from overlapped data movement+compute. 
 
 ![eventdrivenpipeline](https://github.com/tugrul512bit/Cekirdekler/blob/master/eventdrivenpipeline.png)
 
