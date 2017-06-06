@@ -142,3 +142,5 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
 ![cs array](https://github.com/tugrul512bit/Cekirdekler/blob/master/c_array.png)
 
 ![cl array](https://github.com/tugrul512bit/Cekirdekler/blob/master/cl_array.png)
+
+(images in this page were made in "schemeit" of www.digikey.com )
