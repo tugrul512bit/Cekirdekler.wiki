@@ -60,6 +60,8 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
   * Do some host side C# work ---> inherently async to GPU
   * Disable ```enqueue mode``` from  ClNumberCruncher instance (this blocks until all finished)
 
+![enqueue mode](https://github.com/tugrul512bit/Cekirdekler/blob/master/enqueuemode.png)
+
 ***
 
 > I need to upload data to GPU, repeat a kernel N times(with same global/local size), then download results to C#. 
