@@ -43,6 +43,8 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
   * Either use single gpu pipeline again but for all GPUs and add a data moving mechanism yourself to connect multiple pipelines or read the next option below.
   * If you have multiple devices, use ```Pipeline``` namespace for a ```device to device pipeline``` feature to have data flow from host to a gpu then to another gpu and back to host finally. This at least lets one use all GPUs when there are multiple kernels that send data to next kernel and not separable in terms of workitems.
 
+![helloworld](https://github.com/tugrul512bit/Cekirdekler/blob/master/devicetodevicepipeline.png)
+
 ***
 
 > I don't want the API to synchronize data between host and device at every single kernel for me. I want all kernel compute() instances handled at once. I have only a single device and I don't need driver/event pipelining.
