@@ -140,3 +140,5 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
 ![streaming data with zero copy using cs array](https://github.com/tugrul512bit/Cekirdekler/blob/master/streaming_zero_copy_c_array.png)
 
 ![cs array](https://github.com/tugrul512bit/Cekirdekler/blob/master/c_array.png)
+
+![cl array](https://github.com/tugrul512bit/Cekirdekler/blob/master/cl_array.png)
