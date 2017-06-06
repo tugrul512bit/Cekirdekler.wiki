@@ -62,6 +62,7 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
     myWrapper.nextParam(myArray2).compute();
     ```
     here myArray2 could be of ```float[], byte[], ...,  ClArray<float>``` and multiple of them can be added at once.
+    3. Using C# arrays directly has some performance pitfalls such as making extra buffer copies between host and host before going to device. Creating a ClArray instance with "new" uses C++ arrays internally and not only does less copies when possible, but also is aligned to 4096-byte boundaries for even faster access. 
   
 
 
