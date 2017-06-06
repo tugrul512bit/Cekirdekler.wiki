@@ -47,6 +47,12 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
     7. copying same kernel name in string parameter(separated with spaces, commas, ..) is also equivalent to repeating it but somewhat less efficient for some machines with less string performance.
     
 
+* > I have C# arrays with primitive elements such as floats and bytes but I need to use them directly.
 
+    1. To start compute(), first array parameter has to be a ```ClArray<Type>``` and it can be initialized as:
+    ``` 
+    byte [] myArray = new byte[1024];
+    ClArray<byte> myWrapper = myArray;
+    ```
 
 
