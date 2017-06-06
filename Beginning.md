@@ -68,7 +68,7 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
 
 * > I don't need C# arrays, getting just a few result values after a compute is enough for me. Maximum buffer access performance between host and device, is what I need.
 
-    1. There is a ```streaming data``` feature per ```explicit device slection``` operation as a parameter. Also there is same ```streaming data``` parameter per ClNumberCruncher when no explicit device selection is used. These enable device-side straming compliance. To enable this for buffers too, a ClArray instance with C++ array allocation(default with "new" or ClFloatArray, ClByteArray, ...) is needed and its ```zero copy``` field must be set before starting compute(). Zero copy means a GPU workitem will directly access RAM without copying anything. This is the fastest access mode and device-size streaming is enabled automatically for CPUs and integrated-GPUs(if they share same RAM with CPU).
+    1. There is a ```streaming data``` feature per ```explicit device slection``` operation as a parameter. Also there is same ```streaming data``` parameter per ClNumberCruncher when no explicit device selection is used. These enable device-side streaming compliance. To enable this for buffers too, a ClArray instance with C++ array allocation(default with "new" or ClFloatArray, ClByteArray, ...) is needed and its ```zero copy``` field must be set before starting compute(). Zero copy means a GPU workitem will directly access RAM without copying anything. This is the fastest access mode and device-size streaming is enabled automatically for CPUs and integrated-GPUs(if they share same RAM with CPU).
     ```
     // when zero copy is enabled from buffer and streaming is enabled from device
    
@@ -98,5 +98,7 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
     ```
 
     2. Enable zero copy only when data is accessed once or twice per kernel. Disable it (that enables dedicated device memory usage for buffers), to access it multiple times faster. 
+
+    3. One example for streaming(with zero copy) is c=a+b kernel. An element is accessed only once and embarrasingly parallel. One example for non streaming(with extra copies) is "array sort" kernel sequence which uses an array many times (Log(N) times)
 
 
