@@ -63,7 +63,24 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
     ```
     here myArray2 could be of ```float[], byte[], ...,  ClArray<float>``` and multiple of them can be added at once.
     3. Using C# arrays directly has some performance pitfalls such as making extra buffer copies between host and host before going to device. Creating a ClArray instance with "new" uses C++ arrays internally and not only does less copies when possible, but also is aligned to 4096-byte boundaries for even faster access. 
+
     4. ```Single device pipeline``` feature can get pure C# arrays as buffers without using any ClArray, for each stage.
 
+* > I don't need C# arrays, getting just a few result values after a compute is enough for me. Maximum buffer access performance between host and device, is what I need.
+
+    1. There is a ```streaming data``` feature per ```explicit device slection``` operation as a parameter. Also there is same ```streaming data``` parameter per ClNumberCruncher when no explicit device selection is used. These enable device-side straming compliance. To enable this for buffers too, a ClArray instance with C++ array allocation(default with "new" or ClFloatArray, ClByteArray, ...) is needed and its ```zero copy``` field must be set before starting compute(). Zero copy means a GPU workitem will directly access RAM without copying anything. This is the fastest access mode and device-size streaming is enabled automatically for CPUs and integrated-GPUs(if they share same RAM with CPU).
+    ```
+    // when zero copy is enabled from buffer and streaming is enabled from device
+    ClArray<byte> myWrapper = new ClArray<byte>(1024);  // zero copy capable   (equivalent to CL_MEM_USE_HOST_PTR)
+    ClArray<byte> myWrapper2 = new ClByteArray(1024);   // zero copy capable   (equivalent to CL_MEM_USE_HOST_PTR)
+    ClArray<byte> myWrapper2 = new byte[1024];          // slower,             (equivalent to CL_MEM_ALLOC_HOST_PTR) 
+                                                        //          but still faster than non-streamed array
+                                                        //          if data is accessed only once or twice per kernel
+
+    // when zero copy is disabled from buffer or streaming is disabled from device
+    ClArray<byte> myWrapper = new ClArray<byte>(1024);  // copies, fast   (equivalent to CL_MEM_READ_WRITE)
+    ClArray<byte> myWrapper2 = new ClByteArray(1024);   // copies, fast   (equivalent to CL_MEM_READ_WRITE)
+    ClArray<byte> myWrapper2 = new byte[1024];          // copies, slowest(equivalent to CL_MEM_READ_WRITE) 
+    ```
 
 
