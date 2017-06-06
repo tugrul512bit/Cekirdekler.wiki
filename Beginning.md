@@ -1,0 +1,15 @@
+There are a whole lot of features in Cekirdekler API so one may not need %90 of them in first place. To pick the best feature to begin with (for GPGPU beginners), here is a list of reasons tied to a list of features:
+
+* "I have a kernel to try just for learning OpenCL and comparing its perfromance against naive single thread solutions"
+
+    1. Just start with a "hello world" and adjust it until it suits your compute requirements.
+    2. Be sure to have an opencl supporting device such as ```GPU``` or ```CPU``` and pick carefully that with ```AcceleratorType.GPU``` as device parameter.
+    3. If you don't know anything about OpenCL, just start with only ```AcceleratorType.CPU``` first.
+
+* "I have a kernel that is embarrassingly paralel on both data and workitems in its nature"
+
+    1. "Hello world" again. But this time you can enable features like ```event driven pipelining``` or ```driver controlled pipelining``` with a single true/false parameter in same compute() method, to make it faster if it benefits from overlapped data movement+compute. 
+    2. This time also multiple GPUs are better since there is load balancer working automatically. All devices share accordingly with their performances. Most performant device gets most percentage of work.
+
+
+
