@@ -17,8 +17,9 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
 
 ![eventdrivenpipeline](https://github.com/tugrul512bit/Cekirdekler/blob/1fd8fbeaadcc6adde6a663d055fad2d1026f5506/eventdrivenpipeline.png)
 
-  * ```driver controlled pipelining``` can also be activated with another true/false parameter near "enabling pipeline" parameter of compute() method
+  * ```driver controlled pipelining``` can also be activated with another true/false parameter near "enabling pipeline" parameter of compute() method. This leaves all overlapping behavior of grains to drivers of device.
   
+![load balancing](https://github.com/tugrul512bit/Cekirdekler/blob/master/drivercontrolledpipeline.png)
 
   * This time also multiple GPUs are better since there is load balancer working automatically. All devices share accordingly with their performances. Most performant device gets most percentage of work. This minimizes compute() latency for time-critical applications.
 
