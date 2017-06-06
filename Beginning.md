@@ -16,6 +16,13 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
 
     1. There is ```SingleGPUPipeline``` namespace in ```Pipeline``` namespace which is in ```Cekirdekler``` namespace.
     2. Create buffers for all stages, create all stages, create pipeline by this namespace.
+    3. Works with only a single device.
+
+* > My kernels are not separable to multiple devices nor smaller blobs. 
+ 
+    1. Either use single gpu pipeline again, or use simple hello world without any pipelining feature.
+    2. If you have multiple devices, use ```Pipeline``` namespace for a ```device to device pipeline``` feature to have data flow from host to a gpu then to another gpu and back to host finally. This at least lets one use all GPUs when there are multiple kernels that send data to next kernel and not separable in terms of workitems.
+    
 
 
 
