@@ -15,7 +15,7 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
 
   * "Hello world" again. But this time you can enable features like ```event driven pipelining``` with a single true/false parameter in same compute() method, to make it faster by partitioning kernel into grains and separating read,write,compute parts of them if the device benefits from overlapped data movement+compute. 
 
-![eventdrivenpipeline](https://github.com/tugrul512bit/Cekirdekler/blob/master/eventdrivenpipeline.png)
+![eventdrivenpipeline](https://github.com/tugrul512bit/Cekirdekler/blob/1fd8fbeaadcc6adde6a663d055fad2d1026f5506/eventdrivenpipeline.png)
 
   * ```driver controlled pipelining``` can also be activated with another true/false parameter near "enabling pipeline" parameter of compute() method
   
