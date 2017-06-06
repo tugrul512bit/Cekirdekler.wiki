@@ -12,6 +12,10 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
     1. "Hello world" again. But this time you can enable features like ```event driven pipelining``` or ```driver controlled pipelining``` with a single true/false parameter in same compute() method, to make it faster if it benefits from overlapped data movement+compute. 
     2. This time also multiple GPUs are better since there is load balancer working automatically. All devices share accordingly with their performances. Most performant device gets most percentage of work. This minimizes compute() latency for time-critical applications.
 
+![load balancing](https://github.com/tugrul512bit/Cekirdekler/blob/master/load%20balancing.png)
+
+
+
 * > I need to build a custom pipeline with stages overlapped so I can squeeze latest bits of performance out of my GPU
 
     1. There is ```SingleGPUPipeline``` namespace in ```Pipeline``` namespace which is in ```Cekirdekler``` namespace.
