@@ -43,20 +43,20 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
   * Either use single gpu pipeline again but for all GPUs and add a data moving mechanism yourself to connect multiple pipelines or read the next option below.
   * If you have multiple devices, use ```Pipeline``` namespace for a ```device to device pipeline``` feature to have data flow from host to a gpu then to another gpu and back to host finally. This at least lets one use all GPUs when there are multiple kernels that send data to next kernel and not separable in terms of workitems.
 
-![helloworld](https://github.com/tugrul512bit/Cekirdekler/blob/master/devicetodevicepipeline.png)
+![device to device pipeline](https://github.com/tugrul512bit/Cekirdekler/blob/master/devicetodevicepipeline.png)
 
 ***
 
-> I don't want the API to synchronize data between host and device at every single kernel for me. I want all kernel compute() instances handled at once. I have only a single device and I don't need driver/event pipelining.
+> I don't want the API to synchronize data between host and device at every single kernel for me. I want all kernel compute() instances handled at once and need to deliver my own queue scheme for a specific task. I have only a single device and I don't need driver/event pipelining. 
 
   * Enable ```enqueue mode``` from the ClNumberCruncher instance
   * (optional) Enable ```no compute mode``` from ClNumberCruncher instance ---> this is async
-  * (optional) Do all compute() (for only data upload and data download)---> this is async
+  * (optional) Do any compute() (for only data upload and data download)---> this is async
   * (optional) Disable ```no compute mode```  from ClNumberCruncher instance---> this is async
   * Do any number of compute() (for data upload, compute, data download)---> this is async
-  * (optional) Enable ```no compute mode``` from ClNumberCruncher instance---> this is async
-  * (optional) Do all compute() (for only data upload and data download)---> this is async
-  * (optional) Disable ```no compute mode```  from ClNumberCruncher instance---> this is async
+  * (optional) Enable ```async enqueue mode``` from ClNumberCruncher instance---> this is async
+  * (optional) Do any compute() (compute on another queue in parallel)---> this is async
+  * (optional) Disable ```async enqueue mode```  from ClNumberCruncher instance---> this is async
   * Do some host side C# work ---> inherently async to GPU
   * Disable ```enqueue mode``` from  ClNumberCruncher instance (this blocks until all finished)
 
