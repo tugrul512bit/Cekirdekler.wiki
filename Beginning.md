@@ -52,7 +52,17 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
     1. To start compute(), first array parameter has to be a ```ClArray<Type>``` and it can be initialized as:
     ``` 
     byte [] myArray = new byte[1024];
-    ClArray<byte> myWrapper = myArray;
+    ClArray<byte> myWrapper = myArray; // binds itself to C# array, pins it for compute
     ```
+    2. Then you can add additional parameters of pure C# type as you wish before compute():
+    ```
+    byte[] myArray = new byte[1024];
+    ClArray<byte> myWrapper = myArray;
+    float[] myArray2 = new float[1024];
+    myWrapper.nextParam(myArray2).compute();
+    ```
+    here myArray2 could be of ```float[], byte[], ...,  ClArray<float>``` and multiple of them can be added at once.
+  
+
 
 
