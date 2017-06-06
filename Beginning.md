@@ -3,9 +3,11 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
 * > I have a kernel to try just for learning OpenCL and comparing its perfromance against naive single thread solutions
 
     1. Just start with a "hello world" and adjust it until it suits your compute requirements.
-    2. Be sure to have an opencl supporting device such as ```GPU``` or ```CPU``` and pick carefully that with ```AcceleratorType.GPU``` as device parameter.
+    2. Be sure to have an opencl supporting device such as ```GPU``` or ```CPU``` and pick carefully that with ```AcceleratorType.CPU(or GPU)``` as device parameter.
     3. If you don't know anything about OpenCL, just start with only ```AcceleratorType.CPU``` first. 
     4. If you have more than one device, pick only one, using explicit device selection then apply it as parameter to hello world ClNumberCruncher constructor.
+
+![load balancing](https://github.com/tugrul512bit/Cekirdekler/blob/master/helloworld.png)
 
 * > I have a kernel that is embarrassingly paralel on both data and workitems in its nature
 
