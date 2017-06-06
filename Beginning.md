@@ -35,7 +35,16 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
     5. (optional) Disable ```no compute mode```  from ClNumberCruncher instance---> this is async
     6. Do some host side C# work while GPU is bust computing all those ---> inherently async to GPU
     7. Disable ```enqueue mode``` from  ClNumberCruncher instance (this blocks until all finished)
-    
+
+* > I need to upload data to GPU, repeat a kernel N times(with same global/local size), then download results to C#. 
+
+    1. Set "Repeat count" property of ClNumberCruncher to a desired value.
+    2. compute()  // blocks
+    3. Reset repeat count if not needed to repeat anymore.
+    4. also usable with enqueue mode
+    5. also usable on a series of different kernels: "kernel1 kernel2 kernel3" gets repeated with same order N times
+    6. if you need a counting/resetting kernel added to end of each iteration of repeats, set "repeat kernel name" field to a kernel name. Then repeating 3 consecutive kernels becomes "kernel1 kernel2 kernel3 repeatKernel kernel1 kernel2 kernel3 repeatKernel kernel1 kernel2 ...."
+    7. copying same kernel name in string parameter(separated with spaces, commas, ..) is also equivalent to repeating it but somewhat less efficient for some machines with less string performance.
     
 
 
