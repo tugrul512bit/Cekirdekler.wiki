@@ -33,7 +33,7 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
     3. (optional) Enable ```no compute mode``` from ClNumberCruncher instance---> this is async
     4. (optional) Do all compute() (for only data upload and data download)---> this is async
     5. (optional) Disable ```no compute mode```  from ClNumberCruncher instance---> this is async
-    6. Do some host side C# work while GPU is bust computing all those ---> inherently async to GPU
+    6. Do some host side C# work ---> inherently async to GPU
     7. Disable ```enqueue mode``` from  ClNumberCruncher instance (this blocks until all finished)
 
 * > I need to upload data to GPU, repeat a kernel N times(with same global/local size), then download results to C#. 
