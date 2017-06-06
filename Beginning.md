@@ -13,7 +13,13 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
 
 > I have a kernel that is embarrassingly paralel on both data and workitems in its nature
 
-  * "Hello world" again. But this time you can enable features like ```event driven pipelining``` or ```driver controlled pipelining``` with a single true/false parameter in same compute() method, to make it faster if it benefits from overlapped data movement+compute. 
+  * "Hello world" again. But this time you can enable features like ```event driven pipelining``` with a single true/false parameter in same compute() method, to make it faster if it benefits from overlapped data movement+compute. 
+
+![eventdrivenpipeline](https://github.com/tugrul512bit/Cekirdekler/blob/master/eventdrivenpipeline.png)
+
+  * ```driver controlled pipelining``` can also be activated with another true/false parameter near "enabling pipeline" parameter of compute() method
+  
+
   * This time also multiple GPUs are better since there is load balancer working automatically. All devices share accordingly with their performances. Most performant device gets most percentage of work. This minimizes compute() latency for time-critical applications.
 
 ![load balancing](https://github.com/tugrul512bit/Cekirdekler/blob/master/load%20balancing.png)
