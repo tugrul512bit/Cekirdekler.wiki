@@ -101,4 +101,5 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
 
     3. One example for streaming(with zero copy) is c=a+b kernel. An element is accessed only once and embarrasingly parallel. One example for non streaming(with extra copies) is "array sort" kernel sequence which uses an array many times (Log(N) times)
 
+    4. If an array is meant to be read-only, enable readOnly property of ClArray before any compute(), to create its device buffer as ```CL_MEM_READ_ONLY | CL_MEM_HOST_WRITE_ONLY``` which implies host will only write to it, kernel will only read from it. If an array is meant to be write-only, enable writeOnly property on ClArray to gain ```CL_MEM_WRITE_ONLY | CL_MEM_HOST_READ_ONLY``` flags on device side buffers.
 
