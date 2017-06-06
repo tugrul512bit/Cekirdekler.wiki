@@ -27,7 +27,7 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
 
 ***
 
-> I need to build a custom pipeline with stages overlapped so I can squeeze latest bits of performance out of my GPU
+> I need to build a custom pipeline with stages overlapped so I can squeeze latest bits of performance out of my GPU. Also my kernels are not separable to multiple GPUs because they have atomic functions and some rely on workgroup-id values.
 
   * There is ```SingleGPUPipeline``` namespace in ```Pipeline``` namespace which is in ```Cekirdekler``` namespace.
   * Create buffers for all stages, create all stages, create pipeline by this namespace.
@@ -38,9 +38,9 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
 
 ***
 
-> Not even a single one of my kernels is not separable to multiple devices(load balancing) nor smaller blobs(driver/event pipelining). But I need all my GPUs work at the same time.
+> I have several kernels such that they can't be partitioned into grains nor multiple GPUs yet I need all my GPUs work at the same time. How to keep GPUs busy so total work is done quicker?
  
-  * Either use single gpu pipeline again, or use simple hello world without any pipelining feature. Then prepare a custom network to use all GPUs this way, with explicit control of your genuine scheduling logic. Or, read (2)
+  * Either use single gpu pipeline again but for all GPUs and add a data moving mechanism yourself to connect multiple pipelines or read the next option below.
   * If you have multiple devices, use ```Pipeline``` namespace for a ```device to device pipeline``` feature to have data flow from host to a gpu then to another gpu and back to host finally. This at least lets one use all GPUs when there are multiple kernels that send data to next kernel and not separable in terms of workitems.
 
 ***
