@@ -7,7 +7,7 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
     3. If you don't know anything about OpenCL, just start with only ```AcceleratorType.CPU``` first. 
     4. If you have more than one device, pick only one, using explicit device selection then apply it as parameter to hello world ClNumberCruncher constructor.
 
-![load balancing](https://github.com/tugrul512bit/Cekirdekler/blob/master/helloworld.png)
+![helloworld](https://github.com/tugrul512bit/Cekirdekler/blob/master/helloworld.png)
 
 * > I have a kernel that is embarrassingly paralel on both data and workitems in its nature
 
@@ -24,6 +24,8 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
     2. Create buffers for all stages, create all stages, create pipeline by this namespace.
     3. Works with only a single device.
     4. Increases througput but also increases "keyboard to pixel" latency. So is better for batch computing.
+
+![single device pipeline](https://github.com/tugrul512bit/Cekirdekler/blob/master/singledevicepipeline.png)
 
 * > Not even a single one of my kernels is not separable to multiple devices(load balancing) nor smaller blobs(driver/event pipelining). But I need all my GPUs work at the same time.
  
