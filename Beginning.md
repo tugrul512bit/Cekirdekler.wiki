@@ -25,6 +25,8 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
 
 ![load balancing](https://github.com/tugrul512bit/Cekirdekler/blob/master/loadbalancing.png)
 
+Multi GPUs can work with event/driver based pipelining too, as long as grain size and total size fits the requirements.
+
 ***
 
 > I need to build a custom pipeline with stages overlapped so I can squeeze latest bits of performance out of my GPU. Also my kernels are not separable to multiple GPUs because they have atomic functions and some rely on workgroup-id values.
