@@ -106,7 +106,7 @@ new tasks can be added asynchronously while pool is being computed:
 taskPool.feed(newTask);
 ```
 
-synchronizing:
+synchronizing on host:
 
 ```C#
 devicePool.finish();
