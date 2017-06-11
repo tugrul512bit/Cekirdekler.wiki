@@ -18,6 +18,7 @@ with same parameters as compute() except number cruncher parameter. ClNumberCrun
 
 ```C#
 task.compute(numberCruncher);
+task.compute(numberCruncher); // can be repeated, does not destroy itself
 ```
 
 here, ClTask instance is an instance of parameter+kernel config frozen even if parameter fields are changed later. So multiple different tasks can be created from same parameters but with some of fields changed each time.
@@ -97,14 +98,11 @@ devicePool.addDevice(ClPlatforms.all().gpus()[1]);
 binding task pool to device pool:
 
 ```C#
-devicePool.enqueueTaskPool(taskPool);
-```
-
-new tasks can be added asynchronously while pool is being computed:
-
-```C#
+devicePool.enqueueTaskPool(taskPool); // deep clones taskpool instance so multiple copies can be added
 taskPool.feed(newTask);
+devicePool.enqueueTaskPool(taskPool); // has 1 more task
 ```
+
 
 synchronizing on host:
 
