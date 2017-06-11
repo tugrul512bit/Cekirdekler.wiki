@@ -101,7 +101,7 @@ devicePool.enqueueTaskPool(taskPool);
 new tasks can be added asynchronously while pool is being computed:
 
 ```C#
-    taskPool.feed(newTask);
+taskPool.feed(newTask);
 ```
 
 synchronizing:
