@@ -1,4 +1,8 @@
-v1.3.1: Instead of computing a kernel directly as
+v1.3.1: Task, TaskPool and DevicePool features were added. 
+
+**Task**
+
+Not to be confused with opencl-task, this is just another way of executing a kernel.  Instead of computing a kernel directly as
 
 ```C#
 data00.nextParam(data01).compute(...);
@@ -31,3 +35,4 @@ taskNoReadWrite.compute(numCruncher);// write only second array and read only fi
 ```
 
 ***
+
