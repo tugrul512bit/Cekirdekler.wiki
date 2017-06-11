@@ -66,6 +66,21 @@ Multi GPUs can work with event/driver based pipelining too, as long as grain siz
 
 ***
 
+> I have a lot of non-separable(with atomic functions,...) kernels each with different buffer parameters and also have multiple GPUs. How can I schedule kernels to right devices for minimizing time taken to compute all? Long story short, I need something like "tiled rendering" but just for computing with multiple GPUs.
+
+  * Create ```ClTask``` instances with ```.task()``` method instead of using ```.compute()``` directly.
+  * Add all created tasks to ```ClTaskPool```.
+  * Create ```ClDevicePool```
+  * Add all devices to ```ClDevicePool```
+  * Add all ```ClDevicePool``` instances to ```ClDevicePool```
+  * Do some asynchronous C# work
+  * Call synchronization method of ```ClDevicePool```
+
+
+![enqueue mode](https://github.com/tugrul512bit/Cekirdekler/blob/master/task_device_pool.png)
+
+***
+
 > I need to upload data to GPU, repeat a kernel N times(with same global/local size), then download results to C#. 
 
   * Set "Repeat count" property of ClNumberCruncher to a desired value.
