@@ -12,6 +12,8 @@ Since this is just a boolean switch, you can turn it off easily and trade some p
 
 How else can I hide a single kernel's and a single buffer's latencies? Just tried some stairway(event) overlapping and it worked righaway for (Amd)HD7870, R7-240, RX-550, FX8150 and (Intel)HD400, N3060 then tried with "free" queues which made it even faster.
 
+I noticed this "bug" after reading this page [this stackoverflow question](https://stackoverflow.com/questions/28505604/is-it-defined-to-write-to-the-same-buffer-from-different-kernels) because no such explanation was present [in this page](http://developer.amd.com/wordpress/media/2013/07/AMD_Accelerated_Parallel_Processing_OpenCL_Programming_Guide-rev-2.7.pdf) and I joined Khronos forums very lately.
+
 ***
 
 **&#x1F34F;Device Level Pipelining**
