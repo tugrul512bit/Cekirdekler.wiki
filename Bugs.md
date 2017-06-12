@@ -24,7 +24,7 @@ This does not overlap any two kernels with same buffer(double buffering). So no 
 
 **&#x1F34F;System Level Pipelining**
 
-Since each device works in a different context(explicitly controlled), they don't have out-of-spec issues. Safe to use load balancing and device-to-device pipelining features. Again, uses double buffering.
+Since each device works in a different context(explicitly controlled), they don't have out-of-spec issues. Safe to use load balancing and device-to-device(again, uses double buffering.) pipelining features. 
 
 ***
 
