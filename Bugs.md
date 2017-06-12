@@ -16,13 +16,13 @@ How else can I hide a single kernel's and a single buffer's latencies? Just trie
 
 **&#x1F34F;Device Level Pipelining**
 
-This does not overlap any two kernels with same buffer. So no bugs for single-device pipelining feature.
+This does not overlap any two kernels with same buffer(double buffering). So no bugs for single-device pipelining feature.
 
 ***
 
 **&#x1F34F;System Level Pipelining**
 
-Since each device works in a different context(explicitly controlled), they don't have out-of-spec issues. Safe to use load balancing and device-to-device pipelining features.
+Since each device works in a different context(explicitly controlled), they don't have out-of-spec issues. Safe to use load balancing and device-to-device pipelining features. Again, uses double buffering.
 
 ***
 
