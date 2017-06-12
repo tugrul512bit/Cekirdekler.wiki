@@ -9,3 +9,15 @@ Driver - event pipelining page:
 https://github.com/tugrul512bit/Cekirdekler/wiki/Pipelining
 
 ***
+
+**Device Level Pipelining**
+
+This does not overlap any two kernels with same buffer. So no bugs for single-device pipelining feature.
+
+***
+
+**System Level Pipelining**
+
+Since each device works in a different context(explicitly controlled), they don't have out-of-spec issues. Safe to use load balancing and device-to-device pipelining features.
+
+***
