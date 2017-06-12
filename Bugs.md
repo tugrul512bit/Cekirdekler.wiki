@@ -23,3 +23,7 @@ This does not overlap any two kernels with same buffer. So no bugs for single-de
 Since each device works in a different context(explicitly controlled), they don't have out-of-spec issues. Safe to use load balancing and device-to-device pipelining features.
 
 ***
+
+Please, if you ever see an error in logic or an undefined behavior, send me a mail:
+
+huseyin (a dot here) tugrul (another dot char here) buyukisik (@ char as usual) gmail(dot)com
