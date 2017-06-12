@@ -10,6 +10,8 @@ https://github.com/tugrul512bit/Cekirdekler/wiki/Pipelining
 
 Since this is just a boolean switch, you can turn it off easily and trade some performance for stability.
 
+How else can I hide a single kernel's and a single buffer's latencies? Just tried some stairway(event) overlapping and it worker, then tried with "free" queues they became even faster.
+
 ***
 
 **&#x1F34F;Device Level Pipelining**
