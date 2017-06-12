@@ -10,7 +10,7 @@ https://github.com/tugrul512bit/Cekirdekler/wiki/Pipelining
 
 Since this is just a boolean switch, you can turn it off easily and trade some performance for stability.
 
-How else can I hide a single kernel's and a single buffer's latencies? Just tried some stairway(event) overlapping and it worker, then tried with "free" queues they became even faster.
+How else can I hide a single kernel's and a single buffer's latencies? Just tried some stairway(event) overlapping and it worked righaway for (Amd)HD7870, R7-240, RX-550, FX8150 and (Intel)HD400, N3060 then tried with "free" queues which made it even faster.
 
 ***
 
