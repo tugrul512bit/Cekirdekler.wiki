@@ -1,4 +1,4 @@
-**&#x1F34E;Kernel Level Pipelining**
+**&#x1F4A9;Kernel Level Pipelining**
 
 Using "event driven" and "driver controlled" (in-device many duplicated but partial kernels derived from same kernel) pipelining is out of spec of OpenCL but seems to be working for Amd and Intel GPUs for now(2017). When they are enabled(by adding a "true" boolean value as parameter to compute()), the API slices a region into N parts and reads/writes only that parts with clEnqueueRead/WriteBuffer commands per (sliced and offsetted)kernel. **Multiple kernels writing(reading is ok) to different regions of a buffer at the same time and this is undefined behavior.** 
 
@@ -7,6 +7,8 @@ Tests that seemed to be working, have shown no error in data nor in OpenCL error
 Driver - event pipelining page:
 
 https://github.com/tugrul512bit/Cekirdekler/wiki/Pipelining
+
+Since this is just a boolean switch, you can turn it off easily and trade some performance for stability.
 
 ***
 
