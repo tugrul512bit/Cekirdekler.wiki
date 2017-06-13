@@ -1,3 +1,5 @@
+# Device Level Pipelining (many-kernel pipelining)
+
 After v1.2.11, there is single device pipelining sub feature in pipeline namespace. It is used to build a pipeline with all stages running concurrent. This saves %30 to %50 compute time compared to a serially built version. Host-to-device transmissions, device-to-host transmissions and all kernel executions are enqueued to different command queues automatically and double buffering is allocated and handled behind the scene to make concurrency happen.
 
 There is an example video of (image processing) pipeline showing %30 speedup compared to serial version:
