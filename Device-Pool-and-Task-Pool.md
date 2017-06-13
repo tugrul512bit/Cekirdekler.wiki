@@ -4,7 +4,7 @@ v1.3.1: Task, TaskPool and DevicePool features were added.
 
 **Task**
 
-Not to be confused with opencl-task, this is just another way of executing a kernel.  Instead of computing a kernel directly as
+Not to be confused with opencl-task, this is just another way of executing kernels.  Instead of computing a kernel directly as
 
 ```C#
 data00.nextParam(data01).compute(...);
@@ -23,7 +23,7 @@ task.compute(numberCruncher);
 task.compute(numberCruncher); // can be repeated, does not destroy itself
 ```
 
-here, ClTask instance is an instance of parameter+kernel config frozen even if parameter fields are changed later. So multiple different tasks can be created from same parameters but with some of fields changed each time.
+here, ClTask instance is an instance of parameter+kernel config frozen even if parameter fields are changed later. So multiple different tasks can be created from same parameters but with some of fields changed each time. Choosing different compute-id for each same kernel name, uses a different kernel instance in background, to increase many-kernel scheduling performance, with help of less clSetKernelArg() calls. 
 
 ```C#
 ClTask task = data00.nextParam(data01).task(1, "test", testGlobalSize,testLocalSize);
