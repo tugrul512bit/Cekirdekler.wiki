@@ -112,4 +112,4 @@ synchronizing on host:
 devicePool.finish();
 ```
 
-Multiple queue option is not working for now. This feature is being developed.
+Multiple queue option is not working for now. This feature is being developed. All tasks(especially duplicaated kernel names) should have a different compute-id for future multi-queue versions of device pool, because different compute id creates a new kernel instance even for same kernel name, to be able to use different sets of parameters at the same time on multiple queues in same device.
