@@ -1,4 +1,4 @@
-# Kernel Level Pipelining (partitioning a single kernel)
+# Kernel Level Pipelining (partitioning a kernel)
 
 **This page tells about only event and driver based pipelining which goes "out of specs" of OpenCL 1.2(by using same input/output buffer by multiple kernels to overlap compute and data-copy between host and device, but using an offset for each partial read/write command). So use these two pipelining versions at your own risk.** Other types of pipelinings do not go out of specs and are safe to use. Here is [a list of bugs](https://github.com/tugrul512bit/Cekirdekler/wiki/Bugs).
 
