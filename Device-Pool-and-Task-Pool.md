@@ -1,3 +1,5 @@
+# Greedy Scheduling Of Kernels To Devices
+
 v1.3.1: Task, TaskPool and DevicePool features were added. 
 
 **Task**
