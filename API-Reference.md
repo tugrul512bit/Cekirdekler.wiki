@@ -1,4 +1,4 @@
-Structure of namespaces and classes:
+# Namespaces and Classes
 
 * Cekirdekler
 * * Hardware: namespace for explicitly selecting platforms and then devices (newly added with v1.1.x+)
