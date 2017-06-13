@@ -111,3 +111,5 @@ synchronizing on host:
 ```C#
 devicePool.finish();
 ```
+
+Multiple queue option is not working for now. This feature is being developed.
