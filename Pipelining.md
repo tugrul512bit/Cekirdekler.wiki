@@ -1,6 +1,6 @@
 # Kernel Level Pipelining (partitioning a kernel)
 
-**This page tells about only event and driver based pipelining which goes "out of specs" of OpenCL 1.2(by using same input/output buffer by multiple kernels to overlap compute and data-copy between host and device, but using an offset for each partial read/write command). So use these two pipelining versions at your own risk.** Other types of pipelinings do not go out of specs and are safe to use. Here is [a list of bugs](https://github.com/tugrul512bit/Cekirdekler/wiki/Bugs).
+**This page tells about only event and driver based pipelining**
 
 Pipelining is used when a system can work on different things concurrently and it hides latencies of some stages. In case of a GPU, there could be a buffer read, a buffer write and a kernel execution happening at the same time. For more advanced(new) GPUs, even multiple instances of same type operations can be executed. All these are harnessed by using multiple commandqueues for each opencl device. Even a cheap  R7-240 AMD GPU can work with 16 queues concurrently in same context. This makes it easier to top its performance and get closer to its advertised performance limits.
 
