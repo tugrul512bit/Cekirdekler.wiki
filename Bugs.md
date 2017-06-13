@@ -2,7 +2,7 @@
 
 According to this discussion in Khronos forum: https://forums.khronos.org/showthread.php/13494-Is-this-undefined-behavior
 
-there is no undefined behavior for using this behavior, so rest of this part is invalid now:
+there is no undefined behavior for using this feature, so rest of this part is invalid now:
 
 
 (deprecated)
