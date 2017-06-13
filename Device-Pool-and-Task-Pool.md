@@ -1,6 +1,6 @@
 # Greedy Scheduling Of Kernels To Devices
 
-v1.3.1: Task, TaskPool and DevicePool features were added. 
+v1.3.1: Task(not a future but can compute in a future time), TaskPool(producer) and DevicePool(consumers) features were added. 
 
 **Task**
 
