@@ -1,3 +1,5 @@
+# Merit System On Multi-GPU Computers
+
 Load balancer uses a type of **successive over-relaxation** method that works over iterations for convergence to stability. To see it in action, `performanceFeed` property of number cruncher is set:
 ```C#
 ClNumberCruncher cr = new ClNumberCruncher(
