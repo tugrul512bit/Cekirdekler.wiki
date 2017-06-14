@@ -72,7 +72,7 @@ Multi GPUs can work with event/driver based pipelining too, as long as grain siz
   * Add all created tasks to ```ClTaskPool```.
   * Create ```ClDevicePool```
   * Add all devices to ```ClDevicePool```
-  * Add all ```ClDevicePool``` instances to ```ClDevicePool```
+  * Feed all ```ClTaskPool``` instances to ```ClDevicePool```
   * Do some asynchronous C# work
   * Call synchronization method of ```ClDevicePool```
 
