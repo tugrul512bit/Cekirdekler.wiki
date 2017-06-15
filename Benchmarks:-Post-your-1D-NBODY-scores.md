@@ -91,9 +91,26 @@ Device 0(gddr): GeForce GTX 660 Ti ||| time: 12.5ms, workitems: 8,192
 
 ***
 
-8 GPU vmware system:
+ASUS Z270A, 8 GPU build, production
 
 ```
+1 cores are chosen for compute(equals to device partition cores).
+1 cores are chosen for compute(equals to device partition cores).
+---------
+Selected devices:
+#0: Ellesmere(Advanced Micro Devices, Inc.)                             number of compute units:  36    type:GPU      memory: GB
+#1: Ellesmere(Advanced Micro Devices, Inc.)                             number of compute units:  36    type:GPU      memory: GB
+#2: Ellesmere(Advanced Micro Devices, Inc.)                             number of compute units:  36    type:GPU      memory: GB
+#3: Ellesmere(Advanced Micro Devices, Inc.)                             number of compute units:  36    type:GPU      memory: GB
+#4: Ellesmere(Advanced Micro Devices, Inc.)                             number of compute units:  36    type:GPU      memory: GB
+#5: Ellesmere(Advanced Micro Devices, Inc.)                             number of compute units:  36    type:GPU      memory: GB
+#6: Ellesmere(Advanced Micro Devices, Inc.)                             number of compute units:  36    type:GPU      memory: GB
+#7: GeForce GTX 1070(NVIDIA Corporation)                                number of compute units:  15    type:GPU      memory: GB
+#8: Intel(R) HD Graphics 510(Intel(R) Corporation)                      number of compute units:  12    type:GPU      memory: 3.14GB
+#9: Intel(R) Pentium(R) CPU G4400 @ 3.30GHz(Intel(R) Corporation)       number of compute units:   1    type:CPU      memory: 3.87GB
+#10: Intel(R) Pentium(R) CPU G4400 @ 3.30GHz(GenuineIntel)              number of compute units:   1    type:CPU      memory: 3.87GB
+---------
+
 Compute-ID: 1  ----- Load Distributions:  [25.8%] - [10.9%] - [5.5%] - [5.5%] - [4.7%] - [25.8%] - [6.3%] - [2.3%] - [3.1%] - [4.7%] - [5.5%] -------------------------------------------------
 Device 0(gddr): Ellesmere                          ||| time: 57.67ms, workitems: 2,112
 Device 1(gddr): Ellesmere                          ||| time: 39.31ms, workitems: 896
@@ -106,5 +123,21 @@ Device 7(stream): Intel(R) Pentium(R) CPU G4400 @  ||| time: 59.2ms, workitems: 
 Device 8(gddr): GeForce GTX 1070                   ||| time: 57.88ms, workitems: 256
 Device 9(stream): Intel(R) HD Graphics 510         ||| time: 62.13ms, workitems: 384
 Device 10(stream): Intel(R) Pentium(R) CPU G4400 @ ||| time: 56.39ms, workitems: 448
+-----------------------------------------------------------------------------------------------------------------
+```
+
+***
+
+VMware Virtual Machine, development, CPU only.
+
+```
+1 cores are chosen for compute(equals to device partition cores).
+---------
+Selected devices:
+#0: Intel(R) Xeon(R) CPU           E5520  @ 2.27GHz(Intel(R) Corporati  number of compute units:   1    type:CPU      memory: 4GB
+---------
+
+Compute-ID: 1  ----- Load Distributions:  [100.0%] --------------------------------------------------------------
+Device 0(stream): Intel(R) Xeon(R) CPU           E ||| time: 1,901.54ms, workitems: 8,192
 -----------------------------------------------------------------------------------------------------------------
 ```
