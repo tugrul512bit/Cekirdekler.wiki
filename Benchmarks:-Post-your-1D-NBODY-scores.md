@@ -109,7 +109,7 @@ for (int i = 0; i < 100; i++)
 ***
 **32k particles Results**
 
-Development system:
+Development system (steam/zero copy is enabled):
 
 ```
 Compute-ID: 1  ----- Load Distributions:  [.8%] - [99.2%] -------------------------------------------------------
@@ -124,7 +124,7 @@ So, taking only R7-240, it is computing 32 giga-square-roots-per-second.
 
 ***
 
-Amd RX550:
+Amd RX550 (steam/zero copy is enabled):
 
 ```
 Compute-ID: 1  ----- Load Distributions:  [100.0%] --------------------------------------------------------------
@@ -134,7 +134,7 @@ Device 0(gddr): gfx804                             ||| time: 11.86ms, workitems:
 
 ***
 
-Amd RX-550(beta drivers) and R7-240:
+Amd RX-550(beta drivers) and R7-240 (steam/zero copy is enabled):
 
 ```
 Compute-ID: 1  ----- Load Distributions:  [71.9%] - [28.1%] -----------------------------------------------------
@@ -148,7 +148,7 @@ RX550 has 512 cores at 1300MHz while R7_240 has 320 cores at 900MHz. Estimated p
 
 ***
 
-Nvidia GTX-660ti:
+Nvidia GTX-660ti (steam/zero copy is enabled):
 
 ```
 Compute-ID: 1 ----- Load Distributions: [100.0%] -------------------------------------------------------------- 
@@ -158,7 +158,7 @@ Device 0(gddr): GeForce GTX 660 Ti ||| time: 12.5ms, workitems: 8,192
 
 ***
 
-ASUS Z270A, 8 GPU build, production
+ASUS Z270A, 8 GPU build, production (steam/zero copy is enabled)
 
 ```
 1 cores are chosen for compute(equals to device partition cores).
