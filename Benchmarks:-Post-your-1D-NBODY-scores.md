@@ -1,103 +1,101 @@
 32-k particles test(uses streaming and zero copy for performance)
 ```C#
-            int numberOfParticles = 1024 * 32 ;
-            ClPlatforms platforms = ClPlatforms.all();
+int numberOfParticles = 1024 * 32 ;
+ClPlatforms platforms = ClPlatforms.all();
 
-            // "true" valued parameter should be used for only 1-2 GPUs or CPUs. 
-            // disabling it may give more performance for some systems
-            var selectedDevices = platforms.devicesWithMostComputeUnits().gpus(true);
+var selectedDevices = platforms.devicesWithMostComputeUnits().gpus(true);
 
-            selectedDevices.logInfo();
+selectedDevices.logInfo();
 
-            ClNumberCruncher gpu = new ClNumberCruncher(selectedDevices, @"
-                __kernel void algorithmTest(__global float4 * a,__global float4 * b)
-                { 
-                    int i=get_global_id(0);
-                    float4 accumulator1=(float4)(0.0f,0.0f,0.0f,0.0f);
-                    float4 accumulator2=(float4)(0.0f,0.0f,0.0f,0.0f);
-                    float4 accumulator3=(float4)(0.0f,0.0f,0.0f,0.0f);
-                    float4 accumulator4=(float4)(0.0f,0.0f,0.0f,0.0f);
-                    float4 a0_1=a[i];
-                    float4 a0_2=a0_1.s1230;
-                    float4 a0_3=a0_1.s2301;
-                    float4 a0_4=a0_1.s3012;
-                    for(int j=0;j<" + (numberOfParticles/4) + @";j++)
-                    {
-                         float4 a1=a[j];
-                         float4 difference1=a0_1-a1;
-                         accumulator1+=sqrt(difference1*difference1);
-                         float4 difference2=a0_2-a1;
-                         accumulator2+=sqrt(difference2*difference2);
-                         float4 difference3=a0_3-a1;
-                         accumulator3+=sqrt(difference3*difference3);
-                         float4 difference4=a0_4-a1;
-                         accumulator4+=sqrt(difference4*difference4);
-                    }
-                    b[i]+=(accumulator1+accumulator2+accumulator3+accumulator4);
-                }
-            ");
-            ClArray<float> f = new ClArray<float>(numberOfParticles);
-            f.numberOfElementsPerWorkItem = 4;
-            f.readOnly=true;
-            f.zeroCopy=true;
-            f.write = false;
-            f.readOnly = true;
-            ClArray<float> g = new ClArray<float>(numberOfParticles);
-            g.numberOfElementsPerWorkItem = 4;
-            g.zeroCopy=true;
-            g.read = false;
-            gpu.performanceFeed = true;
-            for (int i = 0; i < 100; i++)
-                f.nextParam(g).compute(gpu, 1, "algorithmTest", numberOfParticles/4, 64);
+ClNumberCruncher gpu = new ClNumberCruncher(selectedDevices, @"
+     __kernel void algorithmTest(__global float4 * a,__global float4 * b)
+     { 
+          int i=get_global_id(0);
+          float4 accumulator1=(float4)(0.0f,0.0f,0.0f,0.0f);
+          float4 accumulator2=(float4)(0.0f,0.0f,0.0f,0.0f);
+          float4 accumulator3=(float4)(0.0f,0.0f,0.0f,0.0f);
+          float4 accumulator4=(float4)(0.0f,0.0f,0.0f,0.0f);
+          float4 a0_1=a[i];
+          float4 a0_2=a0_1.s1230;
+          float4 a0_3=a0_1.s2301;
+          float4 a0_4=a0_1.s3012;
+          for(int j=0;j<" + (numberOfParticles/4) + @";j++)
+          {
+              float4 a1=a[j];
+              float4 difference1=a0_1-a1;
+              accumulator1+=sqrt(difference1*difference1);
+              float4 difference2=a0_2-a1;
+              accumulator2+=sqrt(difference2*difference2);
+              float4 difference3=a0_3-a1;
+              accumulator3+=sqrt(difference3*difference3);
+              float4 difference4=a0_4-a1;
+              accumulator4+=sqrt(difference4*difference4);
+          }
+          b[i]+=(accumulator1+accumulator2+accumulator3+accumulator4);
+     }
+");
+ClArray<float> f = new ClArray<float>(numberOfParticles);
+f.numberOfElementsPerWorkItem = 4;
+f.readOnly=true;
+f.zeroCopy=true;
+f.write = false;
+f.readOnly = true;
+ClArray<float> g = new ClArray<float>(numberOfParticles);
+g.numberOfElementsPerWorkItem = 4;
+g.zeroCopy=true;
+g.read = false;
+gpu.performanceFeed = true;
+for (int i = 0; i < 100; i++)
+     f.nextParam(g).compute(gpu, 1, "algorithmTest", numberOfParticles/4, 64);
 ```
 
 1M particles test(disabled streaming and zero copy for many-GPU performance):
 ```C#
-            int numberOfParticles = 1024 * 1024;
-            ClPlatforms platforms1 = ClPlatforms.all();
+int numberOfParticles = 1024 * 1024;
 
+ClPlatforms platforms1 = ClPlatforms.all();
 
-            var selectedDevices1 = platforms1.devicesWithMostComputeUnits().gpus();
+var selectedDevices1 = platforms1.devicesWithMostComputeUnits().gpus();
 
-            selectedDevices1.logInfo();
+selectedDevices1.logInfo();
 
-            ClNumberCruncher gpu00 = new ClNumberCruncher(selectedDevices1, @"
-                __kernel void algorithmTest(__global float4 * a,__global float4 * b)
-                { 
-                    int i=get_global_id(0);
-                    float4 accumulator1=(float4)(0.0f,0.0f,0.0f,0.0f);
-                    float4 accumulator2=(float4)(0.0f,0.0f,0.0f,0.0f);
-                    float4 accumulator3=(float4)(0.0f,0.0f,0.0f,0.0f);
-                    float4 accumulator4=(float4)(0.0f,0.0f,0.0f,0.0f);
-                    float4 a0_1=a[i];
-                    float4 a0_2=a0_1.s1230;
-                    float4 a0_3=a0_1.s2301;
-                    float4 a0_4=a0_1.s3012;
-                    for(int j=0;j<" + (numberOfParticles / 4) + @";j++)
-                    {
-                         float4 a1=a[j];
-                         float4 difference1=a0_1-a1;
-                         accumulator1+=sqrt(difference1*difference1);
-                         float4 difference2=a0_2-a1;
-                         accumulator2+=sqrt(difference2*difference2);
-                         float4 difference3=a0_3-a1;
-                         accumulator3+=sqrt(difference3*difference3);
-                         float4 difference4=a0_4-a1;
-                         accumulator4+=sqrt(difference4*difference4);
-                    }
-                    b[i]+=(accumulator1+accumulator2+accumulator3+accumulator4);
-                }
-            ");
-            ClArray<float> f = new ClArray<float>(numberOfParticles);
-            f.readOnly = true;
-            f.numberOfElementsPerWorkItem = 4;
-            f.write = false;
-            ClArray<float> g = new ClArray<float>(numberOfParticles);
-            g.numberOfElementsPerWorkItem = 4;
-            g.read = false;
-            gpu00.performanceFeed = true;
-            for (int i = 0; i < 100; i++)
-                f.nextParam(g).compute(gpu00, 1, "algorithmTest", numberOfParticles / 4, 64);
+ClNumberCruncher gpu00 = new ClNumberCruncher(selectedDevices1, @"
+     __kernel void algorithmTest(__global float4 * a,__global float4 * b)
+     { 
+          int i=get_global_id(0);
+          float4 accumulator1=(float4)(0.0f,0.0f,0.0f,0.0f);
+          float4 accumulator2=(float4)(0.0f,0.0f,0.0f,0.0f);
+          float4 accumulator3=(float4)(0.0f,0.0f,0.0f,0.0f);
+          float4 accumulator4=(float4)(0.0f,0.0f,0.0f,0.0f);
+          float4 a0_1=a[i];
+          float4 a0_2=a0_1.s1230;
+          float4 a0_3=a0_1.s2301;
+          float4 a0_4=a0_1.s3012;
+          for(int j=0;j<" + (numberOfParticles / 4) + @";j++)
+          {
+              float4 a1=a[j];
+              float4 difference1=a0_1-a1;
+              accumulator1+=sqrt(difference1*difference1);
+              float4 difference2=a0_2-a1;
+              accumulator2+=sqrt(difference2*difference2);
+              float4 difference3=a0_3-a1;
+              accumulator3+=sqrt(difference3*difference3);
+              float4 difference4=a0_4-a1;
+              accumulator4+=sqrt(difference4*difference4);
+          }
+          b[i]+=(accumulator1+accumulator2+accumulator3+accumulator4);
+    }
+");
+ClArray<float> f = new ClArray<float>(numberOfParticles);
+f.readOnly = true;
+f.numberOfElementsPerWorkItem = 4;
+f.write = false;// not needed after readOnly=true 
+ClArray<float> g = new ClArray<float>(numberOfParticles);
+g.numberOfElementsPerWorkItem = 4;
+g.read = false; // not using writeOnly because kernel code reads and increments its elements.
+gpu00.performanceFeed = true;
+for (int i = 0; i < 100; i++)
+     f.nextParam(g).compute(gpu00, 1, "algorithmTest", numberOfParticles / 4, 64);
 
 ```
 
