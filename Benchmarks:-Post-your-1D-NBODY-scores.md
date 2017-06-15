@@ -1,7 +1,11 @@
 ```C#
             int numberOfParticles = 1024 * 32 ;
             ClPlatforms platforms = ClPlatforms.all();
+
+            // "true" valued parameter should be used for only 1-2 GPUs or CPUs. 
+            // disabling it may give more performance for some systems
             var selectedDevices = platforms.devicesWithMostComputeUnits(true);
+            //var selectedDevices = platforms.devicesWithMostComputeUnits(false);
             selectedDevices.logInfo();
 
             ClNumberCruncher gpu = new ClNumberCruncher(selectedDevices, @"
