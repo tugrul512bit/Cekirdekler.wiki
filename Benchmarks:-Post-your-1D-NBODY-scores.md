@@ -51,6 +51,61 @@
                 f.nextParam(g).compute(gpu, 1, "algorithmTest", numberOfParticles/4, 64);
 ```
 
+1M particles test(disabled streaming and zero copy for many-GPU performance):
+```C#
+            int numberOfParticles = 1024 * 1024;
+            ClPlatforms platforms1 = ClPlatforms.all();
+
+
+            var selectedDevices1 = platforms1.devicesWithMostComputeUnits().gpus();
+
+            selectedDevices1.logInfo();
+
+            ClNumberCruncher gpu00 = new ClNumberCruncher(selectedDevices1, @"
+                __kernel void algorithmTest(__global float4 * a,__global float4 * b)
+                { 
+                    int i=get_global_id(0);
+                    float4 accumulator1=(float4)(0.0f,0.0f,0.0f,0.0f);
+                    float4 accumulator2=(float4)(0.0f,0.0f,0.0f,0.0f);
+                    float4 accumulator3=(float4)(0.0f,0.0f,0.0f,0.0f);
+                    float4 accumulator4=(float4)(0.0f,0.0f,0.0f,0.0f);
+                    float4 a0_1=a[i];
+                    float4 a0_2=a0_1.s1230;
+                    float4 a0_3=a0_1.s2301;
+                    float4 a0_4=a0_1.s3012;
+                    for(int j=0;j<" + (numberOfParticles / 4) + @";j++)
+                    {
+                         float4 a1=a[j];
+                         float4 difference1=a0_1-a1;
+                         accumulator1+=sqrt(difference1*difference1);
+                         float4 difference2=a0_2-a1;
+                         accumulator2+=sqrt(difference2*difference2);
+                         float4 difference3=a0_3-a1;
+                         accumulator3+=sqrt(difference3*difference3);
+                         float4 difference4=a0_4-a1;
+                         accumulator4+=sqrt(difference4*difference4);
+                    }
+                    b[i]+=(accumulator1+accumulator2+accumulator3+accumulator4);
+                }
+            ");
+            ClArray<float> f = new ClArray<float>(numberOfParticles);
+            f.readOnly = true;
+            f.numberOfElementsPerWorkItem = 4;
+            f.write = false;
+            ClArray<float> g = new ClArray<float>(numberOfParticles);
+            g.numberOfElementsPerWorkItem = 4;
+            g.read = false;
+            gpu00.performanceFeed = true;
+            for (int i = 0; i < 100; i++)
+                f.nextParam(g).compute(gpu00, 1, "algorithmTest", numberOfParticles / 4, 64);
+
+```
+
+
+***
+***
+**32k particles Results**
+
 Development system:
 
 ```
@@ -155,7 +210,7 @@ Device 0(stream): Intel(R) Xeon(R) CPU           E ||| time: 1,901.54ms, workite
 ***
 ***
 
-1 Million particles results:
+**1M particles Results**
 
 ```
 Compute-ID: 1  ----- Load Distributions:  [70.2%] - [29.8%] -----------------------------------------------------
