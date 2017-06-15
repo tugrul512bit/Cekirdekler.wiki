@@ -113,3 +113,15 @@ devicePool.finish();
 ```
 
 Multiple queue option is not working for now. This feature is being developed. All tasks(especially duplicaated kernel names) should have a different compute-id for future multi-queue versions of device pool, because different compute id creates a new kernel instance even for same kernel name, to be able to use different sets of parameters at the same time on multiple queues in same device.
+
+***
+
+**Details**
+
+Device Pool:
+
+ * Device pool works with only ```DEVICE_COMPUTE_AT_WILL``` option which greedily chooses idle or (less idler) GPUs to run 
+
+Task:
+
+ * ```TASK_MESSAGE_DEVICE_SELECT_BEGIN``` and ```TASK_MESSAGE_DEVICE_SELECT_END``` bitfields define a task is beginning or ending of a "single-same-device runs this series of tasks" mode, these definition tasks are inclusive to this single device mode range. While a chosen device runs these series of tasks, other devices are issued other tasks or task ranges same as this range.
