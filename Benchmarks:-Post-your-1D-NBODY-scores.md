@@ -157,6 +157,7 @@ Device 0(gddr): GeForce GTX 660 Ti ||| time: 12.5ms, workitems: 8,192
 ```
 
 ***
+Contributor: cmisztur
 
 ASUS Z270A, 8 GPU build, production (steam/zero copy is enabled)
 
@@ -194,6 +195,8 @@ Device 10(stream): Intel(R) Pentium(R) CPU G4400 @ ||| time: 56.39ms, workitems:
 ```
 
 ***
+
+Contributor: cmisztur
 
 VMware Virtual Machine, development, CPU only.
 
