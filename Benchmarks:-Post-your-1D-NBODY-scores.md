@@ -37,10 +37,14 @@
             ");
             ClArray<float> f = new ClArray<float>(numberOfParticles);
             f.numberOfElementsPerWorkItem = 4;
+            // optional: f.zeroCopy=true;
             f.write = false;
+            f.readOnly = true;
             ClArray<float> g = new ClArray<float>(numberOfParticles);
             g.numberOfElementsPerWorkItem = 4;
+            // optional: g.zeroCopy=true;
             g.read = false;
+            f.writeOnly = true;
             gpu.performanceFeed = true;
             for (int i = 0; i < 100; i++)
                 f.nextParam(g).compute(gpu, 1, "algorithmTest", numberOfParticles/4, 64);
