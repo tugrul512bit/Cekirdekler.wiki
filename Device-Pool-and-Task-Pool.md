@@ -122,7 +122,7 @@ Device pool uses multiple command queues per device if fine grained control para
 
 Not using fine grained control makes each task to be synchronized and run inside single command queue per device always.
 
-Multi queue parameter is not working yet.
+Multi queue parameter is not working yet but its active whenever fine grained control is activated.
 
 Device Pool Type:
 
