@@ -122,6 +122,8 @@ Device pool uses multiple command queues per device if fine grained control para
 
 Not using fine grained control makes each task to be synchronized and run inside single command queue per device always.
 
+Multi queue parameter is not working yet.
+
 Device Pool Type:
 
  * Device pool works with only ```DEVICE_COMPUTE_AT_WILL``` option which greedily chooses idle or (less idler) GPUs to run 
@@ -134,4 +136,7 @@ Task Type:
 
  * ```TASK_MESSAGE_BROADCAST``` makes a task executed in all devices. This is useful for initializing all devices' buffers. Only works as read-only (not as array field set, but in kernel side, for defined behavior). Writes to host are not allowed. Kernel side can write to device-side buffers(without zero-copy, without streaming which is enabled by auto for CPUs and integrated GPUs). 
 
- * ```TASK_MESSAGE_SERIAL_MODE_BEGIN``` and ```TASK_MESSAGE_SERIAL_MODE_END``` are same as ```TASK_MESSAGE_DEVICE_SELECT_BEGIN``` and ```TASK_MESSAGE_DEVICE_SELECT_END```, but they also impose single command queue usage to
+ * ```TASK_MESSAGE_SERIAL_MODE_BEGIN``` and ```TASK_MESSAGE_SERIAL_MODE_END``` are same as ```TASK_MESSAGE_DEVICE_SELECT_BEGIN``` and ```TASK_MESSAGE_DEVICE_SELECT_END```, but they also impose single command queue usage to ensure order of task execution for that defined inclusive range of tasks.
+
+
+Serial mode or single device mode intervals must not overlap.
