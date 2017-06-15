@@ -1,11 +1,12 @@
+32-k particles test(uses streaming and zero copy for performance)
 ```C#
             int numberOfParticles = 1024 * 32 ;
             ClPlatforms platforms = ClPlatforms.all();
 
             // "true" valued parameter should be used for only 1-2 GPUs or CPUs. 
             // disabling it may give more performance for some systems
-            var selectedDevices = platforms.devicesWithMostComputeUnits(true);
-            //var selectedDevices = platforms.devicesWithMostComputeUnits(false);
+            var selectedDevices = platforms.devicesWithMostComputeUnits().gpus(true);
+
             selectedDevices.logInfo();
 
             ClNumberCruncher gpu = new ClNumberCruncher(selectedDevices, @"
@@ -37,14 +38,14 @@
             ");
             ClArray<float> f = new ClArray<float>(numberOfParticles);
             f.numberOfElementsPerWorkItem = 4;
-            // optional: f.zeroCopy=true;
+            f.readOnly=true;
+            f.zeroCopy=true;
             f.write = false;
             f.readOnly = true;
             ClArray<float> g = new ClArray<float>(numberOfParticles);
             g.numberOfElementsPerWorkItem = 4;
-            // optional: g.zeroCopy=true;
+            g.zeroCopy=true;
             g.read = false;
-            f.writeOnly = true;
             gpu.performanceFeed = true;
             for (int i = 0; i < 100; i++)
                 f.nextParam(g).compute(gpu, 1, "algorithmTest", numberOfParticles/4, 64);
@@ -147,5 +148,18 @@ Selected devices:
 
 Compute-ID: 1  ----- Load Distributions:  [100.0%] --------------------------------------------------------------
 Device 0(stream): Intel(R) Xeon(R) CPU           E ||| time: 1,901.54ms, workitems: 8,192
+-----------------------------------------------------------------------------------------------------------------
+```
+
+***
+***
+***
+
+1 Million particles results:
+
+```
+Compute-ID: 1  ----- Load Distributions:  [70.2%] - [29.8%] -----------------------------------------------------
+Device 0(gddr): gfx804                             ||| time: 8,184.47ms, workitems: 184,000
+Device 1(gddr): Oland                              ||| time: 8,254.51ms, workitems: 78,144
 -----------------------------------------------------------------------------------------------------------------
 ```
