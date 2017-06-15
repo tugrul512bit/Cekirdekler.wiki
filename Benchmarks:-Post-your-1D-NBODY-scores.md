@@ -88,3 +88,23 @@ Compute-ID: 1 ----- Load Distributions: [100.0%] -------------------------------
 Device 0(gddr): GeForce GTX 660 Ti ||| time: 12.5ms, workitems: 8,192 
 ----------------------------------------------------------------------------------------------------------------- 
 ```
+
+***
+
+8 GPU vmware system:
+
+```
+Compute-ID: 1  ----- Load Distributions:  [25.8%] - [10.9%] - [5.5%] - [5.5%] - [4.7%] - [25.8%] - [6.3%] - [2.3%] - [3.1%] - [4.7%] - [5.5%] -------------------------------------------------
+Device 0(gddr): Ellesmere                          ||| time: 57.67ms, workitems: 2,112
+Device 1(gddr): Ellesmere                          ||| time: 39.31ms, workitems: 896
+Device 2(gddr): Ellesmere                          ||| time: 58.25ms, workitems: 448
+Device 3(gddr): Ellesmere                          ||| time: 62.35ms, workitems: 448
+Device 4(gddr): Ellesmere                          ||| time: 59.54ms, workitems: 384
+Device 5(gddr): Ellesmere                          ||| time: 40ms, workitems: 2,112
+Device 6(gddr): Ellesmere                          ||| time: 58.78ms, workitems: 512
+Device 7(stream): Intel(R) Pentium(R) CPU G4400 @  ||| time: 59.2ms, workitems: 192
+Device 8(gddr): GeForce GTX 1070                   ||| time: 57.88ms, workitems: 256
+Device 9(stream): Intel(R) HD Graphics 510         ||| time: 62.13ms, workitems: 384
+Device 10(stream): Intel(R) Pentium(R) CPU G4400 @ ||| time: 56.39ms, workitems: 448
+-----------------------------------------------------------------------------------------------------------------
+```
