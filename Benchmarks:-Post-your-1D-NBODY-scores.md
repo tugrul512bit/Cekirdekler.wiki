@@ -1,3 +1,8 @@
+If you have too many GPUs, disable streaming and zero copy options. Nbody algorithm accesses each particle N times. This means when there are 8 GPUs, an element in RAM is accessed for N*8 times and this goes through pci-e bridge.
+When streaming is disabled, all GPUs get their copy then they work on their own dedicated memory.
+
+
+
 32-k particles test(uses streaming and zero copy for performance)
 ```C#
 int numberOfParticles = 1024 * 32 ;
