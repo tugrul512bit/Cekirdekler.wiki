@@ -118,12 +118,20 @@ Multiple queue option is not working for now. This feature is being developed. A
 
 **Details**
 
+Device pool uses multiple command queues per device if fine grained control parameter is true(activated) in its constructor.
+
+Not using fine grained control makes each task to be synchronized and run inside single command queue per device always.
+
 Device Pool Type:
 
  * Device pool works with only ```DEVICE_COMPUTE_AT_WILL``` option which greedily chooses idle or (less idler) GPUs to run 
 
 Task Type:
 
- * ```TASK_MESSAGE_DEVICE_SELECT_BEGIN``` and ```TASK_MESSAGE_DEVICE_SELECT_END``` bitfields define a task is beginning or ending of a "single-same-device runs this series of tasks" mode, these definition tasks are inclusive to this single device mode range. While a chosen device runs these series of tasks, other devices are issued other tasks or task ranges same as this range.
+ * ```TASK_MESSAGE_DEVICE_SELECT_BEGIN``` and ```TASK_MESSAGE_DEVICE_SELECT_END``` bitfields define a task is beginning or ending of a "single-same-device runs this series of tasks" mode, these definition tasks are inclusive to this single device mode range. While a chosen device runs these series of tasks, other devices are issued other tasks or task ranges same as this range. These bitfields are useful for running tasks that use same initialized buffer in the same device. Order of execution of tasks are not ensured. They run on different queues if device pool constructor's ```fineGrainedQueueControlParameter``` parameter is true.
 
- * ```TASK_MESSAGE_GLOBAL_SYNCHRONIZATION_FIRST``` and ```TASK_MESSAGE_GLOBAL_SYNCHRONIZATION_LAST``` bitfields define a synchronization point for all devices. FIRST word means sync is taken first, then task is run. LAST word means, task is run first, then sync is applied to all devices. When FIRST is set on the task-20, all tasks such as 18,19 are ensured to be completed and all tasks 20,21,... are ensured to be started after sync.  Synchronization is an order-preserving action. Without it, kernels are not ensured to run as same order they were fed into pool. Task 21 can finish before task 20. When LAST is set on the task-20, all tasks 18,19,20 are ensured to be completed before the sync and all tasks 21,22,23, .. are ensured to be started after sync. Task 20 can finish before task 19 and task 22 can finish before task 21. 
+ * ```TASK_MESSAGE_GLOBAL_SYNCHRONIZATION_FIRST``` and ```TASK_MESSAGE_GLOBAL_SYNCHRONIZATION_LAST``` bitfields define a synchronization point for all devices. FIRST word means sync is taken first, then task is run. LAST word means, task is run first, then sync is applied to all devices. When FIRST is set on the task-20, all tasks such as 18,19 are ensured to be completed and all tasks 20,21,... are ensured to be started after sync.  Synchronization is an order-preserving action. Without it, tasks are not ensured to run as same order they were fed into pool. Task 21 can finish before task 20. When LAST is set on the task-20, all tasks 18,19,20 are ensured to be completed before the sync and all tasks 21,22,23, .. are ensured to be started after sync. Task 20 can finish before task 19 and task 22 can finish before task 21. 
+
+ * ```TASK_MESSAGE_BROADCAST``` makes a task executed in all devices. This is useful for initializing all devices' buffers. Only works as read-only (not as array field set, but in kernel side, for defined behavior). Writes to host are not allowed. Kernel side can write to device-side buffers(without zero-copy, without streaming which is enabled by auto for CPUs and integrated GPUs). 
+
+ * ```TASK_MESSAGE_SERIAL_MODE_BEGIN``` and ```TASK_MESSAGE_SERIAL_MODE_END``` are same as ```TASK_MESSAGE_DEVICE_SELECT_BEGIN``` and ```TASK_MESSAGE_DEVICE_SELECT_END```, but they also impose single command queue usage to
