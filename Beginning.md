@@ -13,11 +13,11 @@ There are a whole lot of features in Cekirdekler API so one may not need %90 of 
 
 > I have a kernel that is embarrassingly paralel on both data and workitems in its nature
 
-  * "Hello world" again. But this time you can enable features like ```event driven pipelining``` with a single true/false parameter in same compute() method, to make it faster by partitioning kernel into grains and separating read,write,compute parts of them if the device benefits from overlapped data movement+compute. Please note that **this may be out of specs for OpenCL 1.2** so use it at your own risk.
+  * "Hello world" again. But this time you can enable features like ```event driven pipelining``` with a single true/false parameter in same compute() method, to make it faster by partitioning kernel into grains and separating read,write,compute parts of them if the device benefits from overlapped data movement+compute. 
 
 ![eventdrivenpipeline](https://github.com/tugrul512bit/Cekirdekler/blob/1fd8fbeaadcc6adde6a663d055fad2d1026f5506/eventdrivenpipeline.png)
 
-  * ```driver controlled pipelining``` can also be activated with another true/false parameter near "enabling pipeline" parameter of compute() method. This leaves all overlapping behavior of grains to drivers of device. Please note that **this may be out of specs for OpenCL 1.2** so use it at your own risk.
+  * ```driver controlled pipelining``` can also be activated with another true/false parameter near "enabling pipeline" parameter of compute() method. This leaves all overlapping behavior of grains to drivers of device. 
   
 ![driver controlled pipeline](https://github.com/tugrul512bit/Cekirdekler/blob/master/drivercontrolledpipeline.png)
 
