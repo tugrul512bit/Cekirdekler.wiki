@@ -37,6 +37,12 @@ taskNoRead.compute(numCruncher);     // read only first array
 taskNoReadWrite.compute(numCruncher);// write only second array and read only first array
 ```
 
+it can take a callback function to run after completion in device pools:
+
+```C#
+task.setCallBack((MethodInvoker)delegate(){ lock (syncObj) { counter+=10; Console.WriteLine("task-"+counter+" complete.");  }
+```
+
 ***
 
 **TaskPool and Device Pool**
@@ -140,3 +146,13 @@ Task Type:
 
 
 Serial mode or single device mode intervals must not overlap.
+
+***
+
+v1.3.8: ClTask instances can take callback functions to be called after it is executed in device pool.
+
+Example:
+
+```C#
+task.setCallBack((MethodInvoker)delegate(){ lock (syncObj) { counter+=10; Console.WriteLine("task-"+counter+" complete.");  }
+```
