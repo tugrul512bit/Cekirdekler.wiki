@@ -66,7 +66,7 @@ Multi GPUs can work with event/driver based pipelining too, as long as grain siz
 
 ***
 
-> I have a lot of non-separable(with atomic functions,...) kernels each with different buffer parameters(or at least working on different ranges of a buffer) and also have multiple GPUs. Kernels may have same name or not, they also don't need to be synchronized before any other kernel. How can I schedule kernels to right devices for minimizing time taken to compute all?  Long story short, I need something like "tiled rendering" but just for computing with multiple GPUs.
+> I have a lot of non-separable(with atomic functions,...) kernels each with different buffer parameters(or at least working on different ranges of a buffer) and also have multiple GPUs. Kernels may have same name or not, they also don't need to be synchronized before any other kernel. How can I schedule kernels to right devices for minimizing time taken to compute all?  Long story short, I need something like "tiled rendering" but just for computing with multiple GPUs to get irresponsible amounts of performance.
 
   * Create ```ClTask``` instances with ```.task()``` method instead of using ```.compute()``` directly.
   * Add all created tasks to ```ClTaskPool```.
