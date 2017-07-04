@@ -13,6 +13,7 @@ __kernel void testDynamic(__global int * x, __global float *y, __global float *z
      int id=get_global_id(0);
      queue_t defaultQueue=get_default_queue();
      void (^compute)(void)=^{test(x,y,z);};
+     // offset=1024 * id for non-collision on data
      ndrange_t nd = ndrange_1D(id*1024,1024,64);
      enqueue_kernel(defaultQueue,CLK_ENQUEUE_FLAGS_NO_WAIT,nd,compute);
 }
@@ -28,6 +29,7 @@ for (int j = 0; j < 5; j++)
     stopw.Start();
     for (int i = 0; i < 1000; i++)
     {
+        // offset=1024 * i for non-collision on data
         gpuData0.nextParam(gpuData1, gpuData2).compute(gpgpu, i, "test", 1024, 64, 1024 * i);
     }
     stopw.Start();
@@ -48,6 +50,7 @@ for (int j = 0; j < 5; j++)
      gpgpu.enqueueMode = true;
      for (int i = 0; i < 1000; i++)
      {
+         // offset=1024 * i for non-collision on data
           gpuData0.nextParam(gpuData1, gpuData2).compute(gpgpu, i, "test", 1024, 64, 1024 * i);
      }
      gpgpu.enqueueMode = false;
