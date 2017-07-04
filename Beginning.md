@@ -80,6 +80,14 @@ Multi GPUs can work with event/driver based pipelining too, as long as grain siz
 ![enqueue mode](https://github.com/tugrul512bit/Cekirdekler/blob/master/task_device_pool.png)
 
 ***
+> There is some work to do but not sure about how many workers are needed without parsing the data or computing first. I need the work scheduling handled by the GPU itself and I have an OpenCL 2.0 capable graphics card.
+
+ * Make sure to get cekirdekler version 1.4.1+
+ * Write OpenCL kernels that use dynamic parallelism commands such as `enqueue_kernel()` and `get_default_queue()`. 
+
+![dynamic parallelism](https://github.com/tugrul512bit/Cekirdekler/blob/master/dynamicparallelism.png)
+
+***
 
 > I need to upload data to GPU, repeat a kernel N times(with same global/local size), then download results to C#. 
 
