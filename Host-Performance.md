@@ -79,3 +79,15 @@ for (int j = 0; j < 5; j++)
 ```
 result: 25 ms average (but gets much faster than non-async enqueue mode when array read/writes are enabled)
 ***
+
+Test-4: dynamic parallelism(OpenCL 2.0).
+
+```C#
+gpgpu.performanceFeed = true;
+for (int j = 0; j < 5; j++)
+   gpuData0.nextParam(gpuData1, gpuData2).compute(gpgpu, 2543, "testDynamic", 1000,100);
+```
+
+result: 1.7 ms on average (15x the speed of enqueue mode) 
+
+Also host-side codes are cleaner with dynamic parallelism.
