@@ -18,7 +18,7 @@ __kernel void testDynamic(__global int * x, __global float *y, __global float *z
 }
 
 ```
-
+***
 Test-1: simple compute.
 
 ```C#
@@ -37,3 +37,22 @@ for (int j = 0; j < 5; j++)
 ```
 
 result: 180 ms on average.
+
+***
+
+Test-2: enqueue mode.
+
+```C#
+for (int j = 0; j < 5; j++)
+{
+     gpgpu.enqueueMode = true;
+     for (int i = 0; i < 1000; i++)
+     {
+          gpuData0.nextParam(gpuData1, gpuData2).compute(gpgpu, i, "test", 1024, 64, 1024 * i);
+     }
+     gpgpu.enqueueMode = false;
+     gpgpu.lastComputePerformanceReport();
+}
+```
+
+result: 24 ms average
