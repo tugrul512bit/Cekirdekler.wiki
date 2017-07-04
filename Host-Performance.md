@@ -1,4 +1,4 @@
-With a simple kernel working on 3 arrays, different host-device interaction scenarios were tested.
+With a simple kernel working on 3 arrays(but all read/writes are disabled, only kernel executions on device side arrays), different host-device interaction scenarios were tested.
 ```C++
 __kernel void test(__global int * x, __global float *y, __global float *z)
 {
@@ -59,3 +59,23 @@ for (int j = 0; j < 5; j++)
 ```
 
 result: 24 ms average
+
+***
+Test-3: async enqueue mode(only for read-write-compute operations so only not useful for this benchmark)
+
+```C#
+for (int j = 0; j < 5; j++)
+{
+     gpgpu.enqueueMode = true;
+     for (int i = 0; i < 1000; i++)
+     {
+          gpgpu.enqueueModeAsyncEnable = true;
+          gpuData0.nextParam(gpuData1, gpuData2).compute(gpgpu, i, "test", 1024, 64, 1024 * i);
+          gpgpu.enqueueModeAsyncEnable = false;
+     }
+     gpgpu.enqueueMode = false;
+     gpgpu.lastComputePerformanceReport();
+}
+```
+result: 25 ms average (but gets much faster than non-async enqueue mode when array read/writes are enabled)
+***
