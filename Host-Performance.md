@@ -91,3 +91,5 @@ for (int j = 0; j < 5; j++)
 result: 1.7 ms on average (15x the speed of enqueue mode) 
 
 Also host-side codes are cleaner with dynamic parallelism.
+
+<a href="https://imgflip.com/i/1ryq7y"><img src="https://i.imgflip.com/1ryq7y.jpg" title="made at imgflip.com"/></a>
