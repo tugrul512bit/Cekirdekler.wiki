@@ -118,7 +118,10 @@ synchronizing on host:
 devicePool.finish();
 ```
 
+(deprecated)
 Multiple queue option is not working for now. This feature is being developed. All tasks(especially duplicaated kernel names) should have a different compute-id for future multi-queue versions of device pool, because different compute id creates a new kernel instance even for same kernel name, to be able to use different sets of parameters at the same time on multiple queues in same device.
+(deprecated end)
+Now device pool constructor has "max number of queues per device" parameter that takes an integer value and is 3 as default. This means if 3 devices are chosen, there are 9 queues in total.
 
 ***
 
