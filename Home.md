@@ -3,7 +3,7 @@
 This GPGPU library makes handling buffer copies, computing on multiple devices and creating more complex **opencl** programs easier for people. One of the main features inside is (iterative)load-balancer that distributes a workload to multiple devices accordingly with their performances, dynamically on iterations but statically on kernel level. (dynamical global range specifier, not a divide-and-conquer since it is very slow because of opencl api overhead in windows)
 Both performance advantage and memory consistency of data distribution in this project comes from replication of host-side buffers in devices. This is somewhat similar to cluster computing but within a single PC's OpenCL capable devices. Real cluster computing part will be added in future.
 
-(below picture depicts a very simplified "shared-distributed memory model" that maintains kernel simplicity while keeping multi-device computing performance at furious levels)
+(below picture depicts a very simplified "shared-distributed memory model" that maintains kernel simplicity)
 ![Cekirdekler API](https://community.amd.com/servlet/JiveServlet/downloadImage/2-2785522-118184/API.png)
 
 This is a two-project library. 
