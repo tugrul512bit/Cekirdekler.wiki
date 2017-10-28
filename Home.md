@@ -38,7 +38,7 @@ or with explicit device selection
 
 ```C#
             ClNumberCruncher cr = new ClNumberCruncher(
-                ClPlatform.all().gpus()[1] /* second gpu from listed gpu devices */, @"
+                Hardware.ClPlatforms.all().gpus()[1] /* second gpu from listed gpu devices */, @"
                     __kernel void hello(__global char * arr)
                     {
                         printf(""hello world"");
