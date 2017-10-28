@@ -34,6 +34,21 @@ This is how a hello-world looks like in C#:
             array.compute(cr, 1, "hello", 1000, 100); 
 ```
 
+or with explicit device selection
+
+```C#
+            ClNumberCruncher cr = new ClNumberCruncher(
+                ClPlatform.all().gpus()[1] /* second gpu from listed gpu devices */, @"
+                    __kernel void hello(__global char * arr)
+                    {
+                        printf(""hello world"");
+                    }
+                ");
+
+            ClArray<byte> array = new ClArray<byte>(1000);
+            array.compute(cr, 1, "hello", 1000, 100); 
+```
+
 With kutuphanecl.dll v1.3.8- (from CekirdeklerCPP project), only OpenCL 1.2 versions of platforms and their devices are chosen by this API. In future, will get update for next versions(and probably merge with Vulkan).
 
 With kutuphanecl.dll v1.4.1+ (from CekirdeklerCPP2 project), OpenCL 2.0 dynamic parallelism and kernel-only features(such as work group reductions) are supported.
