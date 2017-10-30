@@ -29,12 +29,15 @@ float wang_rnd(__global unsigned int * intSeeds,int id)
                return ((float)rndint)/(float)maxint;
 }
 
+
+// initialize each thread's own random number seed
 __kernel void rnd_0(__global unsigned int * intSeeds)
 {
                int id=get_global_id(0);
                wang_rnd_0(intSeeds,id);     
 }
 
+// get a new random value by each thread
 __kernel void rnd_1(__global unsigned int * intSeeds)
 {
                int id=get_global_id(0);
