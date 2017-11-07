@@ -46,6 +46,10 @@ This uses multiple contexts too. No bugs.
 
 ***
 
+As of v1.4.1_update4, -cl-std=CL1.2 option is added to OpenCL kernel compiling options so some failing devices may start working with this update.(if you are using update 3 already, just exchange the KutuphaneCL.dll file)
+
+***
+
 Please, if you ever see an error in logic or an undefined behavior, send me a mail:
 
 huseyin (a dot here) tugrul (another dot char here) buyukisik (@ char as usual) gmail(dot)com
