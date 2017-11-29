@@ -64,7 +64,7 @@ v1.2.9_hotpatch+: now ClArray objects can determine whether they will be accesse
 
 such as 
 
-```myXArray.zeroCopy=true;``` just before a compute like ```myXArray.comput(...)``` enables map/unmap(true) or read/write(false) on array level instead of just device level. So a device may access both RAM and VRAM for different arrays in same kernel now.
+```myXArray.zeroCopy=true;``` just before a compute like ```myXArray.compute(...)``` enables map/unmap(true) or read/write(false) on array level instead of just device level. So a device may access both RAM and VRAM for different arrays in same kernel now.
 
 if (device has ```stream``` parameter set) and (array has ```zeroCopy``` field set), then kernels will access these arrays without copying(CPUs and iGPUs have stream set automatically, if they share same memory with CPU).
 
