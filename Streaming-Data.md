@@ -60,7 +60,7 @@ ClNumberCruncher gpu = new ClNumberCruncher(ClPlatforms.all().gpus(true), @"
 
 v1.2.9_hotpatch+: now ClArray objects can determine whether they will be accessed as zero copy(GPU sees directly system-RAM) or not (GPU sees its own dedicated memory).
 
-```ClArray.zeroCopy=true/false``` to let developers enable map/unmap or read/write on array level instead of just device level. So a device may access both RAM and VRAM in same kernel now.
+```ClArray.zeroCopy=true/false  such as myXArray.zeroCopy=true; just before a compute like myXArray.comput(...)``` to let developers enable map/unmap or read/write on array level instead of just device level. So a device may access both RAM and VRAM in same kernel now.
 
 if (device has ```stream``` parameter set) and (array has ```zeroCopy``` field set), then kernels will access these arrays without copying(CPUs and iGPUs have stream set automatically, if they share same memory with CPU).
 
