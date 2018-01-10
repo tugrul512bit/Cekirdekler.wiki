@@ -47,7 +47,8 @@ or with explicit device selection
 
             ClArray<byte> array = new ClArray<byte>(1000);
             // you can use your own arrays too
-            // ClArray<byte> array = new byte[1000]; // or assigned from a named array 
+            // byte [] myCSharpArray = new byte[1000];
+            // ClArray<byte> array = myCSharpArray ;
             array.compute(cr, 1, "hello", 1000, 100); 
 ```
 
