@@ -32,6 +32,8 @@ This is how a hello-world looks like in C#:
 
             ClArray<byte> array = new ClArray<byte>(1000);
             array.compute(cr, 1, "hello", 1000, 100); 
+            // gpu-1 could be computing 99th workitem and gpu-2 could be compting 100th workitem
+            // with groups of 100s of workitems distributed to multiple gpus.
 ```
 
 or with explicit device selection
