@@ -31,9 +31,13 @@ This is how a hello-world looks like in C#:
                 ");
 
             ClArray<byte> array = new ClArray<byte>(1000);
-            array.compute(cr, 1, "hello", 1000, 100); 
+
+
             // gpu-1 could be computing 99th workitem and gpu-2 could be compting 100th workitem
             // with groups of 100s of workitems distributed to multiple gpus.
+            array.compute(cr, 1, "hello", 1000, 100); 
+
+            // no need to dispose anything. they do it themselves when out of scope or gc.     
 ```
 
 or with explicit device selection
@@ -52,6 +56,8 @@ or with explicit device selection
             // byte [] myCSharpArray = new byte[1000];
             // ClArray<byte> array = myCSharpArray ;
             array.compute(cr, 1, "hello", 1000, 100); 
+
+            // no need to dispose anything. they do it themselves when out of scope or gc.  
 ```
 
 With kutuphanecl.dll v1.3.8- (from CekirdeklerCPP project), only OpenCL 1.2 versions of platforms and their devices are chosen by this API. In future, will get update for next versions(and probably merge with Vulkan).
