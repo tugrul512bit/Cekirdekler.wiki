@@ -15,7 +15,7 @@ If developer needs to work on an already-written project (e.g. to make it faster
 
     ClArray<float> xCL = x;
 ```
-this usage creates a new `ClArray` instance but add the ability to clearly adjuct necessary memory copy flags for it and pass it into a `compute` method easily.
+this usage creates a new `ClArray` instance but add the ability to clearly adjust necessary memory copy flags for it and pass it into a `compute` method easily.
 
 If same C# array needs to be swapped with a faster C++ array version, simply setting this flag:
 
