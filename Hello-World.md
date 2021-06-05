@@ -6,7 +6,7 @@ As with programming tradition, here is a hello world program that is doing nothi
                 AcceleratorType.GPU, @"
                     __kernel void hello(__global char * arr)
                     {
-                        int id=get_global_id(0); // contiguous between devices, easy parallelism
+                        int workitem_id=get_global_id(0); // contiguous between devices, easy parallelism
                         printf(""hello world"");
                     }
                 ");
